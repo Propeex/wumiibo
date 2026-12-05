@@ -15,6 +15,8 @@ jobs:
     - name: Validate Korean data
       if: github.ref_name == 'korean-localization'
       run: python3 scripts/check_localization.py
+    - name: Test automatic registration (host)
+      run: g++ -std=c++17 -Wall -Wextra -Werror scripts/test_registry.cpp wumiibohelper/source/Utils/AutoRegister.cpp -o /tmp/test_registry && /tmp/test_registry
     - name: Build
       run: |
         docker run -e ENABLE_COMPATIBILITY_REPORTING -v $GITHUB_WORKSPACE:/build_dir devkitpro/devkitarm /bin/bash -ex /build_dir/.github/workflows/build.sh

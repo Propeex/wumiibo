@@ -22,6 +22,7 @@ class Initial : public ui::State{
         std::string m_message, m_renderedMessage;
         LightLock m_lock;
         bool m_broken = false;
+    std::atomic<bool> m_cancel{false};
         /* UI */
         C2D_TextBuf m_textbuf;
         C2D_Text m_text;

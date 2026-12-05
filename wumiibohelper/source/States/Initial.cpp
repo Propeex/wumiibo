@@ -15,6 +15,7 @@ void Initial::OnStateEnter(App *app){
     std::string str = "초기화 중";
     SetString(str);
     m_broken = false;
+    m_cancel.store(false);
     const bool started = worker.CreateThread([](Initial& initial, App *app) -> void{
         auto& jsonmanager = app->GetJsonManager();
         auto& titlemanager = app->GetTitleManager();
@@ -32,7 +33,17 @@ void Initial::OnStateEnter(App *app){
         auto filteredtitlescount = jsonmanager.GetCompatibleTitlesCount();
         str = "찾은 게임: " + std::to_string(filteredtitlescount);
         initial.SetString(str);
+        if (initial.m_cancel.load()) return;
         titlemanager.PopulateIcons(filteredtitles, filteredtitlescount);
+        for (size_t idx = 0; idx < filteredtitlescount; ++idx) {
+            if (initial.m_cancel.load()) break;
+            auto tid = filteredtitles[idx];
+            const auto& name = titlemanager.GetTitleDescription()[idx];
+            initial.SetString("아미보 자동 등록 중\n" + name + "\n" + std::to_string(idx + 1) + "/" + std::to_string(filteredtitlescount));
+            const auto result = Utils::RegisterGameAmiibos("/wumiibo", tid, jsonmanager.GetAmiibosForTitles(tid),
+                [&initial] { return initial.m_cancel.load(); });
+            app->SetRegistration(tid, result);
+        }
     }, *this, app);
     if (!started) {
         m_broken = true;
@@ -41,6 +52,7 @@ void Initial::OnStateEnter(App *app){
 }
 
 void Initial::OnStateExit(App *app){
+    m_cancel.store(true);
     worker.Join();
     (void)app;
     C2D_TextBufDelete(m_textbuf);

@@ -101,13 +101,7 @@ std::optional<ui::States> AmiiboSelection::HandleEvent(){
     m_selected = (m_selected % n + n) % n;
     m_page = m_selected / 14;
     if (old != m_selected) LoadSelectedImage();
-    if (keys & KEY_A) {
-        const auto& item = m_amiibos[m_selected];
-        char hex[20];
-        snprintf(hex, sizeof(hex), "%016llX", (unsigned long long)m_tid);
-        Utils::Misc::CreateBin(item.first, item.second.substr(2), "/wumiibo", hex);
-        SetString("저장 요청 완료");
-    }
+    // Auto-registration owns BIN creation; this screen is a read-only browser.
     return {};
 }
 

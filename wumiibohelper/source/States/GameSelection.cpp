@@ -29,7 +29,9 @@ void GameSelection::OnStateEnter(App *app){
         C2D_TextOptimize(&m_descriptiontexts[i]);
 
         auto n = app->GetJsonManager().GetNumberofCompatibleAmiibos(titles[i]);
-        std::string s = "호환 아미보 수: " + std::to_string(n);
+        const auto& r = app->GetRegistration(titles[i]);
+        std::string s = "호환 " + std::to_string(n) + "개 | ";
+        s += r.Complete() ? "저장 완료" : "등록 " + std::to_string(r.existing + r.created) + "개 (확인 필요)";
         ui::ParseText(&m_amiibostexts[i], m_textbuf, s.c_str());
         C2D_TextOptimize(&m_amiibostexts[i]);
     }

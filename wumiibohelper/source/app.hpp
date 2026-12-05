@@ -9,6 +9,7 @@
 #include "Utils/TitleManager.hpp"
 #include "Utils/JsonManager.hpp"
 #include "Utils/DownloadManager.hpp"
+#include "Utils/AutoRegister.hpp"
 
 #ifndef APP_VERSION
 #define APP_VERSION "dev-build"
@@ -27,6 +28,12 @@ class App{
         uint64_t GetTitle() { return m_currenttitle; };
         bool IsConnected() { return m_connected; };
         bool IsReboot() { return m_reboot; };
+        void SetRegistration(uint64_t tid, const Utils::RegistryResult& result) { m_registry[tid] = result; }
+        const Utils::RegistryResult& GetRegistration(uint64_t tid) const {
+            static const Utils::RegistryResult empty{};
+            auto it = m_registry.find(tid);
+            return it != m_registry.end() ? it->second : empty;
+        }
     private:
         Initial m_initial;
         MainMenu m_mainmenu;
@@ -39,6 +46,7 @@ class App{
         Utils::JsonManager m_jsonmanager;
         Utils::DownloadManager m_downloadmanager;
 
+        std::map<uint64_t, Utils::RegistryResult> m_registry;
         uint64_t m_currenttitle = 0;
         bool m_connected = false;
         bool m_reboot = false;
