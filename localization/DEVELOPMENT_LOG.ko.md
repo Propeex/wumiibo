@@ -26,3 +26,8 @@
 ## CIA packaging failure and correction
 - Run 47538057196: CXI and 3DSX built successfully, CIA stage failed because bannertool 1.2.3 needs GLIBC 2.38 / GLIBCXX 3.4.32, unavailable in devkitARM container. No install artifact from that run. Exact helper debug artifact 15940626148.
 - Move CIA packaging to Ubuntu host, reuse pinned makerom/ctrtool copied from container and exact compiled ELF/SMDH/ROMFS; no recompilation. CI must confirm package.
+
+## 자동 등록 빌드 및 CIA 검증 단계 수정
+- 47538336617: 호스트 자동 등록 단위 테스트 및 3DSX 컴파일 성공. 이전 컨테이너 bannertool 문제로 CIA 실패.
+- 47538421058: 호스트 단위 테스트/3DSX/CXI 컴파일 및 Ubuntu host의 bannertool/3dstool/makerom 실행, CIA 파일 생성 성공(파일 크기 test 통과). Docker가 만든 debug-symbols 디렉터리 root 소유라 ctrtool 정보 파일 리다이렉션 단계 Permission denied. CIA 업로드 및 ctrtool 검증 미완료.
+- 출력 두 디렉터리의 소유권을 GitHub Actions runner로 복구한 뒤 패키징을 진행하도록 변경. 다음 CI에서 전체 검증.
