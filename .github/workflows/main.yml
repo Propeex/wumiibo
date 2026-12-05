@@ -21,6 +21,9 @@ jobs:
       run: |
         docker run -e ENABLE_COMPATIBILITY_REPORTING -v $GITHUB_WORKSPACE:/build_dir devkitpro/devkitarm /bin/bash -ex /build_dir/.github/workflows/build.sh
       
+    - name: Package CIA on Ubuntu host
+      run: bash .github/workflows/package-cia.sh
+
     - name: Upload artifacts
       uses: actions/upload-artifact@v4
       with:

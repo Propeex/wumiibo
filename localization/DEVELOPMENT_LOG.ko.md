@@ -22,3 +22,7 @@
 - Initial에서 설치된 호환 게임 자동 등록; 게임 목록 저장 완료/등록 수 표기. 기존 수동 A 생성 제거, 읽기 전용 목록 유지(검증용). 전체 479개가 현재 CXI 512 슬롯 내에 있으나 사용자 중복 파일/추가 DB는 이후 폴더 분류 및 상한 개선 필요.
 - scripts/test_registry.cpp로 호스트 CI: ID 중복, 이름 충돌, 기존 UID 및 원본 바이트, 하위 폴더/이름 변경, 증분 등록, 재실행, 취소, 잘못된 ID 검증.
 - 실제 FAT SD의 파일 처리/중단 시 복구 및 GUI 반응은 실기 미검증. 기존 정상 베타4 CXI는 변경하지 않는다.
+
+## CIA packaging failure and correction
+- Run 47538057196: CXI and 3DSX built successfully, CIA stage failed because bannertool 1.2.3 needs GLIBC 2.38 / GLIBCXX 3.4.32, unavailable in devkitARM container. No install artifact from that run. Exact helper debug artifact 15940626148.
+- Move CIA packaging to Ubuntu host, reuse pinned makerom/ctrtool copied from container and exact compiled ELF/SMDH/ROMFS; no recompilation. CI must confirm package.
