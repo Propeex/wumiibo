@@ -27,11 +27,17 @@ Result DirectoryLister::PopulateEntries(const char *directory)
     memcpy(m_entries[0].name, "...", 4);
     m_entries[0].attributes = FS_ATTRIBUTE_DIRECTORY;
     m_readentries = 1;
-    FS_DirectoryEntry entry;
+    // Only the HID menu thread enumerates directories. Static bounded
+    // buffer avoids its 8 KiB stack and cuts SD IPC calls by up to 16x.
+    static FS_DirectoryEntry batch[16];
     u32 count;
+    const size_t prefix=strlen(m_filename)+1;
     while(m_readentries < WUMIIBO_MAX_ENTRIES) {
-        ret = FSDIR_Read(m_fshandle, &count, 1, &entry);
+        ret = FSDIR_Read(m_fshandle, &count, 16, batch);
         if(R_FAILED(ret) || count == 0) break;
+        if(count>16){ret=-1;break;}
+        for(u32 j=0;j<count&&m_readentries<WUMIIBO_MAX_ENTRIES;++j){
+        const auto& entry=batch[j];
         u8 utf8name[sizeof(m_entries[0].name)] = {};
         ssize_t len = utf16_to_utf8(utf8name, entry.name, sizeof(utf8name) - 1);
         if(len <= 0 || static_cast<size_t>(len) >= sizeof(utf8name)) continue;
@@ -40,11 +46,13 @@ Result DirectoryLister::PopulateEntries(const char *directory)
         if(utf8name[0] == '.') continue; // internal registry and favorite metadata
         const bool dir = entry.attributes & FS_ATTRIBUTE_DIRECTORY;
         if(!dir && (len < 4 || strcmp((const char*)utf8name + len - 4, ".bin") != 0)) continue;
-        if(strlen(m_filename) + 1 + len >= sizeof(m_filename)) continue;
+        if(prefix + len >= sizeof(m_filename)) continue;
         auto &item = m_entries[m_readentries++];
         memset(&item, 0, sizeof(item));
         memcpy(item.name, utf8name, len + 1);
         item.attributes = entry.attributes;
+        item.group=AmiiboIndex::Group((const char*)item.name);
+        }
     }
     FSDIR_Close(m_fshandle);
     FSUSER_CloseArchive(m_archive);
@@ -52,7 +60,7 @@ Result DirectoryLister::PopulateEntries(const char *directory)
     std::sort(m_entries + 1, m_entries + m_readentries, [](const DirectoryLister_Filename& a, const DirectoryLister_Filename& b) {
         bool ad = a.attributes & FS_ATTRIBUTE_DIRECTORY, bd = b.attributes & FS_ATTRIBUTE_DIRECTORY;
         if(ad != bd) return ad;
-        int ak=AmiiboIndex::Group((const char*)a.name),bk=AmiiboIndex::Group((const char*)b.name);
+        int ak=a.group,bk=b.group;
         if(ak!=bk)return ak<bk;
         return strcmp((const char*)a.name, (const char*)b.name) < 0;
     });
@@ -65,10 +73,12 @@ const char* const jamo[] = {"ㄱ","ㄲ","ㄴ","ㄷ","ㄸ","ㄹ","ㅁ","ㅂ","ㅃ
 constexpr u64 kBadId = ~u64(0);
 void WaitRelease() { while(getKeysPressed() & 0xfff) svcSleepThread(10000000LL); }
 struct Repeat {
-    u32 old = 0, dir = 0;
+    u32 old = 0, dir = 0, blocked = getKeysPressed() & 0xfff;
     unsigned ticks = 0;
     u32 Poll() {
-        const u32 held = getKeysPressed() & 0xfff;
+        const u32 raw = getKeysPressed() & 0xfff;
+        blocked &= raw;
+        const u32 held = raw & ~blocked;
         u32 down = held & ~old;
         old = held;
         const u32 d = held & DPAD_BUTTONS;
@@ -202,7 +212,8 @@ void DirectoryLister::IndexEntries(){
     Handle f=0;
     if(R_FAILED(FSUSER_OpenFileDirectly(&f,ARCHIVE_SDMC,fsMakePath(PATH_EMPTY,NULL),path,FS_OPEN_READ,0)))return;
     u64 size=0;u32 n=0;
-    unsigned char head[HeaderBytes],trailer[TrailerBytes],block[RecordBytes*16];
+    unsigned char head[HeaderBytes],trailer[TrailerBytes];
+    static unsigned char block[RecordBytes*64];
     bool ok=R_SUCCEEDED(FSFILE_GetSize(f,&size))&&ValidSize(size);
     if(ok)ok=R_SUCCEEDED(FSFILE_Read(f,&n,0,head,sizeof(head)))&&n==sizeof(head)&&
        memcmp(head,Magic,8)==0&&Read64(head+8)==title;
@@ -220,7 +231,7 @@ void DirectoryLister::IndexEntries(){
             auto end=m_entries+m_readentries;
             auto item=std::lower_bound(m_entries+1,end,target,[group](const DirectoryLister_Filename& e,const char* name){
                 if(e.attributes&FS_ATTRIBUTE_DIRECTORY)return true;
-                const int g=AmiiboIndex::Group(reinterpret_cast<const char*>(e.name));
+                const int g=e.group;
                 return g!=group?g<group:strcmp(reinterpret_cast<const char*>(e.name),name)<0;
             });
             if(item!=end&&!(item->attributes&FS_ATTRIBUTE_DIRECTORY)&&strcmp(reinterpret_cast<const char*>(item->name),target)==0){
@@ -238,6 +249,7 @@ void DirectoryLister::IndexEntries(){
 }
 void DirectoryLister::BuildView(){
     m_viewCount=0;
+    std::fill(m_jump,m_jump+41,-1);
     if(m_readentries>WUMIIBO_MAX_ENTRIES)return;
     for(size_t i=1;i<m_readentries;++i){
         auto& e=m_entries[i];
@@ -250,17 +262,16 @@ void DirectoryLister::BuildView(){
         if(s>=23)s=256;
         if(m_onlyFavorites){if(!IsFavorite(id)&&!((!id||id==kBadId)&&IsFavoriteHint(EntryHint(i))))continue;}
         else if(m_series>=0&&s!=m_series&&strcmp(m_filename,m_root)==0)continue;
-        char name[sizeof(e.name)];AmiiboIndex::DisplayName((const char*)e.name,name,sizeof(name));
-        if(!KoreanSearch::Match(name,m_query))continue;
+        if(m_query[0]){
+            char name[sizeof(e.name)];AmiiboIndex::DisplayName((const char*)e.name,name,sizeof(name));
+            if(!KoreanSearch::Match(name,m_query))continue;
+        }
+        if(m_jump[e.group]<0)m_jump[e.group]=int(m_viewCount);
         m_view[m_viewCount++]=i;
     }
 }
 int DirectoryLister::Jump(int group) const{
-    for(size_t i=0;i<m_viewCount;++i){
-        auto& e=m_entries[m_view[i]];
-        if(!(e.attributes&FS_ATTRIBUTE_DIRECTORY)&&AmiiboIndex::Group((const char*)e.name)==group)return int(i);
-    }
-    return -1;
+    return group>=0&&group<41?m_jump[group]:-1;
 }
 void DirectoryLister::Search(){
     char query[sizeof(m_query)];strcpy(query,m_query);
@@ -306,7 +317,7 @@ int DirectoryLister::ChooseSeries(){
     for(int i=0;i<23;++i)if(seen[i])folders[count++]=i;
     if(seen[256])folders[count++]=256;
     if(!m_favorites.count&&count>1)cursor=1;
-    WaitRelease();Repeat input;
+    Repeat input;
     for(;;){
         Draw_ClearFramebuffer();
         Draw_DrawString(5,3,COLOR_TITLE,"아미보 시리즈 선택");
@@ -346,7 +357,7 @@ Result DirectoryLister::ListEntries(){
         int folder=direct>=0?direct:ChooseSeries();direct=-1;if(folder==-3)return -1;
         m_onlyFavorites=folder==-2;m_series=m_onlyFavorites?-1:folder;m_query[0]=0;
         BuildView();
-        int cursor=0,indexPage=0;WaitRelease();Repeat input;
+        int cursor=0,indexPage=0;Repeat input;
         bool redraw=true,touching=false;
         while(true){
             if(redraw){
@@ -363,10 +374,12 @@ Result DirectoryLister::ListEntries(){
                     Draw_DrawStringBounded(20,y,COLOR_WHITE,name,278);
                 }
                 if(!m_viewCount)Draw_DrawString(5,45,COLOR_WHITE,"검색 결과 없음");
-                Draw_DrawSmallString(indexPage==0?284:291,3,COLOR_TITLE,AmiiboIndex::PageLabel(indexPage));
+                Draw_DrawSmallString(indexPage==0?294:291,3,COLOR_TITLE,AmiiboIndex::PageLabel(indexPage));
                 for(int r=0;r<AmiiboIndex::Rows(indexPage);++r){
                     int g=AmiiboIndex::Key(indexPage,r);
-                    Draw_DrawSmallString(g<14?292:297,20+13*r,Jump(g)>=0?COLOR_WHITE:0x7bef,AmiiboIndex::Label(g));
+                    const u32 color=Jump(g)>=0?COLOR_WHITE:0x7bef;
+                    if(g<14)Draw_DrawIndexGlyph(295,21+13*r,color,g);
+                    else Draw_DrawSmallString(297,20+13*r,color,AmiiboIndex::Label(g));
                 }
                 Draw_DrawStringClipped(5,201,COLOR_TITLE,"A 선택 B 뒤로 X 즐겨찾기");
                 Draw_DrawStringClipped(5,221,COLOR_TITLE,"SELECT 검색 Y 초기화 R 목차");

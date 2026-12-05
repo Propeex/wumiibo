@@ -13,14 +13,14 @@ inline int Group(const char* name){
     if(cp>='A'&&cp<='Z')return 14+int(cp-'A');
     return 40;
 }
-inline constexpr const char* korean[]={"가","나","다","라","마","바","사","아","자","차","카","타","파","하"};
+inline constexpr const char* korean[]={"ㄱ","ㄴ","ㄷ","ㄹ","ㅁ","ㅂ","ㅅ","ㅇ","ㅈ","ㅊ","ㅋ","ㅌ","ㅍ","ㅎ"};
 inline constexpr const char* english[]={"A","B","C","D","E","F","G","H","I","J","K","L","M","N","O","P","Q","R","S","T","U","V","W","X","Y","Z"};
 inline int Rows(int page){return page==0?14:page==1?13:14;}
 inline int Key(int page,int row){return page==0?row:page==1?14+row:27+row;}
 inline const char* Label(int key){return key<14?korean[key]:key<40?english[key-14]:"#";}
 inline int Hit(int page,int x,int y){return x>=280&&x<320&&y>=20&&y<20+13*Rows(page)?Key(page,(y-20)/13):-1;}
 inline bool Header(int x,int y){return x>=280&&x<320&&y>=0&&y<20;}
-inline const char* PageLabel(int page){return page==0?"한글":page==1?"A-M":"N-Z";}
+inline const char* PageLabel(int page){return page==0?"KR":page==1?"A-M":"N-Z";}
 inline bool Hex(char c){return(c>='0'&&c<='9')||(c>='A'&&c<='F')||(c>='a'&&c<='f');}
 inline void DisplayName(const char* raw,char* out,size_t size){
     if(!size)return;
@@ -45,7 +45,7 @@ inline void DisplayName(const char* raw,char* out,size_t size){
 }
 inline int Series(uint64_t id){if(!id||id==~uint64_t(0))return 256;return int((id>>8)&255);}
 inline const char* SeriesName(int id){
-    static constexpr const char* labels[]={"슈퍼 스매시브라더스","슈퍼 마리오","Chibi-Robo","요시 울리 월드","스플래툰","동물의 숲","8-Bit Mario","Skylanders","08","젤다의 전설","Shovel Knight","0B","별의 커비","포켓몬스터","마리오 스포츠 슈퍼스타즈","몬스터헌터","BoxBoy!","피크민","파이어 엠블렘","메트로이드","기타","록맨","Diablo"};
+    static constexpr const char* labels[]={"슈퍼 스매시브라더스","슈퍼 마리오","치비로보","요시 울리 월드","스플래툰","동물의 숲","8비트 마리오","스카이랜더스","08","젤다의 전설","셔블 나이트","0B","별의 커비","포켓몬스터","마리오 스포츠 슈퍼스타즈","몬스터헌터","박스보이!","피크민","파이어 엠블렘","메트로이드","기타","록맨","디아블로"};
     return id>=0&&id<23?labels[id]:"기타 파일";
 }
 }

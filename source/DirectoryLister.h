@@ -6,6 +6,7 @@ typedef struct
 {
     uint8_t name[0x51];
     uint8_t attributes;
+    uint8_t group;
 } DirectoryLister_Filename;
 
 class DirectoryLister
@@ -49,6 +50,7 @@ class DirectoryLister
         char m_root[WUMIIBO_PATH_BYTES]{};
         char m_query[40]{};
         u16 m_view[WUMIIBO_MAX_ENTRIES]{};
+    int m_jump[41]{};
         u64 m_ids[WUMIIBO_MAX_ENTRIES]{};
         size_t m_viewCount = 0;
         bool m_onlyFavorites = false;

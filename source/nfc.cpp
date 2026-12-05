@@ -92,7 +92,7 @@ void EventThread(void *arg){
 void hidThread(void *arg){
     NFC* nfc=(NFC*)arg;
     while(true){
-        svcSleepThread(100000000LL);
+        svcSleepThread(30000000LL);
         hidScanInput();
         const u32 combo=nfc->GetMenuCombo();
         if((hidKeysHeld()&combo)!=combo)continue;

@@ -29,6 +29,7 @@
 #include <stdarg.h>
 #include "fmt.h"
 #include "draw.h"
+#include "IndexGlyphs.h"
 #include "font.h"
 #include "hangul_font.generated.h"
 #include "utils.h"
@@ -164,6 +165,12 @@ void Draw_DrawStringBounded(u32 x,u32 y,u32 color,const char* str,u32 right){
       if(x+w>right)break;
       DrawCodepoint(x,y,color,cp);x+=w;
    }
+}
+void Draw_DrawIndexGlyph(u32 x,u32 y,u32 color,unsigned group){
+   if(group>=INDEX_GLYPH_COUNT)return;
+   for(unsigned r=0;r<INDEX_GLYPH_SIDE;++r)
+      for(unsigned c=0;c<INDEX_GLYPH_SIDE;++c)
+         if(index_glyphs[group][r]&(1u<<(INDEX_GLYPH_SIDE-1-c)))PutPixel(x+c,y+r,color);
 }
 void Draw_DrawSmallString(u32 x,u32 y,u32 color,const char* str){
    if(!str||y+12>SCREEN_BOT_HEIGHT)return;

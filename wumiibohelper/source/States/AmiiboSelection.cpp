@@ -4,6 +4,7 @@
 #include "../Utils/ImageCache.hpp"
 #include "../../../source/KoreanSearch.h"
 #include "../../../source/AmiiboIndex.h"
+#include "../../../source/IndexGlyphs.h"
 #include <algorithm>
 #include <cstdlib>
 
@@ -71,6 +72,8 @@ void AmiiboSelection::BuildView(){
         int x=AmiiboIndex::Group(m_amiibos[a].first.c_str()),y=AmiiboIndex::Group(m_amiibos[b].first.c_str());
         return x<y;
     });
+    std::fill(m_jump,m_jump+41,-1);
+    for(size_t i=0;i<m_view.size();++i){int g=AmiiboIndex::Group(m_amiibos[m_view[i]].first.c_str());if(m_jump[g]<0)m_jump[g]=int(i);}
     m_selected=m_top=0;m_touching=false;m_indexPage=0;
     m_lastMove=osGetTime();UpdateStatus();LoadSelectedImage();
 }
@@ -94,11 +97,9 @@ void AmiiboSelection::OpenFolder(){
     BuildView();
 }
 void AmiiboSelection::Jump(int group){
-    for(size_t i=0;i<m_view.size();++i)if(AmiiboIndex::Group(m_amiibos[m_view[i]].first.c_str())==group){
-        if(m_selected==static_cast<int>(i))return;
-        m_selected=static_cast<int>(i);m_top=std::max(0,std::min(m_selected,static_cast<int>(m_view.size())-kRows));
-        m_lastMove=osGetTime();UpdateStatus();return;
-    }
+    if(group<0||group>=41||m_jump[group]<0||m_selected==m_jump[group])return;
+    m_selected=m_jump[group];m_top=std::max(0,std::min(m_selected,static_cast<int>(m_view.size())-kRows));
+    m_lastMove=osGetTime();UpdateStatus();
 }
 void AmiiboSelection::OnStateEnter(App* app){
     m_amiibos=app->GetJsonManager().GetAmiibosForTitles(app->GetTitle());
@@ -110,7 +111,7 @@ void AmiiboSelection::OnStateEnter(App* app){
     }
     m_series=-1;m_query.clear();m_status.clear();m_imageIndex=-2;
     m_indexBuf=C2D_TextBufNew(256);
-    for(int i=0;i<41;++i){ui::ParseText(&m_indexTexts[i],m_indexBuf,AmiiboIndex::Label(i));C2D_TextOptimize(&m_indexTexts[i]);}
+    for(int i=14;i<41;++i){ui::ParseText(&m_indexTexts[i],m_indexBuf,AmiiboIndex::Label(i));C2D_TextOptimize(&m_indexTexts[i]);}
     for(int i=0;i<3;++i){ui::ParseText(&m_indexHeader[i],m_indexBuf,AmiiboIndex::PageLabel(i));C2D_TextOptimize(&m_indexHeader[i]);}
     hidSetRepeatParameters(18,4);BuildFolders();
 }
@@ -206,12 +207,20 @@ void AmiiboSelection::RenderLoop(){
         }
         C2D_DrawRectSolid(280,5,.7f,40,197,C2D_Color32(221,229,237,255));
         C2D_DrawText(&m_indexHeader[m_indexPage],C2D_AlignCenter|C2D_WithColor,300,5,1,.34f,.34f,C2D_Color32(20,95,180,255));
-        bool present[41]{};
-        for(int i:m_view)present[AmiiboIndex::Group(m_amiibos[i].first.c_str())]=true;
+        // Availability is precomputed when the filtered view changes.
         for(int row=0;row<AmiiboIndex::Rows(m_indexPage);++row){
             int g=AmiiboIndex::Key(m_indexPage,row);
-            C2D_DrawText(&m_indexTexts[g],C2D_AlignCenter|C2D_WithColor,300,20+13*row,1,.38f,.38f,
-                present[g]?C2D_Color32(20,95,180,255):C2D_Color32(150,155,160,255));
+            const u32 color=m_jump[g]>=0?C2D_Color32(20,95,180,255):C2D_Color32(150,155,160,255);
+            if(g<INDEX_GLYPH_COUNT){
+                for(int y=0;y<INDEX_GLYPH_SIDE;++y){
+                    for(int x=0;x<INDEX_GLYPH_SIDE;){
+                        if(!(index_glyphs[g][y]&(1u<<(INDEX_GLYPH_SIDE-1-x)))){++x;continue;}
+                        int start=x;
+                        do{++x;}while(x<INDEX_GLYPH_SIDE&&(index_glyphs[g][y]&(1u<<(INDEX_GLYPH_SIDE-1-x))));
+                        C2D_DrawRectSolid(295+start,21+13*row+y,1,x-start,1,color);
+                    }
+                }
+            }else C2D_DrawText(&m_indexTexts[g],C2D_AlignCenter|C2D_WithColor,300,20+13*row,1,.38f,.38f,color);
         }
     }
     C2D_DrawText(&m_help,C2D_AlignCenter,160,201,1,.42f,.42f);
