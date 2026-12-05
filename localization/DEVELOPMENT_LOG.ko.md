@@ -31,3 +31,13 @@
 - 47538336617: 호스트 자동 등록 단위 테스트 및 3DSX 컴파일 성공. 이전 컨테이너 bannertool 문제로 CIA 실패.
 - 47538421058: 호스트 단위 테스트/3DSX/CXI 컴파일 및 Ubuntu host의 bannertool/3dstool/makerom 실행, CIA 파일 생성 성공(파일 크기 test 통과). Docker가 만든 debug-symbols 디렉터리 root 소유라 ctrtool 정보 파일 리다이렉션 단계 Permission denied. CIA 업로드 및 ctrtool 검증 미완료.
 - 출력 두 디렉터리의 소유권을 GitHub Actions runner로 복구한 뒤 패키징을 진행하도록 변경. 다음 CI에서 전체 검증.
+
+## 베타5 통합 CI 성공 — 실기 테스트 대기
+- 빌드 커밋 2c6f91b7294bcc15ccf2d5f40bfefa0f3739ec43; CI 47538579676 전체 성공(호스트 자동등록 테스트, 한글 데이터 검사, CXI/3DSX 컴파일, CIA 생성 및 ctrtool 검사, artifact 업로드).
+- 설치 artifact 15940805597: https://github.com/Propeex/wumiibo/actions/runs/47538579676/artifacts/15940805597
+- 진단 artifact 15940441726: https://github.com/Propeex/wumiibo/actions/runs/47538579676/artifacts/15940441726
+- ZIP 무결성과 3개 바이너리 SHA256 모두 실제 검증. CIA Title ID 0004000000DF1100, TMD version 0.5.0(v80), 1 content. CIA 실기 설치 미검증.
+- 베타4 실기 성공 CXI와 이번 CXI는 SHA256이 완전히 동일(4676def1c5f1cb1c5748e714d85d4e45c1a04a2f5491564297e03367593efda7). CXI 교체 불필요.
+- Helper 3DSX SHA256 9680f200040c9137a986c3e19120629684a07b3f6b3c47ee5cbb4a599405792f
+- CIA SHA256 36ba0fdc3e6ecf815a659d7fea164c4f31917f61a4cc22f490c6aff4ab260590
+- 다음 실기: 기존 /wumiibo/ 백업, 새 3DSX로 자동등록/재실행/START 및 HOME 검증, CIA 독립 실행. 기존 CXI 보존. 다음 기능 계획 NEXT_FEATURES.ko.md. 프로그램/DB GitHub 업데이트, 즐겨찾기/검색/폴더 분류, DB 전수 검수는 아직 구현/완료 전.
