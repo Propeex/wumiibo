@@ -144,3 +144,7 @@
 - UI는 시리즈별 가상 폴더, 오른쪽 세로 한 열(한글 14개/A–M/N–Z+#) 전환, 선택 글자로 이동. 관성 없음. 게임 내 이름만 표시. 기존 실제 파일은 그대로 유지. NFC 태그 수명 수정 및 ETA 평활화 포함. CI 및 실기 검증 후 배포.
 
 - CI 47549704317: 복구 안내 번역 중 C++ 식별자 IsRecovery까지 바뀐 컴파일 오류. 식별자 복원. 호스트 테스트 전부 통과했으며 수정 후 재빌드.
+
+## 베타8 설치 단순화 — 수동 manifest 폐기
+- 사용자 요청: SD:/cias/program-manifest.json 수동 복사/보관 불필요. 메인 앱 일반 실행 및 DB 업데이트에 원래 필요 없음. 프로그램 업데이트 전 현재 설치 TMD 버전을 확인하고 동일 버전 GitHub release의 program-manifest.json 및 이전 CIA를 SD:/3ds/wumiibo/update/program-<TMD버전>/에 자동 준비. 이전 CIA 설치 파일이 SD:/cias/wumiibohelper.cia에 남아 있으면 공개 해시 검증 후 재사용하고 없으면 GitHub에서 다운로드. 복구 정보나 이전 버전 asset이 없으면 설치 준비를 중단. 동일 버전 번호로 다른 빌드를 배포하지 않는 것이 전제이며 설치 콘텐츠 전체의 해시 대조는 아직 구현하지 않음. GitHub release에는 앞으로 program-manifest.json asset을 포함해야 함. 기존 수동 /cias manifest 요구 제거. 사용자는 CIA와 CXI만 복사, 3DSX는 선택. 새 버전 자동 설치 및 복구는 실제 릴리스/권한 검증 전 비활성.
+- 세로 목차 실제 정렬은 한글 그룹 -> A-Z -> 기타, 게임 내 헤더가 목차와 겹치지 않게 제한, CIA에서 같은 목차를 누르고 있을 때 이미지 로딩 타이머 불필요 초기화 방지.

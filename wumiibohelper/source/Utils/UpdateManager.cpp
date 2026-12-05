@@ -195,6 +195,40 @@ std::string UpdateDatabase(const Cancel& cancel,const Status& status){
 }
 bool HasPendingProgram(){std::string s;return ReadFile(std::string(kRoot)+"/pending",s,32)&&!s.empty();}
 bool HasRollback(){struct stat st{};return stat((std::string(kRoot)+"/rollback.json").c_str(),&st)==0;}
+// Download a verified rollback package for the currently published version.
+// Users never need to copy a release manifest to the SD card.
+namespace {
+bool PreparePrevious(uint32_t version,const Cancel& cancel,const Status& status){
+    auto dir=ProgramDir(version);
+    if(!Dir(dir))return false;
+    auto path=dir+"/manifest.json",tmp=path+".part";
+    DynamicJsonDocument d(65536);uint32_t parsed=0;std::string bytes;
+    auto load=[&](const std::string& file){
+        d.clear();return ReadFile(file,bytes,65536)&&Manifest(bytes,"program",d,parsed)&&parsed==version;
+    };
+    FileSpec spec;
+    if(!load(path)||!Spec(d["files"].as<JsonObject>(),kFiles[0],kMax[0],spec)){
+        status("이전 버전 복구 정보 확인 중");
+        if(!Fetch(Asset("program",version,"program-manifest.json"),tmp,65536,cancel)||
+           !load(tmp)||!Spec(d["files"].as<JsonObject>(),kFiles[0],kMax[0],spec)){
+            remove(tmp.c_str());return false;
+        }
+        if(remove(path.c_str())!=0&&errno!=ENOENT)return false;
+        if(rename(tmp.c_str(),path.c_str())!=0)return false;
+    }
+    auto cia=dir+"/"+kFiles[0];
+    if(VerifyFile(cia,spec.size,spec.hash))return true;
+    status("이전 CIA 복구 파일 준비 중");
+    auto partial=cia+".part";
+    // Reuse the user's installation CIA only if its published hash matches.
+    bool ok=VerifyFile("/cias/wumiibohelper.cia",spec.size,spec.hash)&&
+        CopyVerified("/cias/wumiibohelper.cia",partial,spec.hash,spec.size);
+    if(!ok)ok=Fetch(Asset("program",version,kFiles[0]),partial,spec.size,cancel)&&VerifyFile(partial,spec.size,spec.hash);
+    if(!ok||(cancel&&cancel())){remove(partial.c_str());return false;}
+    if(remove(cia.c_str())!=0&&errno!=ENOENT)return false;
+    return rename(partial.c_str(),cia.c_str())==0&&VerifyFile(cia,spec.size,spec.hash);
+}
+}
 std::string StageProgram(const Cancel& cancel,const Status& status){
     if(HasRollback())return "복구 작업이 남아 있습니다.\n홈브루 복구 실행기를 실행하세요.";
     DynamicJsonDocument d(65536);uint32_t v=0;std::string text;
@@ -204,6 +238,12 @@ std::string StageProgram(const Cancel& cancel,const Status& status){
     if(v<=kAppVersion)return "현재 프로그램이 최신입니다.";
     if(v>65535||!d["min_recovery"].is<uint32_t>()||d["min_recovery"].as<uint32_t>()>kAppVersion)return "복구 프로그램을 먼저 갱신해야 합니다.";
     FileSpec specs[3];for(int i=0;i<3;++i)if(!Spec(d["files"].as<JsonObject>(),kFiles[i],kMax[i],specs[i]))return "잘못된 업데이트 정보";
+    u64 installedId=kTitle;AM_TitleInfo installed{};
+    if(R_FAILED(AM_GetTitleInfo(MEDIATYPE_SD,1,&installedId,&installed))||
+       installed.titleID!=kTitle||installed.version!=kAppVersion)
+        return "현재 설치 버전 확인 실패\n기존 프로그램 유지";
+    if(!PreparePrevious(installed.version,cancel,status))
+        return "이전 버전 복구 파일 확인 실패\n기존 프로그램 유지";
     auto dir=ProgramDir(v);
     if(!Dir(dir))return "업데이트 폴더 생성 실패";
     auto pending=std::string(kRoot)+"/pending";
@@ -329,8 +369,6 @@ bool Snapshot(BackupInfo& b,const Status& status){
     auto previous=ProgramDir(b.old);
     if(ReadProgramManifest(previous+"/manifest.json",b.old,specs)&&VerifyFile(previous+"/"+kFiles[0],specs[0].size,specs[0].hash)){
         manifest=previous+"/manifest.json";cia=previous+"/"+kFiles[0];
-    }else if(ReadProgramManifest("/cias/program-manifest.json",b.old,specs)&&VerifyFile("/cias/wumiibohelper.cia",specs[0].size,specs[0].hash)){
-        manifest="/cias/program-manifest.json";cia="/cias/wumiibohelper.cia";
     }else return false; // an exact previous CIA package is mandatory
     if(!CiaInfo(cia,b.old)||!Dir(Backup))return false;
     b.files[0]=specs[0];
@@ -388,7 +426,7 @@ std::string ApplyProgram(const Status& status){
     if(!HasPendingProgram())return "설치 대기 중인 업데이트 없음";
     BackupInfo b;FileSpec specs[3];
     if(!CurrentVersion(b.old)||!Staged(b.next,specs)||b.next<=b.old)return "설치 버전 또는 준비 파일 검증 실패\n현재 버전 유지";
-    if(!Snapshot(b,status))return "이전 설치 파일 백업 실패\n현재 버전 유지\n/cias의 기존 CIA와 manifest를 확인하세요.";
+    if(!Snapshot(b,status))return "이전 설치 파일 백업 실패\n현재 버전 유지\n메인 앱에서 복구 파일을 다시 준비하세요.";
     auto dir=ProgramDir(b.next);const auto module=b.enabled?Active:Disabled;
     status("모듈 업데이트 중");
     bool ok=Replace(dir+"/"+kFiles[1],module,specs[1]);

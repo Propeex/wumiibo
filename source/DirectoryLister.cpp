@@ -51,8 +51,8 @@ Result DirectoryLister::PopulateEntries(const char *directory)
     std::sort(m_entries + 1, m_entries + m_readentries, [](const DirectoryLister_Filename& a, const DirectoryLister_Filename& b) {
         bool ad = a.attributes & FS_ATTRIBUTE_DIRECTORY, bd = b.attributes & FS_ATTRIBUTE_DIRECTORY;
         if(ad != bd) return ad;
-        bool ak = a.name[0] >= 0x80, bk = b.name[0] >= 0x80;
-        if(ak != bk) return ak;
+        int ak=AmiiboIndex::Group((const char*)a.name),bk=AmiiboIndex::Group((const char*)b.name);
+        if(ak!=bk)return ak<bk;
         return strcmp((const char*)a.name, (const char*)b.name) < 0;
     });
     return 0;
@@ -311,7 +311,7 @@ Result DirectoryLister::ListEntries(){
         while(true){
             if(redraw){
                 Draw_ClearFramebuffer();
-                Draw_DrawStringClipped(5,2,COLOR_TITLE,m_onlyFavorites?"즐겨찾기":AmiiboIndex::SeriesName(m_series));
+                Draw_DrawStringBounded(5,2,COLOR_TITLE,m_onlyFavorites?"즐겨찾기":AmiiboIndex::SeriesName(m_series),278);
                 const int start=(cursor/NO_OF_AMIIBOS_PER_PAGE)*NO_OF_AMIIBOS_PER_PAGE;
                 for(int i=start;i<(int)m_viewCount&&i<start+NO_OF_AMIIBOS_PER_PAGE;++i){
                     size_t entry=m_view[i];auto& item=m_entries[entry];int y=20+(i-start)*18;

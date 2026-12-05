@@ -62,6 +62,10 @@ void AmiiboSelection::BuildView(){
         if(m_series>=0&&series!=m_series)continue;
         m_view.push_back(i);
     }
+    std::stable_sort(m_view.begin(),m_view.end(),[this](int a,int b){
+        int x=AmiiboIndex::Group(m_amiibos[a].first.c_str()),y=AmiiboIndex::Group(m_amiibos[b].first.c_str());
+        return x<y;
+    });
     m_selected=m_top=0;m_touching=false;m_indexPage=0;
     m_lastMove=osGetTime();UpdateStatus();LoadSelectedImage();
 }
@@ -86,6 +90,7 @@ void AmiiboSelection::OpenFolder(){
 }
 void AmiiboSelection::Jump(int group){
     for(size_t i=0;i<m_view.size();++i)if(AmiiboIndex::Group(m_amiibos[m_view[i]].first.c_str())==group){
+        if(m_selected==static_cast<int>(i))return;
         m_selected=static_cast<int>(i);m_top=std::max(0,std::min(m_selected,static_cast<int>(m_view.size())-kRows));
         m_lastMove=osGetTime();UpdateStatus();return;
     }
