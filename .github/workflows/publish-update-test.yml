@@ -17,14 +17,14 @@ jobs:
     steps:
     - uses: actions/checkout@v4
       with:
-        ref: korean-localization
+        ref: ${{ github.sha }}
         token: ${{ secrets.WUMIIBO_RELEASE_TOKEN || github.token }}
     - name: Check release authorization
       env:
         GH_TOKEN: ${{ secrets.WUMIIBO_RELEASE_TOKEN }}
       run: |
         if [ -z "$GH_TOKEN" ]; then
-          echo "::error::GitHub rejected the Actions integration release request (403). Configure repository secret WUMIIBO_RELEASE_TOKEN with repository-scoped Contents read/write and Actions read, or publish releases manually. Never paste credentials into chat."
+          echo "::error::GitHub rejected the Actions integration release request (403). Configure repository secret WUMIIBO_RELEASE_TOKEN with repository-scoped Contents read/write, Actions read, and Workflows read/write when tagging workflow-changing commits, or publish releases manually. Never paste credentials into chat."
           exit 1
         fi
     - name: Publish exact existing artifacts without rebuilding
