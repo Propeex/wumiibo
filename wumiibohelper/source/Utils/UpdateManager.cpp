@@ -115,7 +115,7 @@ bool Fetch(const std::string& url,const std::string& path,uint64_t max,const Can
     FILE* f=fopen(path.c_str(),"wb");if(!f)return false;
     CURL* c=curl_easy_init();if(!c){fclose(f);return false;}
     Sink sink{f,max,0,&cancel};
-    curl_easy_setopt(c,CURLOPT_URL,url.c_str());curl_easy_setopt(c,CURLOPT_USERAGENT,"Wumiibo-KR/0.7");
+    curl_easy_setopt(c,CURLOPT_URL,url.c_str());curl_easy_setopt(c,CURLOPT_USERAGENT,"Wumiibo-KR/0.8");
     const bool release = url.rfind("https://github.com/Propeex/wumiibo/releases/download/",0)==0;
     bool tls = curl_easy_setopt(c,CURLOPT_SSL_VERIFYPEER,1L)==CURLE_OK &&
         curl_easy_setopt(c,CURLOPT_SSL_VERIFYHOST,2L)==CURLE_OK &&
@@ -181,6 +181,7 @@ std::string UpdateDatabase(const Cancel& cancel,const Status& status){
     if(!ChannelManifest("database",text,d,remote,cancel))return "업데이트 확인 실패\n기존 데이터 유지";
     DynamicJsonDocument current(2*1024*1024);uint32_t local=0;int slot=-1;
     if(!LoadDb(current,local,slot))return "기존 데이터 확인 실패";
+    if(remote==0)return "아직 배포된 DB 업데이트가 없습니다."; 
     if(remote<=local)return "현재 데이터베이스가 최신입니다.";
     if(!d["min_app"].is<uint32_t>()||d["min_app"].as<uint32_t>()>kAppVersion)return "프로그램 업데이트가 먼저 필요합니다.";
     FileSpec spec;if(!Spec(d["files"].as<JsonObject>(),"database.json",kDbMax,spec))return "잘못된 업데이트 정보\n기존 데이터 유지";
@@ -195,10 +196,11 @@ std::string UpdateDatabase(const Cancel& cancel,const Status& status){
 bool HasPendingProgram(){std::string s;return ReadFile(std::string(kRoot)+"/pending",s,32)&&!s.empty();}
 bool HasRollback(){struct stat st{};return stat((std::string(kRoot)+"/rollback.json").c_str(),&st)==0;}
 std::string StageProgram(const Cancel& cancel,const Status& status){
-    if(HasRollback())return "복구 작업이 남아 있습니다.\nRecovery 앱을 실행하세요.";
+    if(HasRollback())return "복구 작업이 남아 있습니다.\n홈브루 복구 실행기를 실행하세요.";
     DynamicJsonDocument d(65536);uint32_t v=0;std::string text;
     status("GitHub 프로그램 버전 확인 중");
     if(!ChannelManifest("program",text,d,v,cancel))return "업데이트 확인 실패\n기존 버전 유지";
+    if(v==0)return "아직 배포된 프로그램 업데이트가 없습니다.";
     if(v<=kAppVersion)return "현재 프로그램이 최신입니다.";
     if(v>65535||!d["min_recovery"].is<uint32_t>()||d["min_recovery"].as<uint32_t>()>kAppVersion)return "복구 프로그램을 먼저 갱신해야 합니다.";
     FileSpec specs[3];for(int i=0;i<3;++i)if(!Spec(d["files"].as<JsonObject>(),kFiles[i],kMax[i],specs[i]))return "잘못된 업데이트 정보";
@@ -217,7 +219,7 @@ std::string StageProgram(const Cancel& cancel,const Status& status){
     }
     if(cancel&&cancel())return "업데이트 취소";
     if(!WriteFile(dir+"/manifest.json",text)||!WriteFile(pending,std::to_string(v)))return "준비 정보 저장 실패";
-    return "다운로드 및 검증 완료\n앱 종료 후 Recovery에서 설치하세요.";
+    return "다운로드 및 검증 완료\n홈브루 복구 실행기에서 설치하세요.\n기존 프로그램은 변경하지 않았습니다.";
 }
 }
 
@@ -319,7 +321,10 @@ bool Snapshot(BackupInfo& b,const Status& status){
     if(HasRollback()||!Remove(CiaAttempted))return false;
     bool active=Exists(Active),disabled=Exists(Disabled);
     if(active==disabled)return false; // ambiguous/missing module: do not modify it
-    b.enabled=active;b.homebrew=Exists(Homebrew);
+    b.enabled=active;
+    // The optional recovery 3DSX may itself be executing. Keep that exact
+    // recovery binary instead of replacing it in the same transaction.
+    b.homebrew=false;
     FileSpec specs[3];std::string manifest,cia;
     auto previous=ProgramDir(b.old);
     if(ReadProgramManifest(previous+"/manifest.json",b.old,specs)&&VerifyFile(previous+"/"+kFiles[0],specs[0].size,specs[0].hash)){
@@ -368,7 +373,9 @@ bool Rollback(const BackupInfo& b,const Status& status){
 }
 bool IsRecoveryProcess(){
     u32 pid=0;FS_ProgramInfo info{};
-    return R_SUCCEEDED(svcGetProcessId(&pid,CUR_PROCESS_HANDLE))&&R_SUCCEEDED(FSUSER_GetProgramLaunchInfo(&info,pid))&&info.programId==kRecoveryTitle;
+    // Never overwrite a CIA that is currently the running process.
+    return envIsHomebrew()&&R_SUCCEEDED(svcGetProcessId(&pid,CUR_PROCESS_HANDLE))&&
+        R_SUCCEEDED(FSUSER_GetProgramLaunchInfo(&info,pid))&&info.programId!=kTitle;
 }
 }
 std::string ApplyProgram(const Status& status){
@@ -396,6 +403,6 @@ std::string ApplyProgram(const Status& status){
             return "프로그램 업데이트 완료\n본체를 재시작하세요.";
         }
     }
-    return Rollback(b,status)?"업데이트 실패\n이전 버전 복원 완료\n본체를 재시작하세요.":"업데이트 및 자동 복구 실패\n백업을 보존했습니다.\nRecovery를 다시 실행하거나 FBI로 복구하세요.";
+    return Rollback(b,status)?"업데이트 실패\n이전 버전 복원 완료\n본체를 재시작하세요.":"업데이트 및 자동 복구 실패\n백업을 보존했습니다.\n복구 실행기를 다시 실행하거나 FBI로 복구하세요.";
 }
 }

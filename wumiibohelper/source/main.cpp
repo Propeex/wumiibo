@@ -1,7 +1,7 @@
 #include "app.hpp"
 #include "Utils/UpdateManager.hpp"
 int main(){
-    u32 pid=0;FS_ProgramInfo info{};
-    const bool recovery=R_SUCCEEDED(svcGetProcessId(&pid,CUR_PROCESS_HANDLE))&&R_SUCCEEDED(FSUSER_GetProgramLaunchInfo(&info,pid))&&info.programId==Utils::Updates::kRecoveryTitle;
+    // Recovery is optional Homebrew Launcher operation, never a second CIA.
+    const bool recovery=envIsHomebrew()&&(Utils::Updates::HasRollback()||Utils::Updates::HasPendingProgram());
     App app;app.Intialize(recovery);app.RunLoop();app.Finalize();return 0;
 }

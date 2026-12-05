@@ -277,6 +277,7 @@ int DirectoryLister::ChooseSeries(){
     folders[count++]=-2;
     for(int i=0;i<23;++i)if(seen[i])folders[count++]=i;
     if(seen[256])folders[count++]=256;
+    if(!m_favorites.count&&count>1)cursor=1;
     WaitRelease();Repeat input;
     for(;;){
         Draw_ClearFramebuffer();

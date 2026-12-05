@@ -12,3 +12,9 @@
 2. 주 앱에서 프로그램 업데이트 확인/다운로드, 검증 완료 시 앱 종료. 홈 메뉴의 Wumiibo-KR Recovery 실행, A 설치. 프로그램이 현재 실행 중인 주 앱을 덮어쓰지 않도록 분리.
 3. 이전 설치 버전 확인 및 기존 CIA/모듈/선택적 3DSX 백업, journal 후 교체. 활성/비활성 상태 유지. 성공 후 재부팅. 중단 journal이 남으면 Recovery 재실행/A로 이전 버전 복원. 실패 시 SD:/3ds/wumiibo/update/rollback/wumiibohelper.cia를 FBI로 수동 설치, 백업 CXI를 이전 활성 상태의 정확한 경로에 복사. 임의로 활성/비활성 CXI 두 개를 두지 않음. 기존 BIN/UID/DB는 변경하지 않음.
 4. 전원 차단 또는 AM이 이전 버전 재설치를 거부할 때 자동 복구를 보장하지 못함. 외부 PC 백업을 권장. 최초 배포 전 실제 기기 업데이트 및 실패 복원 검증 필요.
+
+## 베타8 단일 CIA 배포 정책 (이전 Recovery CIA 설명보다 우선)
+- 빌드 0.8.0(v128), 홈 화면 Wumiibo-KR 단일 CIA. wumiiborecovery.cia 생성 폐기. 별도 Title ID 0004000000DF1200을 신규 설치하지 않는다. 이전 시험용 Recovery CIA가 설치되어 있으면 본체 데이터 관리에서 해당 Recovery 앱만 삭제할 수 있다.
+- DB 업데이트는 주 앱에 유지. GitHub 채널 version 0이면 배포 없음으로 명시. 프로그램 업데이트는 기존 CIA 실행 중 자체 덮어쓰기를 하지 않으며, 검증된 다운로드 준비만 한다. 선택적 SD:/3ds/wumiibohelper/wumiibohelper.3dsx를 Homebrew Launcher에서 실행하고 pending/journal이 있는 경우 복구/설치 모드에 진입. envIsHomebrew 및 실제 실행 title이 주 CIA가 아닌지 확인한다. HBL AM 권한 미확인, 실패 시 변경 전 중단 또는 기존 복원 시도. 이 흐름은 주 CIA 안에서 완료되는 완전 자동 설치는 아님. 기존 요구에 맞는 단일 CIA 완전 자동 업데이트는 미완성. 채널은 계속 비활성.
+- 실행 중일 수 있는 선택적 복구 3DSX는 프로그램 설치 거래에서 자동 교체하지 않으며, 복구 도구 버전이 부족할 경우 수동 교체 필요. 이전 CIA/활성 또는 비활성 CXI 검증 백업 필수, SD:/cias/wumiibohelper.cia와 program-manifest.json 유지. 자동 복구를 보장하지 않음. 프로그램/DB 실제 다운로드/설치는 새 배포가 없는 상태에서는 실기 검증 불가.
+- UI는 시리즈별 가상 폴더, 오른쪽 세로 한 열(한글 14개/A–M/N–Z+#) 전환, 선택 글자로 이동. 관성 없음. 게임 내 이름만 표시. 기존 실제 파일은 그대로 유지. NFC 태그 수명 수정 및 ETA 평활화 포함. CI 및 실기 검증 후 배포.

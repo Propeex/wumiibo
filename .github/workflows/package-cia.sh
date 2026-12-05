@@ -16,17 +16,11 @@ chmod +x "$romfs"
 cd "$root/wumiibohelper"
 "$banner" makebanner -i cia/banner.png -ca cia/audio.cwav -o "$tmp/banner.bnr"
 "$romfs" -ctf romfs "$tmp/romfs.bin" --romfs-dir romfs
-"$root/package-tools/makerom" -f cia -o wumiibohelper.cia -target t -major 0 -minor 7 -micro 0 -elf wumiibohelper.elf -icon wumiibohelper.smdh -banner "$tmp/banner.bnr" -rsf cia/wumiibohelper.rsf -romfs "$tmp/romfs.bin"
+"$root/package-tools/makerom" -f cia -o wumiibohelper.cia -target t -major 0 -minor 8 -micro 0 -elf wumiibohelper.elf -icon wumiibohelper.smdh -banner "$tmp/banner.bnr" -rsf cia/wumiibohelper.rsf -romfs "$tmp/romfs.bin"
 test -s wumiibohelper.cia
-"$banner" makesmdh -i gfx/icon_app.png -s "Wumiibo-KR Recovery" -l "Safe program updater and recovery" -p "Wumiibo-KR" -o "$tmp/recovery.smdh"
-sed -e 's/0xDF11/0xDF12/' -e 's/CTR-N-WUMI/CTR-N-WUMR/' cia/wumiibohelper.rsf > "$tmp/recovery.rsf"
-"$root/package-tools/makerom" -f cia -o wumiiborecovery.cia -target t -major 0 -minor 7 -micro 0 -elf wumiibohelper.elf -icon "$tmp/recovery.smdh" -banner "$tmp/banner.bnr" -rsf "$tmp/recovery.rsf" -romfs "$tmp/romfs.bin"
-test -s wumiiborecovery.cia
-"$root/package-tools/ctrtool" -i wumiiborecovery.cia > "$root/debug-symbols/recovery-cia-info.txt"
-mv wumiiborecovery.cia "$root/0004013000004002/"
 cp romfs/database.json "$root/0004013000004002/database.json"
 "$root/package-tools/ctrtool" -i wumiibohelper.cia > "$root/debug-symbols/helper-cia-info.txt"
 mv wumiibohelper.cia "$root/0004013000004002/"
 cd "$root/0004013000004002"
-python3 "$root/scripts/generate_release_manifests.py" "$PWD" 112
-sha256sum 0004013000004002.cxi wumiibohelper.3dsx wumiibohelper.cia wumiiborecovery.cia database.json program-manifest.json database-manifest.json > SHA256SUMS.txt
+python3 "$root/scripts/generate_release_manifests.py" "$PWD" 128
+sha256sum 0004013000004002.cxi wumiibohelper.3dsx wumiibohelper.cia database.json program-manifest.json database-manifest.json > SHA256SUMS.txt

@@ -5,9 +5,8 @@
 #include "DatabaseSchema.hpp"
 namespace Utils::Updates {
 constexpr const char* kRoot = "/3ds/wumiibo/update";
-constexpr uint32_t kAppVersion = 112; // CIA TMD 0.7.0
+constexpr uint32_t kAppVersion = 128; // CIA TMD 0.8.0
 constexpr uint64_t kTitle = 0x0004000000DF1100ULL;
-constexpr uint64_t kRecoveryTitle = 0x0004000000DF1200ULL;
 using Cancel = std::function<bool()>;
 using Status = std::function<void(const std::string&)>;
 bool ReadFile(const std::string& path, std::string& data, size_t max);
