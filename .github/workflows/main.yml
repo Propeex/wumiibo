@@ -19,6 +19,8 @@ jobs:
       run: g++ -std=c++17 -Wall -Wextra -Werror scripts/test_registry.cpp wumiibohelper/source/Utils/AutoRegister.cpp -o /tmp/test_registry && /tmp/test_registry
     - name: Test program update transaction (host)
       run: g++ -std=c++17 -Wall -Wextra -Werror scripts/test_update_transaction.cpp -o /tmp/test_update && /tmp/test_update
+    - name: Test update byte ETA (host)
+      run: g++ -std=c++17 -Wall -Wextra -Werror scripts/test_update_eta.cpp -o /tmp/test_update_eta && /tmp/test_update_eta
     - name: Test registration ETA (host)
       run: g++ -std=c++17 -Wall -Wextra -Werror scripts/test_eta.cpp -o /tmp/test_eta && /tmp/test_eta
     - name: Test single-column index and display names (host)

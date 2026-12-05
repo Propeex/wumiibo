@@ -1,5 +1,6 @@
 #include "UpdateManager.hpp"
 #include "ProgramTransaction.hpp"
+#include "UpdateEta.hpp"
 #include <3ds.h>
 #include <curl/curl.h>
 #include <mbedtls/sha256.h>
@@ -63,7 +64,38 @@ struct Socket {
     }
     ~Socket(){if(curl)curl_global_cleanup();if(net)socExit();free(buf);}
 };
-struct Sink {FILE* f;uint64_t max,written=0;const Cancel* cancel;};
+// Stage-local progress only: network, SD copy, hash verification and AM
+// installation have different speeds; do not combine them into a false global ETA.
+Progress Phase(const Status& status,const std::string& label,uint64_t total){
+    return [status,label,total,eta=UpdateEta(0),start=uint64_t(0),last=uint64_t(0),shown=false,finished=false](uint64_t done) mutable {
+        if(!status||finished)return;
+        const uint64_t now=osGetTime();
+        if(!shown){start=last=now;eta=UpdateEta(now);}
+        done=std::min(done,total);
+        eta.Observe(now,done);
+        if(shown&&now>=last&&now-last<750&&done<total)return;
+        shown=true;last=now;finished=done==total;
+        const unsigned pct=total?unsigned(done*100/total):0;
+        char size[100]{};
+        if(total>=1024*1024)snprintf(size,sizeof(size),"%llu.%02llu / %llu.%02llu MB (%u%%)",
+            (unsigned long long)(done/1048576),(unsigned long long)((done%1048576)*100/1048576),
+            (unsigned long long)(total/1048576),(unsigned long long)((total%1048576)*100/1048576),pct);
+        else snprintf(size,sizeof(size),"%llu / %llu KB (%u%%)",
+            (unsigned long long)(done/1024),(unsigned long long)((total+1023)/1024),pct);
+        const auto elapsed=now>=start?(now-start)/1000:0;
+        std::string msg=label+"\n"+size+"\n";
+        if(done==total)msg+="마무리 중";
+        else if(eta.Stalled(now))msg+="처리 대기 중";
+        else if(!eta.Ready(now))msg+="남은 시간 계산 중";
+        else {
+            const auto sec=eta.Seconds(total,done);
+            msg+="남은 시간 약 "+std::to_string(sec/60)+"분 "+std::to_string(sec%60)+"초";
+        }
+        msg+="\n경과 "+std::to_string(elapsed/60)+"분 "+std::to_string(elapsed%60)+"초";
+        status(msg);
+    };
+}
+struct Sink {FILE* f;uint64_t max,written=0;const Cancel* cancel;const Progress* progress;};
 size_t WriteNet(char* p,size_t a,size_t b,void* arg){
     auto& s=*static_cast<Sink*>(arg);
     if(a&&b>SIZE_MAX/a)return 0;size_t n=a*b;
@@ -71,7 +103,10 @@ size_t WriteNet(char* p,size_t a,size_t b,void* arg){
     size_t w=fwrite(p,1,n,s.f);s.written+=w;return w;
 }
 int Transfer(void* arg,curl_off_t,curl_off_t,curl_off_t,curl_off_t){
-    auto* c=static_cast<const Cancel*>(arg);return c&&*c&&(*c)()?1:0;
+    auto& s=*static_cast<Sink*>(arg);
+    if(s.cancel&&*s.cancel&&(*s.cancel)())return 1;
+    if(s.progress&&*s.progress)(*s.progress)(s.written);
+    return 0;
 }
 }
 std::string Digest(const std::string& data){Sha s;s.Add(data.data(),data.size());return s.Finish();}
@@ -90,32 +125,35 @@ bool WriteFile(const std::string& path,const std::string& data){
     return ok;
 }
 bool MakeDirs(){return Dir("/3ds")&&Dir("/3ds/wumiibo")&&Dir(kRoot);}
-bool FileDigest(const std::string& path,std::string& hash,uint64_t& size){
+bool FileDigest(const std::string& path,std::string& hash,uint64_t& size,const Progress& progress){
     FILE* f=fopen(path.c_str(),"rb");if(!f)return false;
-    Sha h;unsigned char buf[4096];size=0;
-    for(;;){size_t n=fread(buf,1,sizeof(buf),f);if(n){h.Add(buf,n);size+=n;}if(n<sizeof(buf))break;}
+    Sha h;unsigned char buf[4096];size=0;if(progress)progress(0);
+    for(;;){size_t n=fread(buf,1,sizeof(buf),f);if(n){h.Add(buf,n);size+=n;if(progress)progress(size);}if(n<sizeof(buf))break;}
     bool ok=!ferror(f);if(fclose(f)!=0)ok=false;hash=h.Finish();return ok&&ValidHash(hash);
 }
-bool VerifyFile(const std::string& path,uint64_t size,const std::string& hash){
-    std::string actual;uint64_t n=0;return ValidHash(hash)&&FileDigest(path,actual,n)&&n==size&&actual==hash;
+bool VerifyFile(const std::string& path,uint64_t size,const std::string& hash,const Progress& progress){
+    struct stat st{};
+    if(stat(path.c_str(),&st)!=0||st.st_size<0||uint64_t(st.st_size)!=size)return false;
+    std::string actual;uint64_t n=0;return ValidHash(hash)&&FileDigest(path,actual,n,progress)&&n==size&&actual==hash;
 }
-bool CopyVerified(const std::string& from,const std::string& to,const std::string& hash,uint64_t size){
-    if(from==to)return VerifyFile(from,size,hash);
+bool CopyVerified(const std::string& from,const std::string& to,const std::string& hash,uint64_t size,const Progress& copy,const Progress& verify){
+    if(from==to)return VerifyFile(from,size,hash,verify);
     FILE* in=fopen(from.c_str(),"rb");if(!in)return false;
     FILE* out=fopen(to.c_str(),"wb");if(!out){fclose(in);return false;}
-    unsigned char buf[4096];bool ok=true;uint64_t total=0;
-    for(;;){size_t n=fread(buf,1,sizeof(buf),in);if(n){total+=n;if(total>size||fwrite(buf,1,n,out)!=n){ok=false;break;}}if(n<sizeof(buf))break;}
+    unsigned char buf[4096];bool ok=true;uint64_t total=0;if(copy)copy(0);
+    for(;;){size_t n=fread(buf,1,sizeof(buf),in);if(n){total+=n;if(total>size||fwrite(buf,1,n,out)!=n){ok=false;break;}if(copy)copy(total);}if(n<sizeof(buf))break;}
     if(ferror(in))ok=false;if(fclose(in)!=0)ok=false;
     if(fflush(out)!=0)ok=false;if(fclose(out)!=0)ok=false;
-    return ok&&VerifyFile(to,size,hash);
+    return ok&&VerifyFile(to,size,hash,verify);
 }
-bool Fetch(const std::string& url,const std::string& path,uint64_t max,const Cancel& cancel){
+bool Fetch(const std::string& url,const std::string& path,uint64_t max,const Cancel& cancel,const Progress& progress){
     if(url.rfind("https://raw.githubusercontent.com/Propeex/wumiibo/",0)!=0&&
        url.rfind("https://github.com/Propeex/wumiibo/releases/download/",0)!=0)return false;
     Socket socket;if(!socket.curl)return false;
     FILE* f=fopen(path.c_str(),"wb");if(!f)return false;
     CURL* c=curl_easy_init();if(!c){fclose(f);return false;}
-    Sink sink{f,max,0,&cancel};
+    Sink sink{f,max,0,&cancel,&progress};
+    if(progress)progress(0);
     curl_easy_setopt(c,CURLOPT_URL,url.c_str());curl_easy_setopt(c,CURLOPT_USERAGENT,"Wumiibo-KR/0.8");
     const bool release = url.rfind("https://github.com/Propeex/wumiibo/releases/download/",0)==0;
     bool tls = curl_easy_setopt(c,CURLOPT_SSL_VERIFYPEER,1L)==CURLE_OK &&
@@ -130,11 +168,12 @@ bool Fetch(const std::string& url,const std::string& path,uint64_t max,const Can
     curl_easy_setopt(c,CURLOPT_CONNECTTIMEOUT,15L);curl_easy_setopt(c,CURLOPT_TIMEOUT,300L);
     curl_easy_setopt(c,CURLOPT_LOW_SPEED_LIMIT,64L);curl_easy_setopt(c,CURLOPT_LOW_SPEED_TIME,25L);
     curl_easy_setopt(c,CURLOPT_WRITEFUNCTION,WriteNet);curl_easy_setopt(c,CURLOPT_WRITEDATA,&sink);
-    curl_easy_setopt(c,CURLOPT_XFERINFOFUNCTION,Transfer);curl_easy_setopt(c,CURLOPT_XFERINFODATA,&cancel);
+    curl_easy_setopt(c,CURLOPT_XFERINFOFUNCTION,Transfer);curl_easy_setopt(c,CURLOPT_XFERINFODATA,&sink);
     curl_easy_setopt(c,CURLOPT_NOPROGRESS,0L);
     const auto r=curl_easy_perform(c);long code=0;curl_easy_getinfo(c,CURLINFO_RESPONSE_CODE,&code);
     curl_easy_cleanup(c);
     bool ok=r==CURLE_OK&&code==200&&sink.written>0;
+    if(ok&&progress)progress(sink.written);
     if(fflush(f)!=0)ok=false;if(fclose(f)!=0)ok=false;
     if(!ok)remove(path.c_str());return ok;
 }
@@ -188,7 +227,7 @@ std::string UpdateDatabase(const Cancel& cancel,const Status& status){
     FileSpec spec;if(!Spec(d["files"].as<JsonObject>(),"database.json",kDbMax,spec))return "잘못된 업데이트 정보\n기존 데이터 유지";
     const auto temp=std::string(kRoot)+"/db-download.tmp";std::string bytes;uint32_t parsed=0;
     status("데이터베이스 다운로드 및 검증 중");
-    bool ok=Fetch(Asset("database",remote,"database.json"),temp,spec.size,cancel)&&VerifyFile(temp,spec.size,spec.hash)&&ReadFile(temp,bytes,kDbMax)&&ValidateDb(bytes,current,parsed)&&parsed==remote;
+    bool ok=Fetch(Asset("database",remote,"database.json"),temp,spec.size,cancel,Phase(status,"DB 다운로드",spec.size))&&VerifyFile(temp,spec.size,spec.hash,Phase(status,"DB 무결성 검증",spec.size))&&ReadFile(temp,bytes,kDbMax)&&ValidateDb(bytes,current,parsed)&&parsed==remote;
     remove(temp.c_str());
     if(!ok||(cancel&&cancel()))return "다운로드 또는 검증 실패\n기존 데이터 유지";
     if(!CommitSlot(slot==0?1:0,bytes))return "데이터 저장 실패\n기존 데이터 유지";
@@ -218,16 +257,18 @@ bool PreparePrevious(uint32_t version,const Cancel& cancel,const Status& status)
         if(rename(tmp.c_str(),path.c_str())!=0)return false;
     }
     auto cia=dir+"/"+kFiles[0];
-    if(VerifyFile(cia,spec.size,spec.hash))return true;
+    if(VerifyFile(cia,spec.size,spec.hash,Phase(status,"저장된 복구 CIA 검증",spec.size)))return true;
     status("이전 CIA 복구 파일 준비 중");
     auto partial=cia+".part";
     // Reuse the user's installation CIA only if its published hash matches.
-    bool ok=VerifyFile("/cias/wumiibohelper.cia",spec.size,spec.hash)&&
-        CopyVerified("/cias/wumiibohelper.cia",partial,spec.hash,spec.size);
-    if(!ok)ok=Fetch(Asset("program",version,kFiles[0]),partial,spec.size,cancel)&&VerifyFile(partial,spec.size,spec.hash);
+    bool ok=VerifyFile("/cias/wumiibohelper.cia",spec.size,spec.hash,Phase(status,"기존 설치 CIA 검증",spec.size))&&
+        !(cancel&&cancel())&&CopyVerified("/cias/wumiibohelper.cia",partial,spec.hash,spec.size,
+          Phase(status,"이전 CIA 복구 파일 복사",spec.size),Phase(status,"복사된 복구 CIA 검증",spec.size));
+    if(!ok&&!(cancel&&cancel()))ok=Fetch(Asset("program",version,kFiles[0]),partial,spec.size,cancel,
+        Phase(status,"이전 CIA 복구 파일 다운로드",spec.size))&&VerifyFile(partial,spec.size,spec.hash,Phase(status,"다운로드된 복구 CIA 검증",spec.size));
     if(!ok||(cancel&&cancel())){remove(partial.c_str());return false;}
     if(remove(cia.c_str())!=0&&errno!=ENOENT)return false;
-    return rename(partial.c_str(),cia.c_str())==0&&VerifyFile(cia,spec.size,spec.hash);
+    return rename(partial.c_str(),cia.c_str())==0&&VerifyFile(cia,spec.size,spec.hash,Phase(status,"복구 CIA 최종 검증",spec.size));
 }
 }
 std::string StageProgram(const Cancel& cancel,const Status& status){
@@ -250,10 +291,11 @@ std::string StageProgram(const Cancel& cancel,const Status& status){
     auto dir=ProgramDir(v);
     if(!Dir(dir))return "업데이트 폴더 생성 실패";
     for(int i=0;i<3;++i){
-        status("프로그램 파일 다운로드 "+std::to_string(i+1)+"/3");
+        const auto label=std::string("프로그램 ")+std::to_string(i+1)+"/3";
+        status(label+" 준비 중");
         auto path=dir+"/"+kFiles[i];
-        if(!VerifyFile(path,specs[i].size,specs[i].hash)){
-            if(!Fetch(Asset("program",v,kFiles[i]),path+".part",specs[i].size,cancel)||!VerifyFile(path+".part",specs[i].size,specs[i].hash))return "다운로드 또는 검증 실패\n기존 프로그램 유지";
+        if(!VerifyFile(path,specs[i].size,specs[i].hash,Phase(status,label+" 기존 파일 검증",specs[i].size))){
+            if(!Fetch(Asset("program",v,kFiles[i]),path+".part",specs[i].size,cancel,Phase(status,label+" 다운로드",specs[i].size))||!VerifyFile(path+".part",specs[i].size,specs[i].hash,Phase(status,label+" 무결성 검증",specs[i].size)))return "다운로드 또는 검증 실패\n기존 프로그램 유지";
             if(remove(path.c_str())!=0&&errno!=ENOENT)return "준비 파일 교체 실패";
             if(rename((path+".part").c_str(),path.c_str())!=0)return "준비 파일 저장 실패";
         }
@@ -295,7 +337,7 @@ bool CiaInfo(const std::string& path,uint32_t v){
     return R_SUCCEEDED(r)&&info.titleID==kTitle&&info.version==v;
 }
 bool InstallCia(const std::string& path,uint32_t v,const FileSpec& spec,const Status& status,bool markCommit=false){
-    if(!VerifyFile(path,spec.size,spec.hash)||!CiaInfo(path,v))return false;
+    if(!VerifyFile(path,spec.size,spec.hash,Phase(status,"설치할 CIA 무결성 검증",spec.size))||!CiaInfo(path,v))return false;
     FS_ArchiveResource space{};
     if(R_FAILED(FSUSER_GetSdmcArchiveResource(&space))||
         uint64_t(space.clusterSize)*space.freeClusters<spec.size+8*1024*1024ULL)return false;
@@ -303,7 +345,8 @@ bool InstallCia(const std::string& path,uint32_t v,const FileSpec& spec,const St
     Handle install=0;Result r=AM_StartCiaInstall(MEDIATYPE_SD,&install);
     if(R_FAILED(r)){fclose(file);return false;}
     auto* buf=new(std::nothrow) unsigned char[65536];
-    bool ok=buf!=nullptr;uint64_t offset=0;u64 last=0;Sha sha;
+    bool ok=buf!=nullptr;uint64_t offset=0;Sha sha;
+    auto progress=Phase(status,"CIA 설치 중",spec.size);progress(0);
     while(ok){
         const size_t n=fread(buf,1,65536,file);if(!n)break;
         if(n>spec.size-offset){ok=false;break;}
@@ -311,7 +354,7 @@ bool InstallCia(const std::string& path,uint32_t v,const FileSpec& spec,const St
         u32 written=0;r=FSFILE_Write(install,&written,offset,buf,n,0);
         if(R_FAILED(r)||written!=n){ok=false;break;}
         offset+=n;
-        if(osGetTime()-last>500){last=osGetTime();status("CIA 설치 중: "+std::to_string(offset/1024)+" KB");}
+        progress(offset);
     }
     if(ferror(file)||offset!=spec.size||sha.Finish()!=spec.hash)ok=false;
     if(fclose(file)!=0)ok=false;delete[] buf;
@@ -319,6 +362,7 @@ bool InstallCia(const std::string& path,uint32_t v,const FileSpec& spec,const St
     // Never delete the running title/ticket. This mirrors the self-update
     // exception in FBI. Verify the full stream before AM commits it.
     if(markCommit&&!WriteNewFile(CiaAttempted,"1")){AM_CancelCIAInstall(install);return false;}
+    status("CIA 설치 최종 처리 중");
     r=AM_FinishCiaInstall(install);
     if(R_FAILED(r)){AM_CancelCIAInstall(install);return false;}
     uint32_t now=0;return CurrentVersion(now)&&now==v;
@@ -330,12 +374,12 @@ bool ReadProgramManifest(const std::string& manifest,uint32_t v,FileSpec (&specs
     for(int i=0;i<3;++i)if(!Spec(d["files"].as<JsonObject>(),kFiles[i],kMax[i],specs[i]))return false;
     return true;
 }
-bool Staged(uint32_t& v,FileSpec (&specs)[3]){
+bool Staged(uint32_t& v,FileSpec (&specs)[3],const Status& status){
     std::string data;if(!ReadFile(Pending,data,32)||data.empty()||data.find_first_not_of("0123456789")!=std::string::npos)return false;
     auto n=strtoul(data.c_str(),nullptr,10);if(!n||n>65535)return false;v=n;
     auto dir=ProgramDir(v);
     if(!ReadProgramManifest(dir+"/manifest.json",v,specs))return false;
-    for(int i=0;i<3;++i)if(!VerifyFile(dir+"/"+kFiles[i],specs[i].size,specs[i].hash))return false;
+    for(int i=0;i<3;++i)if(!VerifyFile(dir+"/"+kFiles[i],specs[i].size,specs[i].hash,Phase(status,"설치 준비 파일 "+std::to_string(i+1)+"/3 검증",specs[i].size)))return false;
     return CiaInfo(dir+"/"+kFiles[0],v);
 }
 struct BackupInfo{
@@ -378,13 +422,14 @@ bool Snapshot(BackupInfo& b,const Status& status){
     b.homebrew=false;
     FileSpec specs[3];std::string manifest,cia;
     auto previous=ProgramDir(b.old);
-    if(ReadProgramManifest(previous+"/manifest.json",b.old,specs)&&VerifyFile(previous+"/"+kFiles[0],specs[0].size,specs[0].hash)){
+    if(ReadProgramManifest(previous+"/manifest.json",b.old,specs)&&VerifyFile(previous+"/"+kFiles[0],specs[0].size,specs[0].hash,Phase(status,"이전 CIA 백업 전 검증",specs[0].size))){
         manifest=previous+"/manifest.json";cia=previous+"/"+kFiles[0];
     }else return false; // an exact previous CIA package is mandatory
     if(!CiaInfo(cia,b.old)||!Dir(Backup))return false;
     b.files[0]=specs[0];
     status("현재 설치 파일 백업 및 검증 중");
-    if(!CopyVerified(cia,Backup+"/"+kFiles[0],b.files[0].hash,b.files[0].size))return false;
+    if(!CopyVerified(cia,Backup+"/"+kFiles[0],b.files[0].hash,b.files[0].size,
+        Phase(status,"현재 CIA 백업 복사",b.files[0].size),Phase(status,"현재 CIA 백업 검증",b.files[0].size)))return false;
     const std::string module=b.enabled?Active:Disabled;
     if(!FileDigest(module,b.files[1].hash,b.files[1].size)||!CopyVerified(module,Backup+"/"+kFiles[1],b.files[1].hash,b.files[1].size))return false;
     if(b.homebrew&&(!FileDigest(Homebrew,b.files[2].hash,b.files[2].size)||!CopyVerified(Homebrew,Backup+"/"+kFiles[2],b.files[2].hash,b.files[2].size)))return false;
@@ -467,7 +512,7 @@ std::string ApplyProgram(const Status& status){
     if(!HasPendingProgram())return "설치 대기 중인 업데이트 없음";
     BackupInfo b;FileSpec specs[3];
     if(!CurrentVersion(b.old)||(!envIsHomebrew()&&b.old!=kAppVersion)||
-        !Staged(b.next,specs)||b.next<=b.old)return "설치 버전 또는 준비 파일 검증 실패\n현재 버전 유지";
+        !Staged(b.next,specs,status)||b.next<=b.old)return "설치 버전 또는 준비 파일 검증 실패\n현재 버전 유지";
     const auto dir=ProgramDir(b.next);
     auto result=RunTransaction(
         [&]{return Snapshot(b,status);},
