@@ -1,1 +1,12 @@
-{"schema":1,"kind":"database","version":0,"files":{}}
+{
+  "schema": 1,
+  "kind": "database",
+  "version": 3,
+  "min_app": 112,
+  "files": {
+    "database.json": {
+      "size": 94322,
+      "sha256": "74003c40cc927eec63c733098fbdb87670012658551d852bde6cb2fcd4e62938"
+    }
+  }
+}
