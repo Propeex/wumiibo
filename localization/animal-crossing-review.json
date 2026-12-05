@@ -1,5 +1,104 @@
 [
   {
+    "id": "0x0013000002660102",
+    "en": "Daisy",
+    "ko": "데이지",
+    "series": "figure",
+    "number": null,
+    "source": "Nintendo Korea official amiibo lineup / character names",
+    "secondary": null
+  },
+  {
+    "id": "0x00130000037a0002",
+    "en": "Daisy",
+    "ko": "데이지",
+    "series": "figure",
+    "number": null,
+    "source": "Nintendo Korea official amiibo lineup / character names",
+    "secondary": null
+  },
+  {
+    "id": "0x0100000000040002",
+    "en": "Link",
+    "ko": "링크",
+    "series": "figure",
+    "number": null,
+    "source": "Nintendo Korea official amiibo lineup / character names",
+    "secondary": null
+  },
+  {
+    "id": "0x01000000034e0902",
+    "en": "Link - Skyward Sword",
+    "ko": "링크(스카이워드 소드)",
+    "series": "figure",
+    "number": null,
+    "source": "Nintendo Korea official amiibo lineup / character names",
+    "secondary": null
+  },
+  {
+    "id": "0x0100000003530902",
+    "en": "Link - Archer",
+    "ko": "링크(활)",
+    "series": "figure",
+    "number": null,
+    "source": "Nintendo Korea official amiibo lineup / character names",
+    "secondary": null
+  },
+  {
+    "id": "0x0100000003540902",
+    "en": "Link - Rider",
+    "ko": "링크(기마)",
+    "series": "figure",
+    "number": null,
+    "source": "Nintendo Korea official amiibo lineup / character names",
+    "secondary": null
+  },
+  {
+    "id": "0x01010000000e0002",
+    "en": "Zelda",
+    "ko": "젤다",
+    "series": "figure",
+    "number": null,
+    "source": "Nintendo Korea official amiibo lineup / character names",
+    "secondary": null
+  },
+  {
+    "id": "0x0101000003560902",
+    "en": "Zelda",
+    "ko": "젤다",
+    "series": "figure",
+    "number": null,
+    "source": "Nintendo Korea official amiibo lineup / character names",
+    "secondary": null
+  },
+  {
+    "id": "0x0140000003550902",
+    "en": "Guardian",
+    "ko": "가디언",
+    "series": "figure",
+    "number": null,
+    "source": "Nintendo Korea official amiibo lineup / character names",
+    "secondary": null
+  },
+  {
+    "id": "0x01410000035c0902",
+    "en": "Bokoblin",
+    "ko": "보코블린",
+    "series": "figure",
+    "number": null,
+    "source": "Nintendo Korea official amiibo lineup / character names",
+    "secondary": null
+  },
+  {
+    "id": "0x0180000000080002",
+    "en": "Villager",
+    "ko": "마을 주민",
+    "series": "figure",
+    "number": null,
+    "source": "Nintendo Korea official amiibo lineup / character names",
+    "secondary": null
+  },
+  {
     "id": "0x01810000024b0502",
     "en": "Isabelle - Summer Outfit",
     "ko": "여울(하복)",
@@ -9,12 +108,30 @@
     "secondary": null
   },
   {
+    "id": "0x01810000037d0002",
+    "en": "Isabelle",
+    "ko": "여울",
+    "series": "figure",
+    "number": null,
+    "source": "Nintendo Korea official amiibo lineup / character names",
+    "secondary": null
+  },
+  {
     "id": "0x0181000100440502",
     "en": "Isabelle",
     "ko": "여울",
     "series": "1",
     "number": 1,
     "source": "Nintendo Korea card list",
+    "secondary": null
+  },
+  {
+    "id": "0x01810100023f0502",
+    "en": "Isabelle - Winter Outfit",
+    "ko": "여울(동복)",
+    "series": "figure",
+    "number": null,
+    "source": "Nintendo Korea official amiibo lineup / character names",
     "secondary": null
   },
   {
@@ -4048,14 +4165,5 @@
     "number": 24,
     "source": "Nintendo Korea card list",
     "secondary": "리카르도"
-  },
-  {
-    "id": "0x0x0214000100e40502",
-    "en": "Teddy",
-    "ko": "덕",
-    "series": "2",
-    "number": 189,
-    "source": "Nintendo Korea card list",
-    "secondary": "병태"
   }
 ]

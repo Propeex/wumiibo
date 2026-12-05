@@ -12,7 +12,7 @@ void Utils::JsonManager::ReadGamesIDJson(){
     fseek(file, 0, SEEK_END);
     size = ftell(file);
     fseek(file, 0, 0);
-    m_gamesidjsondata = new uint8_t[size];
+    m_gamesidjsondata = new uint8_t[size + 1]();
     fread(m_gamesidjsondata, 1, size, file);
     fclose(file);
 }
@@ -26,7 +26,7 @@ void Utils::JsonManager::ReadAmiibosJson(){
     fseek(file, 0, SEEK_END);
     size = ftell(file);
     fseek(file, 0, 0);
-    m_amiibosjsondata = new uint8_t[size];
+    m_amiibosjsondata = new uint8_t[size + 1]();
     fread(m_amiibosjsondata, 1, size, file);
     fclose(file);
 }
@@ -50,7 +50,13 @@ void Utils::JsonManager::PopulateAmiiboMap(const uint64_t *tids, size_t count){
                         {
                         const char* name = amiibos[j][0].as<const char*>();
                         const char* amiiboId = amiibos[j][1].as<const char*>();
-                        if (name && amiiboId) vec.emplace_back(KoreanNames::lookup(name, amiiboId), amiiboId);
+                        if (name && amiiboId) {
+                            std::string normalizedId = amiiboId;
+                            if (normalizedId.compare(0, 4, "0x0x") == 0) normalizedId.erase(0, 2);
+                            std::transform(normalizedId.begin(), normalizedId.end(), normalizedId.begin(), [](unsigned char c) { return c >= 'A' && c <= 'F' ? c + ('a' - 'A') : c; });
+                            if (normalizedId.size() == 18 && normalizedId.compare(0, 2, "0x") == 0 && normalizedId.find_first_not_of("0123456789abcdef", 2) == std::string::npos)
+                                vec.emplace_back(KoreanNames::lookup(name, normalizedId), normalizedId);
+                        }
                     }
                     std::stable_sort(vec.begin(), vec.end(), [](const auto& a, const auto& b) {
                         const bool ak = !a.first.empty() && (unsigned char)a.first[0] >= 0x80;
