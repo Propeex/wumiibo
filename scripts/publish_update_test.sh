@@ -37,8 +37,8 @@ publish(){
   done
 }
 publish program-v128 a1e7909578fa928916ef3af5e6e1675cae025d1d "$base/base" wumiibohelper.cia 0004013000004002.cxi wumiibohelper.3dsx program-manifest.json
-publish program-v129 "$EXPECTED_HEAD" "$candidate" wumiibohelper.cia 0004013000004002.cxi wumiibohelper.3dsx program-manifest.json
-publish database-v2 "$EXPECTED_HEAD" "$candidate" database.json database-manifest.json
+publish program-v129 10f64afb90e422030037720c0b459bdab49b69ad "$candidate" wumiibohelper.cia 0004013000004002.cxi wumiibohelper.3dsx program-manifest.json
+publish database-v2 10f64afb90e422030037720c0b459bdab49b69ad "$candidate" database.json database-manifest.json
 # Switch both channels only after all downloaded release assets match.
 git fetch origin korean-localization
 test "$(git rev-parse origin/korean-localization)" = "$EXPECTED_HEAD"

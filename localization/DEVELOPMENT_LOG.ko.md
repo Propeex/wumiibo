@@ -159,3 +159,7 @@
 - UI 검증보다 실제 업데이트 검증이 시급하다는 피드백. 기존 version 0 채널에서 최신으로 표시되던 문제는 배포 데이터 부재였음. 실제 다운로드 가능하도록 테스트 prerelease만 명시적으로 준비한다. 일반 CI 자동 배포 금지 유지.
 - 최초 정상 배포 기준은 이미 생성한 베타8 CIA 0.8.0(v128), artifact 15945536565 / run 47549979308. 동일 버전 재빌드 금지. 그 정확한 파일을 program-v128에 게시하고, 새 시험 버전 0.8.1(v129)/DB v2(내용 동일, 버전만 증가)를 만들어 program-v129/database-v2에 게시한다. 모든 release asset 재다운로드 비교 후에만 채널 전환. GitHub Actions permissions/게시 성공 여부는 CI 확인 필요.
 - 베타7에서는 DB v2 업데이트만 직접 시험 가능; 프로그램 v129는 min_recovery 128로 인해 베타7에서 설치 거부. 베타8은 프로그램 다운로드/검증/이전 패키지 자동 준비까지, 실제 설치는 선택적 3DSX(HBL) 경유 구조. 단일 CIA 내 자체 설치 및 실패 자동 복구는 미완성, 실기 확인 전 안전하다고 단정하지 않는다. 새 테스트 빌드에는 UI 변경 없음.
+
+## 업데이트 테스트 릴리스 게시 권한 오류 (2026-12-06)
+- CI 47550765366 (10f64afb90e422030037720c0b459bdab49b69ad): 빌드, 자동등록/ETA/목차/NFC/검색/DB 단위테스트 및 CIA 0.8.1(v129), DB v2 artifact 15945737692 정상. 게시 작업 145769985741에서 v128 원본 및 v129 후보의 SHA256/manifest 검증 모두 통과. GitHub Releases API POST가 HTTP 403 Resource not accessible by integration을 반환. job 로그상 GITHUB_TOKEN Contents: write 및 Actions: read 명시되었으나 거부됨. Releases API 조회 결과 릴리스 0개. 채널 두 파일은 version0 유지, 실제 업데이트 아직 불가능.
+- 일반 CI에서 게시 작업을 분리하여 .github/workflows/publish-update-test.yml에 고정된 원본 128 및 후보129 artifact를 재사용하는 재시도 워크플로 생성. 별도 사용자 승인 범위의 GitHub repository secret WUMIIBO_RELEASE_TOKEN(해당 repo Contents read/write, Actions read)이 없으면 변경 없이 중단. 사용자가 GitHub UI에서 직접 설정하며 토큰 값은 대화에 공유하지 않음. 새 토큰으로도 권한 오류가 나면 수동 release 필요. 이전 베타7에서 DB 업데이트만 가능하며 베타8→8.0.1 프로그램은 다운로드 후 선택적 HBL 설치, 단일 CIA 자체 설치/복원 미완성.

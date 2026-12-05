@@ -59,27 +59,3 @@ jobs:
         path: ./debug-symbols/
         if-no-files-found: warn
 
-  publish_update_test:
-    # One explicitly requested test release; ordinary builds never publish.
-    if: github.repository == 'Propeex/wumiibo' && github.ref_name == 'korean-localization' && contains(github.event.head_commit.message, '[publish-update-test-129]')
-    needs: build
-    runs-on: ubuntu-latest
-    permissions:
-      contents: write
-      actions: read
-    concurrency:
-      group: wumiibo-update-test-publish
-      cancel-in-progress: false
-    steps:
-    - uses: actions/checkout@v4
-      with:
-        ref: korean-localization
-    - uses: actions/download-artifact@v4
-      with:
-        name: wumiibo-korean-localization
-        path: /tmp/wumiibo-test
-    - name: Publish verified pre-release assets and test channel
-      env:
-        GH_TOKEN: ${{ github.token }}
-        EXPECTED_HEAD: ${{ github.sha }}
-      run: bash scripts/publish_update_test.sh

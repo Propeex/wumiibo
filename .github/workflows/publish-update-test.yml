@@ -1,0 +1,36 @@
+name: Publish explicit Wumiibo update test
+on:
+  push:
+    branches: [korean-localization]
+    paths: ['.github/workflows/publish-update-test.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+jobs:
+  publish:
+    if: github.repository == 'Propeex/wumiibo' && github.ref_name == 'korean-localization'
+    runs-on: ubuntu-latest
+    concurrency:
+      group: wumiibo-update-test-publish
+      cancel-in-progress: false
+    steps:
+    - uses: actions/checkout@v4
+      with:
+        ref: korean-localization
+        token: ${{ secrets.WUMIIBO_RELEASE_TOKEN || github.token }}
+    - name: Check release authorization
+      env:
+        GH_TOKEN: ${{ secrets.WUMIIBO_RELEASE_TOKEN }}
+      run: |
+        if [ -z "$GH_TOKEN" ]; then
+          echo "::error::GitHub rejected the Actions integration release request (403). Configure repository secret WUMIIBO_RELEASE_TOKEN with repository-scoped Contents read/write and Actions read, or publish releases manually. Never paste credentials into chat."
+          exit 1
+        fi
+    - name: Publish exact existing artifacts without rebuilding
+      env:
+        GH_TOKEN: ${{ secrets.WUMIIBO_RELEASE_TOKEN }}
+        EXPECTED_HEAD: ${{ github.sha }}
+      run: |
+        gh run download 47550765366 --repo "$GITHUB_REPOSITORY" --name wumiibo-korean-localization --dir /tmp/wumiibo-test
+        bash scripts/publish_update_test.sh
