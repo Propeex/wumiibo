@@ -13,11 +13,14 @@ Result AmiiboFile::ReadDecryptedFile(const char *name)
    if(!MakeUtf8Path(name, pathStorage, path)) return -1;
    Result ret = FSUSER_OpenFileDirectly(&fshandle, ARCHIVE_SDMC, fsMakePath(PATH_EMPTY, NULL), path, FS_OPEN_READ, 0);
    if(ret) return ret;
-   ret = FSFILE_Read(fshandle, NULL, 0, m_decrypteddata, 540);
-   if(ret) return ret;
-   ret = FSFILE_Close(fshandle);
-   if(ret) return ret;
-   return 0;
+   u64 size = 0; u32 read = 0;
+   ret = FSFILE_GetSize(fshandle, &size);
+   if(R_SUCCEEDED(ret) && size == sizeof(m_decrypteddata))
+       ret = FSFILE_Read(fshandle, &read, 0, m_decrypteddata, sizeof(m_decrypteddata));
+   Result close = FSFILE_Close(fshandle);
+   if(R_FAILED(ret)) return ret;
+   if(R_FAILED(close)) return close;
+   return read == sizeof(m_decrypteddata) ? 0 : -1;
 }
 
 Result AmiiboFile::WriteDecryptedFile(const char *name)
@@ -48,7 +51,7 @@ int AmiiboFile::ParseDecryptedFile()
    if(m_decrypteddata[0x0C] == 0xF1 && m_decrypteddata[0x0D] == 0x10)
       return -1;
 
-   if(m_decrypteddata[0x02] != 0xF && m_decrypteddata[0x3] != 0xE0)
+   if(m_decrypteddata[0x02] != 0xF || m_decrypteddata[0x3] != 0xE0)
       return -2;
 
    memcpy((u8*)&m_identityblock, (u8*)&m_decrypteddata[0x1DC], 8);

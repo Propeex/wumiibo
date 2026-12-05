@@ -82,8 +82,11 @@ void hidThread(void *arg)
                 hexItoa(tid, stid, 16, true);
                 stid[16] = 0;
                 strcat(folder, stid);
-                if(R_FAILED(nfc->GetDirectory()->PopulateEntries(folder)))
+                nfc->GetDirectory()->SetGameRoot(folder);
+                if(R_FAILED(nfc->GetDirectory()->PopulateEntries(folder))) {
+                    nfc->GetDirectory()->SetGameRoot("/wumiibo");
                     nfc->GetDirectory()->PopulateEntries("/wumiibo");
+                }
                 if(nfc->GetDirectory()->ListEntries() < 0 || !nfc->GetDirectory()->ConstructFileLocation()) {
                     nfc->FinishMenu();
                     continue;

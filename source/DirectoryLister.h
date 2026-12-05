@@ -11,7 +11,8 @@ typedef struct
 class DirectoryLister
 {
     public:
-        Result PopulateEntries(char *directory);
+        void SetGameRoot(const char* directory);
+        Result PopulateEntries(const char *directory);
         Result ListEntries();
         bool HasSelected() {
             return m_selected != -1;
@@ -25,6 +26,28 @@ class DirectoryLister
             m_readentries = -1;
         }
     private:
+        struct FavoriteData {
+            u32 magic, generation, count, checksum;
+            u64 ids[WUMIIBO_MAX_ENTRIES];
+        };
+        static u32 FavoriteChecksum(const FavoriteData& data);
+        bool ReadFavorites(unsigned slot, FavoriteData& data);
+        bool SaveFavorites();
+        bool IsFavorite(u64 id) const;
+        bool ToggleFavorite(u64 id);
+        u64 EntryId(size_t entry);
+        void BuildView();
+        void Search();
+        void Classify();
+        FavoriteData m_favorites{}, m_scratch{};
+        int m_favSlot = -1;
+        char m_root[WUMIIBO_PATH_BYTES]{};
+        char m_query[40]{};
+        u16 m_view[WUMIIBO_MAX_ENTRIES]{};
+        u64 m_ids[WUMIIBO_MAX_ENTRIES]{};
+        size_t m_viewCount = 0;
+        bool m_onlyFavorites = false;
+        int m_type = -1, m_series = -1;
         Handle m_fshandle;
         FS_Archive m_archive;
         size_t m_readentries = -1;
