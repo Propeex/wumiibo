@@ -341,13 +341,14 @@ Utils::RegistryResult Utils::InspectGameAmiibos(const std::string& root, uint64_
                                                const RegistryProgress& progress) {
     RegistryResult result;
     std::set<ID> known;
+    Catalog catalog;
     auto valid = Validate(items, result);
     const auto dir = root + "/" + Hex(title);
     Report(progress, RegistryPhase::Scan, result);
     struct stat st{};
     const int found = stat(dir.c_str(), &st);
     if (found == 0) {
-        if (!S_ISDIR(st.st_mode) || !Scan(dir, known, 0, stop, result, progress)) {
+        if (!S_ISDIR(st.st_mode) || !Scan(dir, known, 0, stop, result, progress, &catalog)) {
             result.cancelled = Cancelled(stop);
             if (!result.cancelled) ++result.failed;
         }
@@ -359,7 +360,12 @@ Utils::RegistryResult Utils::InspectGameAmiibos(const std::string& root, uint64_
             else ++result.missing;
         }
     }
-    // Inspection is strictly read-only. Explicit repair calls Register with forceScan.
+    // Refresh only derived metadata, never modify a BIN or UID. A missing ID
+    // invalidates the old fast-registration cache until explicit repair.
+    if(found==0&&!result.cancelled&&!result.failed){
+        if(result.missing&&!InvalidateCache(CachePath(dir)))++result.failed;
+        if(!result.failed&&!SaveCatalog(CatalogPath(dir),title,catalog))++result.failed;
+    }
     Report(progress, RegistryPhase::Finished, result);
     return result;
 }

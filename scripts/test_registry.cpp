@@ -56,7 +56,8 @@ int main() {
     assert(fast.Complete() && fast.cacheHit && fast.scanned == 0 && fast.created == 0);
     auto inspect = Utils::InspectGameAmiibos(root.string(), title, items);
     assert(!inspect.failed && inspect.missing == 1 && inspect.existing == 3 && inspect.malformed == 1);
-    assert(!fs::exists(moved)); // inspect must not modify files
+    assert(!fs::exists(moved)); // inspect must not modify BIN files
+    assert(fs::exists(catalog)); // derived catalog is refreshed
     auto repaired = Utils::RegisterGameAmiibos(root.string(), title, items, {}, {}, true);
     assert(repaired.Complete() && repaired.created == 1 && repaired.scanned > 0);
     assert(fs::file_size(game / "쭈니.bin") == 540);

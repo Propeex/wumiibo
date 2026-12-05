@@ -1,6 +1,7 @@
 #include "AmiiboSelection.hpp"
 #include "../app.hpp"
 #include "../Amiibos.hpp"
+#include "../Utils/ImageCache.hpp"
 #include "../../../source/KoreanSearch.h"
 #include "../../../source/AmiiboIndex.h"
 #include <algorithm>
@@ -26,7 +27,11 @@ void AmiiboSelection::LoadSelectedImage() {
     m_imageIndex=index;
     if(index>=0){
         const auto& id=m_amiibos[index].second;
-        if(id.size()==18)m_sheet=C2D_SpriteSheetLoad(("romfs:/images/"+id.substr(2)+".t3x").c_str());
+        if(id.size()==18){
+            const auto name=id.substr(2)+".t3x";
+            m_sheet=C2D_SpriteSheetLoad((std::string(Utils::Images::Root)+"/"+name).c_str());
+            if(!m_sheet)m_sheet=C2D_SpriteSheetLoad(("romfs:/images/"+name).c_str());
+        }
     }
 }
 void AmiiboSelection::UpdateStatus(){

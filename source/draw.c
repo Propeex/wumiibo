@@ -171,10 +171,15 @@ void Draw_DrawSmallString(u32 x,u32 y,u32 color,const char* str){
    while(*p){
       uint32_t cp=NextUtf8(&p);const uint16_t* g=KoreanGlyph(cp);
       if(g){
-         if(x+12>SCREEN_BOT_WIDTH)return;
-         for(unsigned r=0;r<12;++r)for(unsigned c=0;c<12;++c)
-            PutPixel(x+c,y+r,(g[r*16/12]&(0x8000u>>(c*16/12)))?color:COLOR_BLACK);
-         x+=12;
+         if(x+16>SCREEN_BOT_WIDTH)return;
+         // Keep the full horizontal glyph and combine source rows instead of
+         // dropping thin strokes with nearest-neighbour downsampling.
+         for(unsigned r=0;r<12;++r){
+            uint16_t bits=0;
+            for(unsigned rr=r*16/12;rr<(r+1)*16/12;++rr)bits|=g[rr];
+            for(unsigned c=0;c<16;++c)PutPixel(x+c,y+r,(bits&(0x8000u>>c))?color:COLOR_BLACK);
+         }
+         x+=16;
       }else{
          if(x+6>SCREEN_BOT_WIDTH)return;
          Draw_DrawCharacter(x,y+1,color,cp<128?(char)cp:'?');x+=6;

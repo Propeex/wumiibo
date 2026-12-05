@@ -2,6 +2,7 @@
 #include "../app.hpp"
 #include "../Utils/Misc.hpp"
 #include "../Utils/UpdateManager.hpp"
+#include "../Utils/ImageCache.hpp"
 
 Initial::Initial(){
     LightLock_Init(&m_lock);
@@ -18,6 +19,8 @@ void Initial::OnStateEnter(App *app){
     m_broken = false;
     m_cancel.store(false);
     const bool started = worker.CreateThread([](Initial& initial, App *app) -> void{
+        Utils::Images::Sync([&initial]{return initial.m_cancel.load();},[&initial](const std::string& s){initial.SetString(s);},false);
+        if(initial.m_cancel.load())return;
         auto& jsonmanager = app->GetJsonManager();
         auto& titlemanager = app->GetTitleManager();
         // Beta: use bundled or user-supplied validated data. Never overwrite local

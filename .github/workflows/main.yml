@@ -15,6 +15,8 @@ jobs:
     - name: Validate Korean data
       if: github.ref_name == 'korean-localization'
       run: python3 scripts/check_localization.py
+    - name: Test image catalogue validation (host)
+      run: g++ -std=c++17 -Wall -Wextra -Werror scripts/test_image_catalog.cpp -o /tmp/test_images && /tmp/test_images
     - name: Test automatic registration (host)
       run: g++ -std=c++17 -Wall -Wextra -Werror scripts/test_registry.cpp wumiibohelper/source/Utils/AutoRegister.cpp -o /tmp/test_registry && /tmp/test_registry
     - name: Test program update transaction (host)

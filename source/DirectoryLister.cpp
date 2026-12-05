@@ -215,11 +215,18 @@ void DirectoryLister::IndexEntries(){
         for(u32 off=0;off<len;off+=RecordBytes){
             const auto* p=block+off;
             if(!ValidRecord(p)){ok=false;break;}
-            for(size_t i=1;i<m_readentries;++i){
-                if(!(m_entries[i].attributes&FS_ATTRIBUTE_DIRECTORY)&&strcmp(reinterpret_cast<const char*>(p),reinterpret_cast<const char*>(m_entries[i].name))==0){
-                    if(m_ids[i])ok=false;
-                    m_ids[i]=Read64(p+NameBytes);break;
-                }
+            const char* target=reinterpret_cast<const char*>(p);
+            const int group=AmiiboIndex::Group(target);
+            auto end=m_entries+m_readentries;
+            auto item=std::lower_bound(m_entries+1,end,target,[group](const DirectoryLister_Filename& e,const char* name){
+                if(e.attributes&FS_ATTRIBUTE_DIRECTORY)return true;
+                const int g=AmiiboIndex::Group(reinterpret_cast<const char*>(e.name));
+                return g!=group?g<group:strcmp(reinterpret_cast<const char*>(e.name),name)<0;
+            });
+            if(item!=end&&!(item->attributes&FS_ATTRIBUTE_DIRECTORY)&&strcmp(reinterpret_cast<const char*>(item->name),target)==0){
+                const size_t i=item-m_entries;
+                if(m_ids[i])ok=false;
+                m_ids[i]=Read64(p+NameBytes);
             }
             if(!ok)break;
         }
@@ -241,7 +248,7 @@ void DirectoryLister::BuildView(){
         auto id=m_ids[i];
         int s=AmiiboIndex::Series(id);
         if(s>=23)s=256;
-        if(m_onlyFavorites){if(!IsFavorite(id))continue;}
+        if(m_onlyFavorites){if(!IsFavorite(id)&&!((!id||id==kBadId)&&IsFavoriteHint(EntryHint(i))))continue;}
         else if(m_series>=0&&s!=m_series&&strcmp(m_filename,m_root)==0)continue;
         char name[sizeof(e.name)];AmiiboIndex::DisplayName((const char*)e.name,name,sizeof(name));
         if(!KoreanSearch::Match(name,m_query))continue;
@@ -323,8 +330,20 @@ Result DirectoryLister::ListEntries(){
     m_selected=-1;
     if(m_readentries==0||m_readentries>WUMIIBO_MAX_ENTRIES)return -1;
     IndexEntries();
+    // A game with a single classified series opens the amiibo list directly.
+    // B still returns to the full series/favorites menu.
+    int direct=-1;
+    if(strcmp(m_filename,m_root)==0&&strcmp(m_root,"/wumiibo")!=0){
+        int candidate=-1;
+        for(size_t i=1;i<m_readentries;++i){
+            const int s=(m_entries[i].attributes&FS_ATTRIBUTE_DIRECTORY)?256:AmiiboIndex::Series(m_ids[i]);
+            if(s>=23||(candidate>=0&&candidate!=s)){candidate=-1;break;}
+            candidate=s;
+        }
+        direct=candidate;
+    }
     for(;;){
-        int folder=ChooseSeries();if(folder==-3)return -1;
+        int folder=direct>=0?direct:ChooseSeries();direct=-1;if(folder==-3)return -1;
         m_onlyFavorites=folder==-2;m_series=m_onlyFavorites?-1:folder;m_query[0]=0;
         BuildView();
         int cursor=0,indexPage=0;WaitRelease();Repeat input;
@@ -344,19 +363,19 @@ Result DirectoryLister::ListEntries(){
                     Draw_DrawStringBounded(20,y,COLOR_WHITE,name,278);
                 }
                 if(!m_viewCount)Draw_DrawString(5,45,COLOR_WHITE,"검색 결과 없음");
-                Draw_DrawSmallString(283,3,COLOR_TITLE,AmiiboIndex::PageLabel(indexPage));
+                Draw_DrawSmallString(indexPage==0?284:291,3,COLOR_TITLE,AmiiboIndex::PageLabel(indexPage));
                 for(int r=0;r<AmiiboIndex::Rows(indexPage);++r){
                     int g=AmiiboIndex::Key(indexPage,r);
-                    Draw_DrawSmallString(294,20+13*r,Jump(g)>=0?COLOR_TITLE:0x4208,AmiiboIndex::Label(g));
+                    Draw_DrawSmallString(g<14?292:297,20+13*r,Jump(g)>=0?COLOR_WHITE:0x7bef,AmiiboIndex::Label(g));
                 }
                 Draw_DrawStringClipped(5,201,COLOR_TITLE,"A 선택 B 뒤로 X 즐겨찾기");
-                Draw_DrawStringClipped(5,221,COLOR_TITLE,"SELECT 검색  Y 검색 초기화");
+                Draw_DrawStringClipped(5,221,COLOR_TITLE,"SELECT 검색 Y 초기화 R 목차");
                 Draw_FlushFramebuffer();redraw=false;
             }
             svcSleepThread(10000000LL);u32 key=input.Poll();
             hidScanInput();touchPosition t{};hidTouchRead(&t);
             bool held=hidKeysHeld()&KEY_TOUCH;
-            if(held&&!touching&&AmiiboIndex::Header(t.px,t.py)){indexPage=(indexPage+1)%3;redraw=true;}
+            if((held&&!touching&&AmiiboIndex::Header(t.px,t.py))||(key&BUTTON_R1)){indexPage=(indexPage+1)%3;redraw=true;}
             if(held){
                 int g=AmiiboIndex::Hit(indexPage,t.px,t.py),jump=g>=0?Jump(g):-1;
                 if(jump>=0&&jump!=cursor){cursor=jump;redraw=true;}

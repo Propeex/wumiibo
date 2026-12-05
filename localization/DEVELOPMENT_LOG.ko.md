@@ -233,3 +233,9 @@
 ## 2026-12-06 — v136/v137 이어받기 시험 배포 완료
 - 기준판 CI [47555937531](https://github.com/Propeex/wumiibo/actions/runs/47555937531), 대상판 CI [47556098271](https://github.com/Propeex/wumiibo/actions/runs/47556098271), [게시 CI 47556098333](https://github.com/Propeex/wumiibo/actions/runs/47556098333) 전부 success. 원본 SHA256/manifest 및 공개 URL 8개 asset byte 비교 완료. [program-v136](https://github.com/Propeex/wumiibo/releases/tag/program-v136), [program-v137](https://github.com/Propeex/wumiibo/releases/tag/program-v137) 공개 prerelease. 프로그램 채널 137/min_recovery 136, DB 채널 3 유지, 활성 커밋 6bd0c62d0cff4264766095f37f78768b26555fb3. master 변경 없음.
 - 사용자 실기 순서: SD 백업, v136 CIA/CXI만 한 번 수동 설치, FBI Install and delete CIA 허용, 재부팅 후 프로그램 업데이트 A 다운로드·검증→A 설치→B 종료 및 본체 재부팅→0.8.9-beta 및 게임 정상 작동 확인. 실패하면 오류 문구와 last-error.txt 기록, B 취소 및 재시도 시 partial 재사용. 전원 강제 차단 금지. 자체 설치 성공/롤백/이어받기 실기 검증 전 안정판으로 표기 금지.
+
+
+## 0.9.0 통합 개선 — 사용자 0.8.9 자체 설치 성공 보고
+- 실기에서 v136→v137 인터넷 자체 설치 및 0.8.9 표시 성공. 실제 롤백/이어받기 검증은 별도 미확인. 다음 버전은 수동 설치 없이 소용량 CIA/CXI 업데이트를 목표로 한다.
+- 827개 t3x(27,303,755 bytes)를 프로그램 패키지에서 제외. CI에서 실제 공개 v137 CIA의 고정 SHA256 검증 및 각 이미지의 정확한 바이트 오프셋/크기/SHA256 카탈로그 생성. 기존 program-137 CIA(또는 rollback CIA)에서 첫 실행 시 SD 이미지 자동 추출, 원본 삭제 없음, 네트워크 사용 없음. 원본이 없는 경우 명시적 프로그램/DB 업데이트에서 누락 이미지만 다운로드. 이미지 manifest 및 검증 영수증(크기/수정시각/기대 해시), 이미지 SD 경로 /3ds/wumiibo/images. 동일 크기/수정시각 외부 변조는 캐시 한계. 앱 시작 시 반복 전체 검사 없음. 이미지 목록 경로와 파일명 엄격 검증. CIA 크기 CI 상한 3MB, 실제 수치는 빌드 결과 확인. v144 TMD(0.9.0) 및 min_recovery=137.
+- 게임 내 시리즈가 하나로 확인되면 직접 목록으로 진입, B로 기존 즐겨찾기/시리즈 선택 복귀. 영속 인덱스 경로 매칭 이진 탐색, 미등록 항목 즐겨찾기 힌트 보조, 수동 검사 시 BIN/UID 변경 없이 파생 목록 갱신. 목차 작은 글꼴에서 가로 16픽셀 유지, 축소 행 합성으로 가는 획 유실 방지, R 버튼 목차 페이지 전환 보조. 사진이 없어 실제 깨짐 원인 및 터치 문제는 실기 재확인 필요. NFC 세션은 변경하지 않음. 채널 137 유지, CI 및 실제 배포 검증 후 전환.

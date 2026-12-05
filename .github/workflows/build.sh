@@ -38,6 +38,12 @@ sha256sum /build_dir/0004013000004002/0004013000004002.cxi > /build_dir/debug-sy
 #Build helper
 python3 scripts/generate_database.py
 cp /etc/ssl/certs/ca-certificates.crt wumiibohelper/romfs/ca-bundle.crt
+# Verify and map the already cached 0.8.9 CIA on the build host. The console
+# never needs to download it again merely to migrate images.
+curl -fsSL --retry 3 https://github.com/Propeex/wumiibo/releases/download/program-v137/wumiibohelper.cia -o /tmp/wumiibo-v137.cia
+python3 scripts/prepare_image_catalog.py wumiibohelper/romfs/images /tmp/wumiibo-v137.cia wumiibohelper/romfs/images.tsv "$(git rev-parse HEAD)"
+rm /tmp/wumiibo-v137.cia
+rm -rf wumiibohelper/romfs/images
 cd wumiibohelper
 make clean && make -j
 mv wumiibohelper.3dsx ../0004013000004002/wumiibohelper.3dsx
