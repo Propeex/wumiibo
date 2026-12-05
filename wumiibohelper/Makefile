@@ -42,7 +42,7 @@ ROMFS			:=	romfs
 #GFXBUILD		:=	$(ROMFS)/gfx
 
 APP_TITLE		:=	Wumiibo-KR
-APP_VERSION		:=  "\"0.8.6-beta\""
+APP_VERSION		:=  "\"0.8.7-beta\""
 APP_DESCRIPTION	:=	Korean Wumiibo - amiibo manager
 APP_AUTHOR		:=	hax0kartik
 ICON			:=	gfx/icon_app.png
@@ -212,7 +212,7 @@ $(BUILD)/romfs.bin :
 cia: $(BUILD) $(BUILD)/icon.icn $(BUILD)/banner.bnr $(BUILD)/romfs.bin $(GFXBUILD) $(DEPSDIR) $(ROMFS_T3XFILES) $(T3XHFILES)
 	@echo Generating cia
 	@$(MAKE) --no-print-directory -C $(BUILD) -f $(CURDIR)/Makefile
-	@makerom -f cia -o $(TARGET).cia -target t -major 0 -minor 8 -micro 6 -elf $(TARGET).elf -icon $(BUILD)/icon.icn -banner $(BUILD)/banner.bnr -rsf $(CIA_RSF) -romfs $(BUILD)/romfs.bin
+	@makerom -f cia -o $(TARGET).cia -target t -major 0 -minor 8 -micro 7 -elf $(TARGET).elf -icon $(BUILD)/icon.icn -banner $(BUILD)/banner.bnr -rsf $(CIA_RSF) -romfs $(BUILD)/romfs.bin
 	@echo built ... $(TARGET).cia
 
 else

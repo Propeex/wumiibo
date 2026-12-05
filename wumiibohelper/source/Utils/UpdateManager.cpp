@@ -176,12 +176,14 @@ bool CopyVerified(const std::string& from,const std::string& to,const std::strin
     // hash. This also verifies the source bytes without a separate read.
     return ok&&total==size&&VerifyFile(to,size,hash,verify,cancel);
 }
-bool Fetch(const std::string& url,const std::string& path,uint64_t max,const Cancel& cancel,const Progress& progress){
+bool Fetch(const std::string& url,const std::string& path,uint64_t max,const Cancel& cancel,const Progress& progress,std::string* error){
+    if(error)error->clear();
+    auto fail=[&](const std::string& msg){if(error)*error=msg;return false;};
     if(url.rfind("https://raw.githubusercontent.com/Propeex/wumiibo/",0)!=0&&
-       url.rfind("https://github.com/Propeex/wumiibo/releases/download/",0)!=0)return false;
-    Socket socket;if(!socket.curl)return false;
-    FILE* f=fopen(path.c_str(),"wb");if(!f)return false;
-    CURL* c=curl_easy_init();if(!c){fclose(f);return false;}
+       url.rfind("https://github.com/Propeex/wumiibo/releases/download/",0)!=0)return fail("허용되지 않은 URL");
+    Socket socket;if(!socket.curl)return fail("네트워크 초기화 실패");
+    FILE* f=fopen(path.c_str(),"wb");if(!f)return fail("SD 파일 생성 실패 ("+std::to_string(errno)+")");
+    CURL* c=curl_easy_init();if(!c){fclose(f);remove(path.c_str());return fail("다운로드 초기화 실패");}
     Sink sink{f,max,0,&cancel,&progress};
     if(progress)progress(0);
     curl_easy_setopt(c,CURLOPT_URL,url.c_str());curl_easy_setopt(c,CURLOPT_USERAGENT,"Wumiibo-KR/0.8");
@@ -193,9 +195,9 @@ bool Fetch(const std::string& url,const std::string& path,uint64_t max,const Can
         curl_easy_setopt(c,CURLOPT_REDIR_PROTOCOLS,(long)CURLPROTO_HTTPS)==CURLE_OK &&
         curl_easy_setopt(c,CURLOPT_FOLLOWLOCATION,release?1L:0L)==CURLE_OK &&
         curl_easy_setopt(c,CURLOPT_MAXREDIRS,4L)==CURLE_OK;
-    if(!tls){curl_easy_cleanup(c);fclose(f);remove(path.c_str());return false;}
+    if(!tls){curl_easy_cleanup(c);fclose(f);remove(path.c_str());return fail("HTTPS 검증 설정 실패");}
     curl_easy_setopt(c,CURLOPT_FAILONERROR,1L);
-    curl_easy_setopt(c,CURLOPT_CONNECTTIMEOUT,15L);curl_easy_setopt(c,CURLOPT_TIMEOUT,300L);
+    curl_easy_setopt(c,CURLOPT_CONNECTTIMEOUT,15L);curl_easy_setopt(c,CURLOPT_TIMEOUT,max>4*1024*1024ULL?1800L:300L);
     curl_easy_setopt(c,CURLOPT_LOW_SPEED_LIMIT,64L);curl_easy_setopt(c,CURLOPT_LOW_SPEED_TIME,25L);
     curl_easy_setopt(c,CURLOPT_WRITEFUNCTION,WriteNet);curl_easy_setopt(c,CURLOPT_WRITEDATA,&sink);
     curl_easy_setopt(c,CURLOPT_XFERINFOFUNCTION,Transfer);curl_easy_setopt(c,CURLOPT_XFERINFODATA,&sink);
@@ -204,8 +206,17 @@ bool Fetch(const std::string& url,const std::string& path,uint64_t max,const Can
     curl_easy_cleanup(c);
     bool ok=r==CURLE_OK&&code==200&&sink.written>0;
     if(ok&&progress)progress(sink.written);
-    if(fflush(f)!=0)ok=false;if(fclose(f)!=0)ok=false;
-    if(!ok)remove(path.c_str());return ok;
+    bool sdError=ferror(f)!=0;
+    if(fflush(f)!=0)sdError=true;if(fclose(f)!=0)sdError=true;
+    ok=ok&&!sdError;
+    if(ok)return true;
+    remove(path.c_str());
+    if(cancel&&cancel())return fail("사용자 취소");
+    if(sdError)return fail("SD 파일 쓰기 실패");
+    std::string detail="CURL "+std::to_string(static_cast<int>(r))+" / HTTP "+std::to_string(code);
+    if(r==CURLE_OPERATION_TIMEDOUT)detail="다운로드 시간 초과\n"+detail;
+    else if(r==CURLE_WRITE_ERROR)detail="파일 쓰기 또는 용량 제한 오류\n"+detail;
+    return fail(detail+"\n수신 "+std::to_string(sink.written/1024)+" KB");
 }
 bool LoadDb(DynamicJsonDocument& doc,uint32_t& version,int& slot){
     std::string selected,data;uint32_t best=0,v=0;slot=-1;
@@ -268,9 +279,10 @@ bool HasRollback(){struct stat st{};return stat((std::string(kRoot)+"/rollback.j
 // Download a verified rollback package for the currently published version.
 // Users never need to copy a release manifest to the SD card.
 namespace {
-bool PreparePrevious(uint32_t version,const Cancel& cancel,const Status& status){
+bool PreparePrevious(uint32_t version,const Cancel& cancel,const Status& status,std::string& error){
+    auto fail=[&](const std::string& msg){error=msg;return false;};
     auto dir=ProgramDir(version);
-    if(!Dir(dir))return false;
+    if(!Dir(dir))return fail("복구 폴더 생성 실패");
     auto path=dir+"/manifest.json",tmp=path+".part";
     DynamicJsonDocument d(65536);uint32_t parsed=0;std::string bytes;
     auto load=[&](const std::string& file){
@@ -279,30 +291,46 @@ bool PreparePrevious(uint32_t version,const Cancel& cancel,const Status& status)
     FileSpec spec;
     if(!load(path)||!Spec(d["files"].as<JsonObject>(),kFiles[0],kMax[0],spec)){
         status("이전 버전 복구 정보 확인 중");
-        if(!Fetch(Asset("program",version,"program-manifest.json"),tmp,65536,cancel)||
-           !load(tmp)||!Spec(d["files"].as<JsonObject>(),kFiles[0],kMax[0],spec)){
+        if(!Fetch(Asset("program",version,"program-manifest.json"),tmp,65536,cancel,{},&error)){
             remove(tmp.c_str());return false;
         }
-        if(remove(path.c_str())!=0&&errno!=ENOENT)return false;
-        if(rename(tmp.c_str(),path.c_str())!=0)return false;
+        if(!load(tmp)||!Spec(d["files"].as<JsonObject>(),kFiles[0],kMax[0],spec)){
+            remove(tmp.c_str());return fail("복구 manifest 불일치");
+        }
+        if(remove(path.c_str())!=0&&errno!=ENOENT)return fail("복구 정보 교체 실패");
+        if(rename(tmp.c_str(),path.c_str())!=0)return fail("복구 정보 저장 실패");
     }
     auto cia=dir+"/"+kFiles[0];
     if(VerifyFile(cia,spec.size,spec.hash,Phase(status,"저장된 복구 CIA 검증",spec.size),cancel))return true;
-    if(cancel&&cancel())return false;
+    if(cancel&&cancel())return fail("사용자 취소");
     status("이전 CIA 복구 파일 준비 중");
     auto partial=cia+".part";
     // Copy once into a temporary file and verify the persisted bytes against
     // the published digest. Never touch the user's original installation CIA.
     bool ok=CopyVerified("/cias/wumiibohelper.cia",partial,spec.hash,spec.size,
           Phase(status,"이전 CIA 복구 파일 복사",spec.size),Phase(status,"복사된 복구 CIA 검증",spec.size),cancel);
-    if(!ok&&!(cancel&&cancel()))ok=Fetch(Asset("program",version,kFiles[0]),partial,spec.size,cancel,
-        Phase(status,"이전 CIA 복구 파일 다운로드",spec.size))&&VerifyFile(partial,spec.size,spec.hash,Phase(status,"다운로드된 복구 CIA 검증",spec.size),cancel);
-    if(!ok||(cancel&&cancel())){remove(partial.c_str());return false;}
-    if(remove(cia.c_str())!=0&&errno!=ENOENT)return false;
+    const std::string local="/cias/wumiibohelper.cia";
+    const std::string localReason=ExactSize(local,spec.size)?"로컬 CIA 복사/검증 실패":"로컬 CIA 없음 또는 크기 불일치";
+    if(!ok&&!(cancel&&cancel())){
+        std::string netError;
+        ok=Fetch(Asset("program",version,kFiles[0]),partial,spec.size,cancel,
+            Phase(status,"이전 CIA 복구 파일 다운로드",spec.size),&netError);
+        if(!ok)error=localReason+"\n"+netError;
+        else if(!VerifyFile(partial,spec.size,spec.hash,Phase(status,"다운로드된 복구 CIA 검증",spec.size),cancel)){
+            ok=false;error=localReason+"\n다운로드 CIA 크기/SHA256 불일치";
+        }
+    }
+    if(!ok||(cancel&&cancel())){
+        remove(partial.c_str());
+        if(cancel&&cancel())return fail("사용자 취소");
+        return false;
+    }
+    if(remove(cia.c_str())!=0&&errno!=ENOENT)return fail("복구 CIA 교체 실패");
     // The temporary file was just re-read and verified; rename within the
     // same directory changes its name, not its contents. Snapshot verifies
     // the file again before any actual installation or module modification.
-    return rename(partial.c_str(),cia.c_str())==0&&ExactSize(cia,spec.size);
+    if(rename(partial.c_str(),cia.c_str())!=0||!ExactSize(cia,spec.size))return fail("복구 CIA 저장 실패");
+    return true;
 }
 }
 std::string StageProgram(const Cancel& cancel,const Status& status){
@@ -320,8 +348,11 @@ std::string StageProgram(const Cancel& cancel,const Status& status){
     if(R_FAILED(AM_GetTitleInfo(MEDIATYPE_SD,1,&installedId,&installed))||
        installed.titleID!=kTitle||installed.version!=kAppVersion)
         return "현재 설치 버전 확인 실패\n기존 프로그램 유지";
-    if(!PreparePrevious(installed.version,cancel,status))
-        return "이전 버전 복구 파일 확인 실패\n기존 프로그램 유지";
+    std::string error;
+    if(!PreparePrevious(installed.version,cancel,status,error)){
+        WriteFile(std::string(kRoot)+"/last-error.txt",error+"\n");
+        return "이전 CIA 준비 실패\n"+error+"\n기존 프로그램 유지";
+    }
     auto dir=ProgramDir(v);
     if(!Dir(dir))return "업데이트 폴더 생성 실패";
     for(int i=0;i<3;++i){
@@ -329,7 +360,16 @@ std::string StageProgram(const Cancel& cancel,const Status& status){
         status(label+" 준비 중");
         auto path=dir+"/"+kFiles[i];
         if(!VerifyFile(path,specs[i].size,specs[i].hash,Phase(status,label+" 기존 파일 검증",specs[i].size),cancel)){
-            if(!Fetch(Asset("program",v,kFiles[i]),path+".part",specs[i].size,cancel,Phase(status,label+" 다운로드",specs[i].size))||!VerifyFile(path+".part",specs[i].size,specs[i].hash,Phase(status,label+" 무결성 검증",specs[i].size),cancel))return "다운로드 또는 검증 실패\n기존 프로그램 유지";
+            if(!Fetch(Asset("program",v,kFiles[i]),path+".part",specs[i].size,cancel,Phase(status,label+" 다운로드",specs[i].size),&error)){
+                WriteFile(std::string(kRoot)+"/last-error.txt",label+"\n"+error+"\n");
+                return label+" 다운로드 실패\n"+error+"\n기존 프로그램 유지";
+            }
+            if(!VerifyFile(path+".part",specs[i].size,specs[i].hash,Phase(status,label+" 무결성 검증",specs[i].size),cancel)){
+                remove((path+".part").c_str());
+                error=cancel&&cancel()?"사용자 취소":"크기/SHA256 불일치";
+                WriteFile(std::string(kRoot)+"/last-error.txt",label+"\n"+error+"\n");
+                return label+" 검증 실패\n"+error+"\n기존 프로그램 유지";
+            }
             if(remove(path.c_str())!=0&&errno!=ENOENT)return "준비 파일 교체 실패";
             if(rename((path+".part").c_str(),path.c_str())!=0)return "준비 파일 저장 실패";
         }
