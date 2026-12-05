@@ -251,6 +251,7 @@ void DirectoryLister::BuildView(){
     m_viewCount=0;
     std::fill(m_jump,m_jump+41,-1);
     if(m_readentries>WUMIIBO_MAX_ENTRIES)return;
+    uint64_t title=0;SeriesCatalog::Title(m_root,title);
     for(size_t i=1;i<m_readentries;++i){
         auto& e=m_entries[i];
         if(e.attributes&FS_ATTRIBUTE_DIRECTORY){
@@ -258,6 +259,7 @@ void DirectoryLister::BuildView(){
             continue;
         }
         auto id=m_ids[i];
+        if(AmiiboIndex::Excluded(title,id))continue;
         int s=AmiiboIndex::Series(id);
         if(s>=23)s=256;
         if(m_onlyFavorites){if(!IsFavorite(id)&&!((!id||id==kBadId)&&IsFavoriteHint(EntryHint(i))))continue;}
@@ -308,7 +310,9 @@ void DirectoryLister::Search(){
 int DirectoryLister::ChooseSeries(){
     // -2: favorites, -3: cancel. No file rename or new BIN.
     bool seen[257]{};
+    uint64_t title=0;SeriesCatalog::Title(m_root,title);
     for(size_t i=1;i<m_readentries;++i){
+        if(AmiiboIndex::Excluded(title,m_ids[i]))continue;
         int s=AmiiboIndex::Series(m_ids[i]);if(s>=23)s=256;
         seen[s]=true;
     }
@@ -345,8 +349,9 @@ Result DirectoryLister::ListEntries(){
     // B still returns to the full series/favorites menu.
     int direct=-1;
     if(strcmp(m_filename,m_root)==0&&strcmp(m_root,"/wumiibo")!=0){
-        int candidate=-1;
+        int candidate=-1;uint64_t title=0;SeriesCatalog::Title(m_root,title);
         for(size_t i=1;i<m_readentries;++i){
+            if(AmiiboIndex::Excluded(title,m_ids[i]))continue;
             const int s=(m_entries[i].attributes&FS_ATTRIBUTE_DIRECTORY)?256:AmiiboIndex::Series(m_ids[i]);
             if(s>=23||(candidate>=0&&candidate!=s)){candidate=-1;break;}
             candidate=s;

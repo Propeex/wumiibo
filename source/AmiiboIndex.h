@@ -43,6 +43,12 @@ inline void DisplayName(const char* raw,char* out,size_t size){
     if(n>=size){n=size-1;while(n&&(static_cast<unsigned char>(raw[n])&0xc0)==0x80)--n;}
     memcpy(out,raw,n);out[n]=0;
 }
+// Hide the reviewed incompatible Mario-series Daisy in New Leaf when
+// its cached ID is available. Never delete user BINs.
+inline bool Excluded(uint64_t title,uint64_t id){
+    if(id!=0x0013000002660102ULL)return false;
+    switch(title){case 0x0004000000086300ULL:case 0x0004000000086400ULL:case 0x0004000000086200ULL:case 0x0004000000198F00ULL:case 0x0004000000198D00ULL:case 0x0004000000199000ULL:case 0x0004000000198E00ULL:case 0x0004000000086500ULL:return true;default:return false;}
+}
 inline int Series(uint64_t id){if(!id||id==~uint64_t(0))return 256;return int((id>>8)&255);}
 inline const char* SeriesName(int id){
     static constexpr const char* labels[]={"슈퍼 스매시브라더스","슈퍼 마리오","치비로보","요시 울리 월드","스플래툰","동물의 숲","8비트 마리오","스카이랜더스","08","젤다의 전설","셔블 나이트","0B","별의 커비","포켓몬스터","마리오 스포츠 슈퍼스타즈","몬스터헌터","박스보이!","피크민","파이어 엠블렘","메트로이드","기타","록맨","디아블로"};

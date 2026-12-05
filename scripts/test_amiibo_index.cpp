@@ -21,4 +21,7 @@ int main(){
    for(int j=0;j<i;++j)assert(memcmp(index_glyphs[i],index_glyphs[j],sizeof(index_glyphs[i]))!=0);
  }
  assert(!strcmp(PageLabel(0),"KR"));
+ assert(Excluded(0x0004000000086500ULL,0x0013000002660102ULL));
+ assert(!Excluded(0x0004000000086500ULL,0x02f1000101450502ULL));
+ assert(!Excluded(0x0004000000188900ULL,0x0013000002660102ULL));
 }
