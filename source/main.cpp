@@ -98,7 +98,7 @@ int main() {
 
     int nmbActiveHandles;
     IPC ipc;
-    NFC nfc;
+    static NFC nfc; // Expanded directory table must not consume the 40 KiB main stack.
     nfc.ReadConfiguration();
     nfc.CreateHidThread();
 

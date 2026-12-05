@@ -3,11 +3,15 @@
 #include <cstdlib>
 #include "bswap.h"
 #include "AmiiboFile.h"
+#include "Utf8Path.h"
 
 Result AmiiboFile::ReadDecryptedFile(const char *name)
 {
    Handle fshandle;
-   Result ret = FSUSER_OpenFileDirectly(&fshandle, ARCHIVE_SDMC, fsMakePath(PATH_EMPTY, NULL), fsMakePath(PATH_ASCII, name), FS_OPEN_READ, 0);
+   u16 pathStorage[WUMIIBO_PATH_BYTES];
+   FS_Path path;
+   if(!MakeUtf8Path(name, pathStorage, path)) return -1;
+   Result ret = FSUSER_OpenFileDirectly(&fshandle, ARCHIVE_SDMC, fsMakePath(PATH_EMPTY, NULL), path, FS_OPEN_READ, 0);
    if(ret) return ret;
    ret = FSFILE_Read(fshandle, NULL, 0, m_decrypteddata, 540);
    if(ret) return ret;
@@ -19,7 +23,10 @@ Result AmiiboFile::ReadDecryptedFile(const char *name)
 Result AmiiboFile::WriteDecryptedFile(const char *name)
 {
    Handle fshandle;
-   Result ret = FSUSER_OpenFileDirectly(&fshandle, ARCHIVE_SDMC, fsMakePath(PATH_EMPTY, NULL), fsMakePath(PATH_ASCII, name), FS_OPEN_WRITE | FS_OPEN_CREATE, 0);
+   u16 pathStorage[WUMIIBO_PATH_BYTES];
+   FS_Path path;
+   if(!MakeUtf8Path(name, pathStorage, path)) return -1;
+   Result ret = FSUSER_OpenFileDirectly(&fshandle, ARCHIVE_SDMC, fsMakePath(PATH_EMPTY, NULL), path, FS_OPEN_WRITE | FS_OPEN_CREATE, 0);
    if(ret) return ret;
    ret = FSFILE_Write(fshandle, NULL, 0, m_decrypteddata, 540, 0);
    if(ret) return ret;

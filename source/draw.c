@@ -30,6 +30,7 @@
 #include "fmt.h"
 #include "draw.h"
 #include "font.h"
+#include "hangul_font.generated.h"
 #include "utils.h"
 #include "csvc.h"
 
@@ -53,88 +54,118 @@ void Draw_Unlock(void)
    RecursiveLock_Unlock(&lock);
 }
 
+/* Modified for the Korean Wumiibo fork: bounded UTF-8/UTF-16 drawing. */
+static void PutPixel(u32 x, u32 y, u16 color)
+{
+   if(x >= SCREEN_BOT_WIDTH || y >= SCREEN_BOT_HEIGHT) return;
+   u16 *const fb = (u16 *)FB_BOTTOM_VRAM_ADDR;
+   fb[x * SCREEN_BOT_HEIGHT + SCREEN_BOT_HEIGHT - y - 1] = color;
+}
+
 void Draw_DrawCharacter(u32 posX, u32 posY, u32 color, char character)
 {
-   u16 *const fb = (u16 *)FB_BOTTOM_VRAM_ADDR;
+   unsigned char c = (unsigned char)character;
+   if(c >= sizeof(font) / 10) c = '?';
+   for(u32 y = 0; y < 10; y++)
+      for(u32 x = 0; x < 6; x++)
+         PutPixel(posX + x, posY + y, (font[c * 10 + y] & (1u << (6 - x))) ? color : COLOR_BLACK);
+}
 
-   s32 y;
-   for(y = 0; y < 10; y++)
-   {
-      char charPos = font[character * 10 + y];
+static const uint16_t* KoreanGlyph(uint32_t cp)
+{
+   if(cp >= 0xAC00 && cp <= 0xD7A3) return hangul_syllables[cp - 0xAC00];
+   if(cp >= 0x3131 && cp <= 0x318E) return hangul_jamo[cp - 0x3131];
+   return NULL;
+}
 
-      s32 x;
-      for(x = 6; x >= 1; x--)
-      {
-         u32 screenPos = (posX * SCREEN_BOT_HEIGHT * 2 + (SCREEN_BOT_HEIGHT - y - posY - 1) * 2) + (5 - x) * 2 * SCREEN_BOT_HEIGHT;
-         u32 pixelColor = ((charPos >> x) & 1) ? color : COLOR_BLACK;
-         fb[screenPos / 2] = pixelColor;
-      }
+static unsigned GlyphWidth(uint32_t cp) { return KoreanGlyph(cp) ? 16 : 6; }
+
+static void DrawCodepoint(u32 x, u32 y, u32 color, uint32_t cp)
+{
+   const uint16_t *glyph = KoreanGlyph(cp);
+   if(!glyph) {
+      Draw_DrawCharacter(x, y + 3, color, cp < 128 ? (char)cp : '?');
+      return;
    }
+   for(u32 row = 0; row < 16; row++)
+      for(u32 col = 0; col < 16; col++)
+         PutPixel(x + col, y + row, (glyph[row] & (0x8000u >> col)) ? color : COLOR_BLACK);
 }
 
-int strlen16(uint16_t *str)
+/* Reject overlong sequences and surrogates; never read beyond a terminating NUL. */
+static uint32_t NextUtf8(const unsigned char **cursor)
 {
-	int len = 0;
-	while(str[len] != NULL)
-		len++;
-	return len;
-}
-
-u32 Draw_DrawString16(u32 posX, u32 posY, u32 color, uint16_t *string)
-{
-   for(u32 i = 0, line_i = 0; i < ((u32) strlen16(string)); i++)
-   {
-      if(string[i] == '\n')
-      {
-         posY += SPACING_Y;
-         line_i = 0;
-         continue;
-      }
-      else if(line_i >= (SCREEN_BOT_WIDTH - posX) / SPACING_X)
-      {
-         // Make sure we never get out of the screen.
-         posY += SPACING_Y;
-         line_i = 0;
-         if(string[i] == ' ')
-            continue; // Spaces at the start look weird
-      }
-
-      Draw_DrawCharacter(posX + line_i * SPACING_X, posY, color, string[i]);
-      line_i++;
+   const unsigned char *p = *cursor;
+   uint32_t cp = *p++;
+   unsigned remaining;
+   if(cp < 0x80) { *cursor = p; return cp; }
+   if(cp >= 0xC2 && cp <= 0xDF) { cp &= 0x1F; remaining = 1; }
+   else if(cp >= 0xE0 && cp <= 0xEF) { cp &= 0x0F; remaining = 2; }
+   else if(cp >= 0xF0 && cp <= 0xF4) { cp &= 0x07; remaining = 3; }
+   else { *cursor = p; return '?'; }
+   unsigned total = remaining;
+   const unsigned char *q = p;
+   while(remaining--) {
+      if((*q & 0xC0) != 0x80) { *cursor = p; return '?'; }
+      cp = (cp << 6) | (*q++ & 0x3F);
    }
-
-   return posY;
+   *cursor = q;
+   if((total == 2 && cp < 0x800) || (total == 3 && cp < 0x10000) ||
+      (cp >= 0xD800 && cp <= 0xDFFF) || cp > 0x10FFFF) return '?';
+   return cp;
 }
 
-u32 Draw_DrawString(u32 posX, u32 posY, u32 color, const char *string)
+static bool PlaceCodepoint(u32 start, u32 *x, u32 *y, u32 color, uint32_t cp, bool wrap)
 {
-   for(u32 i = 0, line_i = 0; i < strlen(string); i++)
-      switch(string[i])
-      {
-         case '\n':
-            posY += SPACING_Y;
-            line_i = 0;
-            break;
+   if(cp == '\n') {
+      if(!wrap) return false;
+      *x = start; *y += SPACING_Y; return *y + 16 <= SCREEN_BOT_HEIGHT;
+   }
+   if(cp == '\t') cp = ' ';
+   unsigned width = GlyphWidth(cp);
+   if(*x + width > SCREEN_BOT_WIDTH) {
+      if(!wrap) return false;
+      *x = start; *y += SPACING_Y;
+   }
+   if(*x + width > SCREEN_BOT_WIDTH || *y + 16 > SCREEN_BOT_HEIGHT) return false;
+   DrawCodepoint(*x, *y, color, cp);
+   *x += width;
+   return true;
+}
 
-         case '\t':
-            line_i += 2;
-            break;
+static u32 DrawUtf8(u32 x, u32 y, u32 color, const char *string, bool wrap)
+{
+   if(!string || x >= SCREEN_BOT_WIDTH) return y;
+   const unsigned char *p = (const unsigned char*)string;
+   u32 start = x;
+   while(*p) {
+      uint32_t cp = NextUtf8(&p);
+      if(!PlaceCodepoint(start, &x, &y, color, cp, wrap)) break;
+   }
+   return y;
+}
 
-         default:
-            //Make sure we never get out of the screen
-            if(line_i >= ((SCREEN_BOT_WIDTH) - posX) / SPACING_X)
-            {
-               posY += SPACING_Y;
-               line_i = 1; //Little offset so we know the same string continues
-               if(string[i] == ' ') break; //Spaces at the start look weird
-            }
+u32 Draw_DrawString(u32 x, u32 y, u32 color, const char *string)
+{
+   return DrawUtf8(x, y, color, string, true);
+}
 
-            Draw_DrawCharacter(posX + line_i * SPACING_X, posY, color, string[i]);
+u32 Draw_DrawStringClipped(u32 x, u32 y, u32 color, const char *string)
+{
+   return DrawUtf8(x, y, color, string, false);
+}
 
-            line_i++;
-            break;
-      }
-   return posY;
+u32 Draw_DrawString16(u32 x, u32 y, u32 color, uint16_t *string)
+{
+   if(!string) return y;
+   u32 start = x;
+   while(*string) {
+      uint32_t cp = *string++;
+      if(cp >= 0xD800 && cp <= 0xDBFF && *string >= 0xDC00 && *string <= 0xDFFF)
+         cp = 0x10000 + ((cp - 0xD800) << 10) + (*string++ - 0xDC00);
+      if(!PlaceCodepoint(start, &x, &y, color, cp, true)) break;
+   }
+   return y;
 }
 
 u32 Draw_DrawFormattedString(u32 posX, u32 posY, u32 color, const char *fmt, ...)

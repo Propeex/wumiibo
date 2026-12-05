@@ -81,19 +81,26 @@ void hidThread(void *arg)
                 nfc->GetAmiibo()->Reset();
                 u64 tid = GetCurrentGame();
                 hexItoa(tid, stid, 16, true);
-                stid[17] = 0;
+                stid[16] = 0;
                 strcat(folder, stid);
                 if(R_FAILED(nfc->GetDirectory()->PopulateEntries(folder)))
                     nfc->GetDirectory()->PopulateEntries("/wumiibo");
-                nfc->GetDirectory()->ListEntries();
-                nfc->GetDirectory()->ConstructFileLocation();
+                if(nfc->GetDirectory()->ListEntries() < 0 || !nfc->GetDirectory()->ConstructFileLocation()) {
+                    nfc->FinishMenu();
+                    continue;
+                }
                 char *str = nfc->GetDirectory()->GetSelectedFileLocation();
                 Result ret = nfc->GetAmiibo()->ReadDecryptedFile(str);
+                if(R_FAILED(ret)) {
+                    nfc->DisplayError("파일을 열 수 없습니다.");
+                    nfc->FinishMenu();
+                    continue;
+                }
                 ret = nfc->GetAmiibo()->ParseDecryptedFile();
                 if(ret == -1)
-                    nfc->DisplayError("File is encrypted, decrypt it using amiitool to use it with wumiibo.");
+                    nfc->DisplayError("암호화된 파일입니다. 복호화된 파일이 필요합니다.");
                 else if(ret == -2)
-                    nfc->DisplayError("File could not be parsed.");
+                    nfc->DisplayError("파일을 읽을 수 없습니다.");
                 else if(ret == 1) // A new UID was generated, save this back to file.
                 {
                     nfc->GetAmiibo()->SaveDecryptedFile();
@@ -130,8 +137,8 @@ void hidThread(void *arg)
 void NFC::DisplayError(const char *str)
 {
     Draw_ClearFramebuffer();
-    Draw_DrawString(120, 10, COLOR_TITLE, "Wumiibo Menu");
-    Draw_DrawString(15, 20, COLOR_WHITE, str);
+    Draw_DrawString(5, 3, COLOR_TITLE, "워미보 메뉴");
+    Draw_DrawString(15, 24, COLOR_WHITE, str);
     Draw_FlushFramebuffer();
     u32 key = waitInput();
 }
@@ -159,16 +166,18 @@ void NFC::FinishMenu()
 void NFC::DrawMenu(NFC *nfc)
 {
     int size = 3;
-    Draw_DrawString(120, 10, COLOR_TITLE, "Wumiibo Menu");
-    Draw_DrawString(15, 20, COLOR_WHITE, "Select a figure.");
-    Draw_DrawString(15, 30, COLOR_WHITE, "Force Stop Emulation.");
-    Draw_DrawString(15, 40, COLOR_WHITE, "Randomize UID(Bypass 1 use per day limit).");
+    Draw_DrawString(5, 3, COLOR_TITLE, "워미보 메뉴");
+    Draw_DrawString(15, 25, COLOR_WHITE, "아미보 선택");
+    Draw_DrawString(15, 47, COLOR_WHITE, "에뮬레이션 중지");
+    Draw_DrawString(15, 69, COLOR_WHITE, "UID 무작위 변경");
     //Draw_DrawString(15, 50, COLOR_WHITE, "Signal TagInRangeEvent.");
     //Draw_DrawString(15, 60, COLOR_WHITE, "Signal TagOutOfRangeEvent.");
     if(nfc->GetAmiibo()->HasParsed())
     {
-        Draw_DrawString(10, 230, COLOR_WHITE, "Currently Emulating:");
-        Draw_DrawString(130, 230, COLOR_TITLE, nfc->GetDirectory()->GetSelectedFileLocation());
+        Draw_DrawString(5, 202, COLOR_WHITE, "현재 사용 중:");
+        const char *path = nfc->GetDirectory()->GetSelectedFileLocation();
+        const char *name = strrchr(path, '/');
+        Draw_DrawStringClipped(5, 220, COLOR_TITLE, name ? name + 1 : path);
     }
 
     nfc->m_selected = 0;
@@ -177,9 +186,9 @@ void NFC::DrawMenu(NFC *nfc)
         for(int i = 0; i < size; i++)
         {
             if(i == nfc->m_selected) 
-                Draw_DrawCharacter(5, 20 + 10 * i, COLOR_TITLE, '>');
+                Draw_DrawCharacter(5, 28 + 22 * i, COLOR_TITLE, '>');
             else
-                Draw_DrawCharacter(5, 20 + 10 * i, COLOR_TITLE, ' ');
+                Draw_DrawCharacter(5, 28 + 22 * i, COLOR_TITLE, ' ');
         }
         Draw_FlushFramebuffer();
         u32 key = waitInput();

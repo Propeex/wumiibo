@@ -62,7 +62,7 @@ extern "C" {
 #define SCREEN_BOT_WIDTH  320
 #define SCREEN_BOT_HEIGHT 240
 
-#define SPACING_Y 11
+#define SPACING_Y 18
 #define SPACING_X 6
 
 #define COLOR_TITLE RGB565(0x00, 0x26, 0x1F)
@@ -77,6 +77,7 @@ void Draw_Unlock(void);
 
 void Draw_DrawCharacter(u32 posX, u32 posY, u32 color, char character);
 u32 Draw_DrawString(u32 posX, u32 posY, u32 color, const char *string);
+u32 Draw_DrawStringClipped(u32 posX, u32 posY, u32 color, const char *string);
 u32 Draw_DrawString16(u32 posX, u32 posY, u32 color, uint16_t *string);
 u32 Draw_DrawFormattedString(u32 posX, u32 posY, u32 color, const char *fmt, ...);
 

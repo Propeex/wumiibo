@@ -1,4 +1,6 @@
 #include <3ds.h>
+#include "Utf8Path.h"
+constexpr size_t WUMIIBO_MAX_ENTRIES = 512;
 
 typedef struct 
 {
@@ -14,7 +16,7 @@ class DirectoryLister
         bool HasSelected() {
             return m_selected != -1;
         }
-        void ConstructFileLocation();
+        bool ConstructFileLocation();
         char *GetSelectedFileLocation(){
             return m_filename;
         }
@@ -27,6 +29,6 @@ class DirectoryLister
         FS_Archive m_archive;
         size_t m_readentries = -1;
         int m_selected = -1;
-        DirectoryLister_Filename m_entries[400];
-        char m_filename[100];
+        DirectoryLister_Filename m_entries[WUMIIBO_MAX_ENTRIES];
+        char m_filename[WUMIIBO_PATH_BYTES];
 };

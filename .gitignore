@@ -23,3 +23,6 @@ sdmc/
 
 # other files
 *.zip
+# Build-generated Hangul bitmap table
+/source/hangul_font.generated.h
+/source/hangul_font.generated.tmp
