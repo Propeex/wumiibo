@@ -3,8 +3,14 @@ set -euo pipefail
 test "$GITHUB_REPOSITORY" = Propeex/wumiibo
 test "$(git rev-parse HEAD)" = "$EXPECTED_HEAD"
 test -n "$GH_TOKEN"
-run=47558665206
-target=4f0745497fcf4f417fc89978cb001f1365f13efd
+target="$EXPECTED_HEAD"
+run=""
+for ((i=0;i<60;++i)); do
+  run=$(gh run list --repo "$GITHUB_REPOSITORY" --workflow main.yml --commit "$target" --event push --limit 1 --json databaseId --jq '.[0].databaseId // empty')
+  [[ -z "$run" ]] || break
+  sleep 5
+done
+test -n "$run"
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
 gh run watch "$run" --repo "$GITHUB_REPOSITORY" --exit-status --interval 10

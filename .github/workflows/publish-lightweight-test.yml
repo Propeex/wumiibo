@@ -25,3 +25,5 @@ jobs:
         GH_TOKEN: ${{ secrets.WUMIIBO_RELEASE_TOKEN }}
         EXPECTED_HEAD: ${{ github.sha }}
       run: bash scripts/publish_lightweight_test.sh
+
+# Build environment path fix: publish only the exact current verified CI run.
