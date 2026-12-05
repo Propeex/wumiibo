@@ -68,3 +68,10 @@
 - RegistryProgressView: worker가 잠금으로 스냅샷 전달, main C2D 렌더. 150ms UI 갱신 제한, 두 진행 바, 신규/기존/실패, 경과, 현재 게임 ETA(신규 쓰기 표본 기반). 탐색 중에는 알 수 없는 총량 대신 확인 개수.
 - RegistryCheck 상태 추가, GameSelection X로 명시 검사, 결과 확인 후 A 누락 복구, B 취소/복귀. 형식 검사 수준이며 암호화 원본/다른 형식은 비정상으로 집계, 임의 삭제 금지. 캐시 hit 상태 표시, 일반 시작 검사 없음.
 - CIA/3DSX 버전 0.6.0. 베타5 1회 마이그레이션 검사 필요. CI/실기 미검증.
+
+## 베타6 통합 CI 성공
+- 빌드 a638fcf0180fac3f45f0b43d6794a1ff9f8c691e / run 47541829799: 데이터 검사, 확장 registry 호스트 테스트, CXI/3DSX 컴파일, CIA 패키징, artifact 성공.
+- 설치 artifact 15942265808 (50609857 bytes) https://github.com/Propeex/wumiibo/actions/runs/47541829799/artifacts/15942265808 ; debug 15942176055.
+- ZIP CRC 및 SHA256 직접 확인: CXI 4676def1c5f1cb1c5748e714d85d4e45c1a04a2f5491564297e03367593efda7 (베타4/5 동일), 3DSX ca7e34cab7468086d0377be2efe16f25b1587778d22ae1ef065f71e89ef81111, CIA a1fbbd531a97d5f1ed698b14b5fcffbed3985f900a338e439c01e08934f4381c.
+- 호스트 검사 통과: 동일 DB/이름 변경/외부 삭제 후 cacheHit 및 scanned=0, 추가 ID만 생성, 명시 검사로 누락 발견/복구, 캐시 손상 안전 스캔, 중단 후 재개 중복 방지. 실기 미확인.
+- 테스트: 기존 CXI/DB/BIN 보존, CIA 교체 및 3DSX 복구용 교체. 첫 실행 마이그레이션 검사 진행도, 두 번째 실행 속도, 게임 목록 X 검사와 A 명시 복구, 실제 신규 BIN 인식. 전체 ETA는 아직 미구현, 현재 게임 ETA만 표시.
