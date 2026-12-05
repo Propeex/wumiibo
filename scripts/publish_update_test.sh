@@ -6,12 +6,12 @@ candidate=/tmp/wumiibo-test
 base=$(mktemp -d)
 trap 'rm -rf "$base"' EXIT
 # Use the original beta 8 artifact, never rebuild its version number.
-gh run download 47549979308 --repo "$GITHUB_REPOSITORY" --name wumiibo-korean-localization --dir "$base/base"
+gh run download 47552245387 --repo "$GITHUB_REPOSITORY" --name wumiibo-korean-localization --dir "$base/base"
 (cd "$base/base"; sha256sum -c SHA256SUMS.txt)
 (cd "$candidate"; sha256sum -c SHA256SUMS.txt)
 python3 - "$base/base" "$candidate" <<'PY'
 import hashlib,json,pathlib,sys
-for folder,version,dbv in [(sys.argv[1],128,1),(sys.argv[2],129,2)]:
+for folder,version,dbv in [(sys.argv[1],130,2),(sys.argv[2],131,3)]:
     p=pathlib.Path(folder)
     for kind,expected in [('program',version),('database',dbv)]:
         m=json.loads((p/f'{kind}-manifest.json').read_text())
@@ -36,9 +36,9 @@ publish(){
     cmp "$dir/$asset" "$verify/$asset"
   done
 }
-publish program-v128 a1e7909578fa928916ef3af5e6e1675cae025d1d "$base/base" wumiibohelper.cia 0004013000004002.cxi wumiibohelper.3dsx program-manifest.json
-publish program-v129 10f64afb90e422030037720c0b459bdab49b69ad "$candidate" wumiibohelper.cia 0004013000004002.cxi wumiibohelper.3dsx program-manifest.json
-publish database-v2 10f64afb90e422030037720c0b459bdab49b69ad "$candidate" database.json database-manifest.json
+publish program-v130 688d1e0fd98ed007bd105ba1c425b0b116713283 "$base/base" wumiibohelper.cia 0004013000004002.cxi wumiibohelper.3dsx program-manifest.json
+publish program-v131 7625e071ac9824ec78c5b6e5034425ee091b4dbf "$candidate" wumiibohelper.cia 0004013000004002.cxi wumiibohelper.3dsx program-manifest.json
+publish database-v3 7625e071ac9824ec78c5b6e5034425ee091b4dbf "$candidate" database.json database-manifest.json
 # Switch both channels only after all downloaded release assets match.
 git fetch origin korean-localization
 test "$(git rev-parse origin/korean-localization)" = "$EXPECTED_HEAD"

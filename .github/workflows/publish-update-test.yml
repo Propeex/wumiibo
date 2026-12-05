@@ -32,5 +32,5 @@ jobs:
         GH_TOKEN: ${{ secrets.WUMIIBO_RELEASE_TOKEN }}
         EXPECTED_HEAD: ${{ github.sha }}
       run: |
-        gh run download 47550765366 --repo "$GITHUB_REPOSITORY" --name wumiibo-korean-localization --dir /tmp/wumiibo-test
+        gh run download 47552436980 --repo "$GITHUB_REPOSITORY" --name wumiibo-korean-localization --dir /tmp/wumiibo-test
         bash scripts/publish_update_test.sh
