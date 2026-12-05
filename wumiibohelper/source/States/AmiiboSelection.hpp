@@ -25,7 +25,7 @@ private:
     std::vector<std::pair<std::string,std::string>> m_amiibos;
     std::vector<int> m_view;
     int m_jump[41]{};
-    int m_selected = 0; m_top = 0, m_imageIndex = -2;
+    int m_selected = 0, m_top = 0, m_imageIndex = -2;
     int m_series = -1, m_indexPage = 0;
     bool m_folderMode = true;
     std::vector<int> m_folders;
