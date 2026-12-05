@@ -37,16 +37,22 @@ void Utils::JsonManager::PopulateAmiiboMap(const uint64_t *tids, size_t count){
     deserializeJson(doc1, m_gamesidjsondata);
     deserializeJson(doc2, m_amiibosjsondata);
 
-    // Original Korean New Leaf (CTR-P-EGDK) was missing upstream.
-    // Keep the alias even when a cached or upstream gameids.json is loaded.
-    JsonArray newLeaf = doc1["animal-crossing-new-leaf"].as<JsonArray>();
-    if (!newLeaf.isNull()) {
+    // Preserve verified Korean aliases even when an older cached list is loaded.
+    struct KoreanAlias { const char* game; const char* id; };
+    static const KoreanAlias koreanAliases[] = {
+        {"animal-crossing-new-leaf", "0x0004000000086500"},
+        {"fire-emblem-fates", "0x0004000000188E00"},
+        {"kirby-s-extra-epic-yarn", "0x00040000001D7500"},
+    };
+    for (const auto& alias : koreanAliases) {
+        JsonArray ids = doc1[alias.game].as<JsonArray>();
+        if (ids.isNull()) continue;
         bool found = false;
-        for (JsonVariant entry : newLeaf) {
-            const char* titleId = entry.as<const char*>();
-            if (titleId && strtoull(titleId, nullptr, 16) == 0x0004000000086500ULL) found = true;
+        for (JsonVariant entry : ids) {
+            const char* value = entry.as<const char*>();
+            if (value && strtoull(value, nullptr, 16) == strtoull(alias.id, nullptr, 16)) found = true;
         }
-        if (!found) newLeaf.add("0x0004000000086500");
+        if (!found) ids.add(alias.id);
     }
     JsonObject object = doc1.as<JsonObject>();
     for (JsonPair x : object){
