@@ -1,4 +1,5 @@
 #include "UpdateManager.hpp"
+#include "ProgramTransaction.hpp"
 #include <3ds.h>
 #include <curl/curl.h>
 #include <mbedtls/sha256.h>
@@ -230,7 +231,9 @@ bool PreparePrevious(uint32_t version,const Cancel& cancel,const Status& status)
 }
 }
 std::string StageProgram(const Cancel& cancel,const Status& status){
-    if(HasRollback())return "복구 작업이 남아 있습니다.\n홈브루 복구 실행기를 실행하세요.";
+    if(HasRollback())return "복구 작업이 남아 있습니다.\n앱을 종료 후 다시 실행하세요.";
+    auto pending=std::string(kRoot)+"/pending";
+    if(remove(pending.c_str())!=0&&errno!=ENOENT)return "기존 준비 정보 정리 실패";
     DynamicJsonDocument d(65536);uint32_t v=0;std::string text;
     status("GitHub 프로그램 버전 확인 중");
     if(!ChannelManifest("program",text,d,v,cancel))return "업데이트 확인 실패\n기존 버전 유지";
@@ -246,8 +249,6 @@ std::string StageProgram(const Cancel& cancel,const Status& status){
         return "이전 버전 복구 파일 확인 실패\n기존 프로그램 유지";
     auto dir=ProgramDir(v);
     if(!Dir(dir))return "업데이트 폴더 생성 실패";
-    auto pending=std::string(kRoot)+"/pending";
-    if(remove(pending.c_str())!=0&&errno!=ENOENT)return "기존 준비 정보 정리 실패";
     for(int i=0;i<3;++i){
         status("프로그램 파일 다운로드 "+std::to_string(i+1)+"/3");
         auto path=dir+"/"+kFiles[i];
@@ -258,8 +259,9 @@ std::string StageProgram(const Cancel& cancel,const Status& status){
         }
     }
     if(cancel&&cancel())return "업데이트 취소";
-    if(!WriteFile(dir+"/manifest.json",text)||!WriteFile(pending,std::to_string(v)))return "준비 정보 저장 실패";
-    return "다운로드 및 검증 완료\n홈브루 복구 실행기에서 설치하세요.\n기존 프로그램은 변경하지 않았습니다.";
+    if(!WriteFile(dir+"/manifest.json",text)||!VerifyFile(dir+"/manifest.json",text.size(),Digest(text))||
+       !WriteFile(pending,std::to_string(v)))return "준비 정보 저장 실패";
+    return "다운로드 및 검증 완료\nA: 설치 시작  B: 취소\n기존 프로그램은 변경하지 않았습니다.";
 }
 }
 
@@ -292,22 +294,31 @@ bool CiaInfo(const std::string& path,uint32_t v){
     AM_TitleInfo info{};Result r=AM_GetCiaFileInfo(MEDIATYPE_SD,&info,f);FSFILE_Close(f);
     return R_SUCCEEDED(r)&&info.titleID==kTitle&&info.version==v;
 }
-bool InstallCia(const std::string& path,uint32_t v,const Status& status){
-    if(!CiaInfo(path,v))return false;
+bool InstallCia(const std::string& path,uint32_t v,const FileSpec& spec,const Status& status,bool markCommit=false){
+    if(!VerifyFile(path,spec.size,spec.hash)||!CiaInfo(path,v))return false;
+    FS_ArchiveResource space{};
+    if(R_FAILED(FSUSER_GetSdmcArchiveResource(&space))||
+        uint64_t(space.clusterSize)*space.freeClusters<spec.size+8*1024*1024ULL)return false;
     FILE* file=fopen(path.c_str(),"rb");if(!file)return false;
     Handle install=0;Result r=AM_StartCiaInstall(MEDIATYPE_SD,&install);
     if(R_FAILED(r)){fclose(file);return false;}
     auto* buf=new(std::nothrow) unsigned char[65536];
-    bool ok=buf!=nullptr;uint64_t offset=0;u64 last=0;
+    bool ok=buf!=nullptr;uint64_t offset=0;u64 last=0;Sha sha;
     while(ok){
         const size_t n=fread(buf,1,65536,file);if(!n)break;
+        if(n>spec.size-offset){ok=false;break;}
+        sha.Add(buf,n);
         u32 written=0;r=FSFILE_Write(install,&written,offset,buf,n,0);
         if(R_FAILED(r)||written!=n){ok=false;break;}
         offset+=n;
         if(osGetTime()-last>500){last=osGetTime();status("CIA 설치 중: "+std::to_string(offset/1024)+" KB");}
     }
-    if(ferror(file))ok=false;fclose(file);delete[] buf;
+    if(ferror(file)||offset!=spec.size||sha.Finish()!=spec.hash)ok=false;
+    if(fclose(file)!=0)ok=false;delete[] buf;
     if(!ok){AM_CancelCIAInstall(install);return false;}
+    // Never delete the running title/ticket. This mirrors the self-update
+    // exception in FBI. Verify the full stream before AM commits it.
+    if(markCommit&&!WriteNewFile(CiaAttempted,"1")){AM_CancelCIAInstall(install);return false;}
     r=AM_FinishCiaInstall(install);
     if(R_FAILED(r)){AM_CancelCIAInstall(install);return false;}
     uint32_t now=0;return CurrentVersion(now)&&now==v;
@@ -404,20 +415,50 @@ bool Rollback(const BackupInfo& b,const Status& status){
     uint32_t version=0;
     // AM installation failure is normally non-destructive. If the prior
     // installed version is still present, do not reinstall it unnecessarily.
-    if(Exists(CiaAttempted)||!CurrentVersion(version)||version!=b.old)ok=InstallCia(Backup+"/"+kFiles[0],b.old,status)&&ok;
+    if(Exists(CiaAttempted)||!CurrentVersion(version)||version!=b.old)ok=InstallCia(Backup+"/"+kFiles[0],b.old,b.files[0],status)&&ok;
     if(!ok)return false;
     CleanLocal(module);if(b.homebrew)CleanLocal(Homebrew);
-    return Remove(Pending)&&Remove(Journal)&&Remove(CiaAttempted);
+    // Clear journal last. Retain verified backup files even on success.
+    return Remove(Pending)&&Remove(CiaAttempted)&&Remove(Journal);
 }
-bool IsRecoveryProcess(){
-    u32 pid=0;FS_ProgramInfo info{};
-    // Never overwrite a CIA that is currently the running process.
-    return envIsHomebrew()&&R_SUCCEEDED(svcGetProcessId(&pid,CUR_PROCESS_HANDLE))&&
-        R_SUCCEEDED(FSUSER_GetProgramLaunchInfo(&info,pid))&&info.programId!=kTitle;
+bool IsInstallerProcess(){
+    u64 id=0;u8 media=0;
+    if(envIsHomebrew()){
+        u32 pid=0;FS_ProgramInfo info{};
+        return R_SUCCEEDED(svcGetProcessId(&pid,CUR_PROCESS_HANDLE))&&
+            R_SUCCEEDED(FSUSER_GetProgramLaunchInfo(&info,pid))&&info.programId!=kTitle;
+    }
+    return R_SUCCEEDED(APT_GetAppletInfo((NS_APPID)envGetAptAppId(),&id,&media,nullptr,nullptr,nullptr))
+        &&id==kTitle&&media==MEDIATYPE_SD;
 }
+bool CandidateMatches(const BackupInfo& b){
+    uint32_t installed=0;FileSpec specs[3];
+    const auto module=b.enabled?Active:Disabled;
+    if(!CurrentVersion(installed)||installed!=b.next||!Exists(CiaAttempted)||
+        Exists(b.enabled?Disabled:Active))return false;
+    return ReadProgramManifest(ProgramDir(b.next)+"/manifest.json",b.next,specs)&&
+        VerifyFile(module,specs[1].size,specs[1].hash);
+}
+
+}
+bool NeedsRecoveryScreen(){
+    if(!HasRollback())return envIsHomebrew()&&HasPendingProgram();
+    BackupInfo b;bool valid=LoadJournal(b);
+    const bool candidate=valid&&kAppVersion==b.next&&CandidateMatches(b);
+    return DecideBoot(true,valid,candidate,candidate,envIsHomebrew())==BootDecision::Recover;
+}
+bool ConfirmProgramBoot(){
+    if(!HasRollback())return true;
+    if(envIsHomebrew())return false;
+    BackupInfo b;
+    if(!LoadJournal(b)||kAppVersion!=b.next||!CandidateMatches(b))return false;
+    const auto module=b.enabled?Active:Disabled;
+    // Only a subsequent launch of the verified new app can close the journal.
+    CleanLocal(module);
+    return Remove(Pending)&&Remove(CiaAttempted)&&Remove(Journal);
 }
 std::string ApplyProgram(const Status& status){
-    if(!IsRecoveryProcess())return "복구 프로그램에서만 설치할 수 있습니다.";
+    if(!IsInstallerProcess())return "설치 권한 또는 실행 환경 확인 실패";
     if(HasRollback()){
         BackupInfo b;
         if(!LoadJournal(b))return "복구 정보 또는 백업 손상\n파일을 보존하고 수동 복구가 필요합니다.";
@@ -425,22 +466,24 @@ std::string ApplyProgram(const Status& status){
     }
     if(!HasPendingProgram())return "설치 대기 중인 업데이트 없음";
     BackupInfo b;FileSpec specs[3];
-    if(!CurrentVersion(b.old)||!Staged(b.next,specs)||b.next<=b.old)return "설치 버전 또는 준비 파일 검증 실패\n현재 버전 유지";
-    if(!Snapshot(b,status))return "이전 설치 파일 백업 실패\n현재 버전 유지\n메인 앱에서 복구 파일을 다시 준비하세요.";
-    auto dir=ProgramDir(b.next);const auto module=b.enabled?Active:Disabled;
-    status("모듈 업데이트 중");
-    bool ok=Replace(dir+"/"+kFiles[1],module,specs[1]);
-    if(b.homebrew&&ok)ok=Replace(dir+"/"+kFiles[2],Homebrew,specs[2]);
-    if(ok)ok=WriteNewFile(CiaAttempted,"1");
-    if(ok)ok=InstallCia(dir+"/"+kFiles[0],b.next,status);
-    if(ok){
-        // Only remove the recovery journal after all three components verify.
-        ok=VerifyFile(module,specs[1].size,specs[1].hash)&&(!b.homebrew||VerifyFile(Homebrew,specs[2].size,specs[2].hash));
-        if(ok&&Remove(Pending)&&Remove(Journal)){
-            Remove(CiaAttempted);CleanLocal(module);if(b.homebrew)CleanLocal(Homebrew);
-            return "프로그램 업데이트 완료\n본체를 재시작하세요.";
-        }
+    if(!CurrentVersion(b.old)||(!envIsHomebrew()&&b.old!=kAppVersion)||
+        !Staged(b.next,specs)||b.next<=b.old)return "설치 버전 또는 준비 파일 검증 실패\n현재 버전 유지";
+    const auto dir=ProgramDir(b.next);
+    auto result=RunTransaction(
+        [&]{return Snapshot(b,status);},
+        [&]{
+            status("모듈 업데이트 중");
+            return Replace(dir+"/"+kFiles[1],b.enabled?Active:Disabled,specs[1]);
+        },
+        [&]{return InstallCia(dir+"/"+kFiles[0],b.next,specs[0],status,true);},
+        [&]{return CandidateMatches(b);},
+        [&]{return Rollback(b,status);}
+    );
+    switch(result){
+        case InstallOutcome::Refused:return "이전 설치 파일 백업 실패\n현재 버전 유지";
+        case InstallOutcome::AwaitingBoot:return "프로그램 설치 완료\nB 종료 후 본체 재시작\n다음 실행에서 업데이트 확인";
+        case InstallOutcome::Restored:return "업데이트 실패\n이전 버전 복원 완료\n본체를 재시작하세요.";
+        default:return "업데이트 및 자동 복구 실패\n백업을 보존했습니다.\nFBI 또는 복구용 홈브루로 복원하세요.";
     }
-    return Rollback(b,status)?"업데이트 실패\n이전 버전 복원 완료\n본체를 재시작하세요.":"업데이트 및 자동 복구 실패\n백업을 보존했습니다.\n복구 실행기를 다시 실행하거나 FBI로 복구하세요.";
 }
 }

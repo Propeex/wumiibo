@@ -31,3 +31,10 @@
 ## 업데이트 테스트 릴리스 게시 권한 오류 (2026-12-06)
 - CI 47550765366 (10f64afb90e422030037720c0b459bdab49b69ad): 빌드, 자동등록/ETA/목차/NFC/검색/DB 단위테스트 및 CIA 0.8.1(v129), DB v2 artifact 15945737692 정상. 게시 작업 145769985741에서 v128 원본 및 v129 후보의 SHA256/manifest 검증 모두 통과. GitHub Releases API POST가 HTTP 403 Resource not accessible by integration을 반환. job 로그상 GITHUB_TOKEN Contents: write 및 Actions: read 명시되었으나 거부됨. Releases API 조회 결과 릴리스 0개. 채널 두 파일은 version0 유지, 실제 업데이트 아직 불가능.
 - 일반 CI에서 게시 작업을 분리하여 .github/workflows/publish-update-test.yml에 고정된 원본 128 및 후보129 artifact를 재사용하는 재시도 워크플로 생성. 별도 사용자 승인 범위의 GitHub repository secret WUMIIBO_RELEASE_TOKEN(해당 repo Contents read/write, Actions read)이 없으면 변경 없이 중단. 사용자가 GitHub UI에서 직접 설정하며 토큰 값은 대화에 공유하지 않음. 새 토큰으로도 권한 오류가 나면 수동 release 필요. 이전 베타7에서 DB 업데이트만 가능하며 베타8→8.0.1 프로그램은 다운로드 후 선택적 HBL 설치, 단일 CIA 자체 설치/복원 미완성.
+
+## 0.8.2 — 단일 CIA 자체 업데이트 설치 경로 (실기 검증 전)
+- 사용자 요청으로 업데이트 최우선. 베타8 NFC 및 UI 코드는 이 커밋에서 건드리지 않음. 기존 0.8.0/0.8.1 릴리스 후보는 동일 버전 재빌드/게시 금지.
+- FBI source/fbi/action/installcias.c의 자체 업데이트 예외 참고: 실행 중인 자기 TitleID를 AM_DeleteTitle/AM_DeleteTicket로 지우지 않고 AM_StartCiaInstall/AM_FinishCiaInstall 사용. 우리 코드는 SD의 고정 TitleID 0004000000DF1100만 허용, APT 실행 ID 및 매체 확인. 기존 CIA/CXI 백업+검증 journal 후 모듈 교체/설치. 파일 전체 SHA256, 설치 스트림 SHA256/길이, SD 여유 공간, AM 결과 및 설치 버전 재검증. Finish 직전에 commit marker 작성. 권한/버전/백업 실패 시 설치하지 않음.
+- 프로그램 메뉴 A 다운로드/검증, 다시 A 설치 명시 확인. 설치 작업 동안 HOME/START/B 및 슬립 방지, 완료 후 B 종료 및 본체 재부팅. 신규 CIA의 정상 초기화 후 후보 버전/모듈 일치 확인 시에만 journal 완료 처리. 미완료 journal은 다음 실행 시 복구 화면; 오류 발생 즉시 rollback 시도. 이전 백업 파일 보존. 실패 복원 AM 다운그레이드 가능성/실제 장치 권한/전원 중단/부팅 실패는 호스트 테스트만으로 보장하지 못함. 새 실행 파일 자체가 구동 불가하면 선택적 3DSX/FBI 수동 복구 필요. 임의로 기존 title/ticket 삭제하지 않음.
+- ProgramTransaction.hpp 및 scripts/test_update_transaction.cpp: 백업/모듈/설치/검증 단계별 실패와 복원 실패, 다음 부팅 승인 조건 호스트 테스트. 실제 AM/FS는 별개 실기 검증 필요.
+- 0.8.2(v130) 최초 자체 설치 지원 기준은 0.8.3 이상의 별도 release를 통해 시험해야 함. 기존 beta8(0.8.0)에서 자체 설치를 실행할 수 있는 것으로 오해하지 않도록 기록. GitHub Releases 403 미해결, 채널 미활성. 기존 DB v2 업데이트 후보는 그대로. 전체 프로그램 자체 업데이트 성공은 실기/배포 성공 전 선언 금지.

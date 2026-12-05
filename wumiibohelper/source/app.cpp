@@ -3,13 +3,15 @@
 #include <malloc.h>
 #include "app.hpp"
 #include "Utils/Misc.hpp"
+#include "Utils/UpdateManager.hpp"
 
 void App::Intialize(bool recovery){
     m_recovery=recovery;
     gfxInitDefault();
     romfsInit();
     amInit();
-    // Offline core; initialize network only in the future updater.
+    m_recovery=recovery||Utils::Updates::NeedsRecoveryScreen();
+    // Offline startup; network only for explicit updates.
     ui::Intialize();
     ChangeState(m_recovery?ui::Download:ui::Initial);
 }
@@ -25,10 +27,11 @@ void App::Finalize(){
 void App::RunLoop(){
     while(aptMainLoop()){
         hidScanInput();
-        if(!m_recovery && (hidKeysDown() & KEY_START))
+        if(!m_recovery && !m_download.BlocksExit() && (hidKeysDown() & KEY_START))
             break;
         if (!m_currstate) break;
         auto newstate = m_currstate->HandleEvent();
+        if(m_currstate==&m_download&&m_download.ExitRequested())break;
         if(newstate.has_value()){
             if(m_recovery && newstate.value()==ui::MainMenu)break;
             ChangeState(newstate.value());

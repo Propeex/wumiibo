@@ -1,6 +1,7 @@
 #include "Initial.hpp"
 #include "../app.hpp"
 #include "../Utils/Misc.hpp"
+#include "../Utils/UpdateManager.hpp"
 
 Initial::Initial(){
     LightLock_Init(&m_lock);
@@ -64,8 +65,11 @@ void Initial::OnStateExit(App *app){
 }
 
 std::optional<ui::States> Initial::HandleEvent(){
-    if(worker.IsDone() && !m_broken)
+    if(worker.IsDone() && !m_broken){
+        worker.Join();
+        Utils::Updates::ConfirmProgramBoot();
         return ui::States::MainMenu;
+    }
     return {};
 }
 

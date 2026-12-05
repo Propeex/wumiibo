@@ -11,8 +11,11 @@ public:
     std::optional<ui::States> HandleEvent() override;
     void RenderLoop() override;
     void SetString(const std::string& str);
+    bool BlocksExit() const{return m_running&&m_installing;}
+    bool ExitRequested() const{return m_exitRequested;}
 private:
     bool m_recovery=false,m_database=false,m_running=false,m_attempted=false;
+    bool m_installing=false,m_ready=false,m_exitRequested=false,m_applied=false;
     std::atomic<bool> m_cancel{false};
     LightLock m_lock;
     std::string m_message,m_rendered;
