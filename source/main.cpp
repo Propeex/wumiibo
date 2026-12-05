@@ -35,10 +35,14 @@ extern "C"
     void __system_allocateHeaps(void)
     {
         u32 tmp=0;
-	    __ctru_heap_size = 0x8000;
+	    __ctru_heap_size = 0x10000; // Room for libstdc++ emergency pool and TLS-aware worker threads.
 	    // Allocate the application heap
 	    __ctru_heap = 0x08000000;
-	    svcControlMemoryEx(&tmp, __ctru_heap, 0x0, __ctru_heap_size, MEMOP_ALLOC, (MemPerm)(MEMPERM_READWRITE | MEMREGION_BASE), false);
+	    Result ret = svcControlMemoryEx(&tmp, __ctru_heap, 0x0, __ctru_heap_size, MEMOP_ALLOC, (MemPerm)(MEMPERM_READWRITE | MEMREGION_BASE), false);
+        if (R_FAILED(ret) || tmp != __ctru_heap) {
+            svcExitProcess();
+            for (;;) {}
+        }
 	    // Set up newlib heap
 	    fake_heap_start = (char*)__ctru_heap;
 	    fake_heap_end = fake_heap_start + __ctru_heap_size;
@@ -88,10 +92,12 @@ extern "C"
     }
 
     void __ctru_exit(int rc) {
-        __appExit();
-        __sync_fini();
-        __libc_fini_array();
+        // An NFC sysmodule owns long-lived worker threads. On process termination
+        // the kernel reclaims its heap, handles and threads together.
+        // Do not run C++ heap destructors after synchronization/services were torn down.
+        (void)rc;
         svcExitProcess();
+        for (;;) {}
     }
 }
 
@@ -107,7 +113,7 @@ int main() {
     Handle *hndNfuU;
     Handle *hndNfuM;
     Handle *hndNotification;
-    Handle hndList[MAX_SESSIONS+SERVICE_ENDPOINTS];
+    Handle hndList[MAX_SESSIONS+SERVICE_ENDPOINTS] = {};
 
     hndNotification = &hndList[0];
     hndNfuU = &hndList[1];
@@ -157,6 +163,10 @@ int main() {
                         }
                     }
                 }
+                if (request_index < SERVICE_ENDPOINTS || request_index >= nmbActiveHandles) {
+                    reply_target = 0;
+                    continue;
+                }
                 svcCloseHandle(hndList[request_index]);
                 hndList[request_index] = hndList[nmbActiveHandles-1];
                 nmbActiveHandles--;
@@ -201,13 +211,15 @@ int main() {
         }
     } while (!term_request);
 
-    nfc.FreeUpThreads();
+    // 0x100 is a genuine process-termination notification. The workers can
+    // still be active; do not free their state or close their events underneath them.
     srvUnregisterService("nfc:m");
     srvUnregisterService("nfc:u");
 
     svcCloseHandle(*hndNfuM);
     svcCloseHandle(*hndNfuU);
     svcCloseHandle(*hndNotification);
-
-    return 0;
+    // Avoid newlib exit/fini handlers while other threads are still alive.
+    svcExitProcess();
+    for (;;) {}
 }

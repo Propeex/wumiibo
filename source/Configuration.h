@@ -13,7 +13,7 @@ class Configuration
         int ParseINI();
         uint32_t GetMenuCombo() { return m_keyval; }
     private:
-        char *m_data;
+        char m_data[2048] = {}; // Bounded, NUL-terminated configuration; no heap ownership.
         uint32_t m_keyval = KEY_L | KEY_START | KEY_DDOWN;
         uint8_t m_debug = 0;
 };

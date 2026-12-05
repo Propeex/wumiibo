@@ -172,7 +172,7 @@ int ini_load_string(ini_t *ini, char *str) {
   ini->data = str;
   ini->data[sz] = '\0';
   ini->end = ini->data  + sz;
-  strcpy(ini->data, str);
+  /* ini_load_string parses the caller's buffer in place. */
   /* Prepare data */
   split_data(ini);
   return 0;

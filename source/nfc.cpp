@@ -7,8 +7,7 @@ extern "C" {
 #include "pmdbgext.h"
 }
 
-static u8 CTR_ALIGN(8) hidThreadStack[0x1000];
-static u8 CTR_ALIGN(8) threadStack[0x1000];
+static constexpr u32 WORKER_STACK_SIZE = 0x2000;
 
 extern "C"
 {
@@ -225,8 +224,8 @@ void NFC::CreateHidThread()
         svcCreateEvent(&m_taginrange, RESET_ONESHOT);
         svcCreateEvent(&m_tagoutofrange, RESET_ONESHOT);
         // m_selected = 1;
-        MyThread_Create(&m_hidthread, hidThread, this, hidThreadStack, 0x1000, 47, -2);
-        MyThread_Create(&m_eventthread, EventThread, this, threadStack, 0x1000, 47, -2);
+        MyThread_Create(&m_hidthread, hidThread, this, NULL, WORKER_STACK_SIZE, 47, -2);
+        MyThread_Create(&m_eventthread, EventThread, this, NULL, WORKER_STACK_SIZE, 47, -2);
         m_hidthreadcreated = 1;
     }
 }
@@ -236,7 +235,7 @@ void NFC::FreeUpThreads()
     svcCloseHandle(m_taginrange);
     svcCloseHandle(m_tagoutofrange);
     MyThread_Join(&m_hidthread, 1e+9);
-    MyThread_Join(&m_hidthread, 1e+9);
+    MyThread_Join(&m_eventthread, 1e+9);
 }
 
 void NFC::ReadConfiguration()

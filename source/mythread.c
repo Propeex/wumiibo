@@ -1,35 +1,28 @@
 #include <3ds.h>
 #include "mythread.h"
 
-static void _thread_begin(void* arg)
+// Use libctru's thread entry point, which sets up newlib reentrancy and TLS.
+// Raw svcCreateThread omitted this and can panic inside libc/service functions.
+Result MyThread_Create(MyThread *t, void (*entrypoint)(void *p), void *p,
+                       void *stack, u32 stackSize, int prio, int affinity)
 {
-    MyThread *t = (MyThread *)arg;
-    t->ep(t->p);
-    MyThread_Exit();
+    (void)stack;
+    t->thread = threadCreate(entrypoint, p, stackSize, prio, affinity, false);
+    return t->thread ? 0 : -1;
 }
 
-Result MyThread_Create(MyThread *t, void (*entrypoint)(void *p), void *p, void *stack, u32 stackSize, int prio, int affinity)
+Result MyThread_Join(MyThread *t, s64 timeout_ns)
 {
-    t->ep       = entrypoint;
-    t->p        = p;
-    t->stacktop = (u8 *)stack + stackSize;
-
-    return svcCreateThread(&t->handle, _thread_begin, (u32)t, (u32*)t->stacktop, prio, affinity);
-}
-
-Result MyThread_Join(MyThread *thread, s64 timeout_ns)
-{
-    if (thread == NULL) return 0;
-    Result res = svcWaitSynchronization(thread->handle, timeout_ns);
-    if(R_FAILED(res)) return res;
-
-    svcCloseHandle(thread->handle);
-    thread->handle = (Handle)0;
-
-    return res;
+    if (!t || !t->thread) return 0;
+    Result ret = threadJoin(t->thread, timeout_ns);
+    if (R_SUCCEEDED(ret)) {
+        threadFree(t->thread);
+        t->thread = NULL;
+    }
+    return ret;
 }
 
 void MyThread_Exit(void)
 {
-    svcExitThread();
+    threadExit(0);
 }
