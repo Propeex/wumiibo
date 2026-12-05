@@ -45,3 +45,20 @@ cp /build_dir/wumiibohelper/wumiibohelper.elf /build_dir/debug-symbols/wumiibohe
 find /build_dir/wumiibohelper/build -maxdepth 1 -name '*.map' -exec cp {} /build_dir/debug-symbols/ \;
 "$DEVKITARM/bin/arm-none-eabi-nm" -n /build_dir/debug-symbols/wumiibohelper.elf > /build_dir/debug-symbols/wumiibohelper.nm.txt
 sha256sum /build_dir/0004013000004002/wumiibohelper.3dsx > /build_dir/debug-symbols/helper.sha256
+
+# Build CIA from the same ELF and ROMFS as the recovery 3DSX.
+# Tools use pinned release versions, not arbitrary latest assets.
+cd /build_dir/wumiibohelper
+mkdir -p /tmp/kr-package-tools/banner /tmp/kr-package-tools/romfs
+curl -fL --retry 3 https://github.com/carstene1ns/3ds-bannertool/releases/download/1.2.3/bannertool-1.2.3-linux.tar.gz -o /tmp/kr-package-tools/banner.tar.gz
+tar -xzf /tmp/kr-package-tools/banner.tar.gz -C /tmp/kr-package-tools/banner
+install -m 755 "$(find /tmp/kr-package-tools/banner -type f -name bannertool -print -quit)" /usr/local/bin/bannertool
+curl -fL --retry 3 https://github.com/dnasdw/3dstool/releases/download/v1.2.6/3dstool_linux_x86_64.tar.gz -o /tmp/kr-package-tools/romfs.tar.gz
+tar -xzf /tmp/kr-package-tools/romfs.tar.gz -C /tmp/kr-package-tools/romfs
+install -m 755 "$(find /tmp/kr-package-tools/romfs -type f -name 3dstool -print -quit)" /usr/local/bin/3dstool
+make cia
+test -s wumiibohelper.cia
+ctrtool -i wumiibohelper.cia > /build_dir/debug-symbols/helper-cia-info.txt
+mv wumiibohelper.cia ../0004013000004002/wumiibohelper.cia
+cd /build_dir/0004013000004002
+sha256sum 0004013000004002.cxi wumiibohelper.3dsx wumiibohelper.cia > SHA256SUMS.txt

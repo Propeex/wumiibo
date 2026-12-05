@@ -212,7 +212,7 @@ $(BUILD)/romfs.bin :
 cia: $(BUILD) $(BUILD)/icon.icn $(BUILD)/banner.bnr $(BUILD)/romfs.bin $(GFXBUILD) $(DEPSDIR) $(ROMFS_T3XFILES) $(T3XHFILES)
 	@echo Generating cia
 	@$(MAKE) --no-print-directory -C $(BUILD) -f $(CURDIR)/Makefile
-	@makerom -f cia -o $(TARGET).cia -target t -elf $(TARGET).elf -icon $(BUILD)/icon.icn -banner $(BUILD)/banner.bnr -rsf $(CIA_RSF) -romfs $(BUILD)/romfs.bin
+	@makerom -f cia -o $(TARGET).cia -target t -major 0 -minor 5 -micro 0 -elf $(TARGET).elf -icon $(BUILD)/icon.icn -banner $(BUILD)/banner.bnr -rsf $(CIA_RSF) -romfs $(BUILD)/romfs.bin
 	@echo built ... $(TARGET).cia
 
 else

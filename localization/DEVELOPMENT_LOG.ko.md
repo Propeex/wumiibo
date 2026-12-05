@@ -7,3 +7,12 @@
 - 변경: WorkerThread 소유권/값 캡처, Initial 메인 스레드 text, AmiiboSelection 메인 스레드 단일 이미지 및 생성, 좌우 14개 페이지/반복 버튼, Toggle 명시 A 변경/B 복귀/자동 재부팅 없음, 불필요한 네트워크/GDB/PM 초기화 제거, GPU/romfs 정리, Helper ELF/map 보존. CXI 소스 변경 없음.
 - 검증: CI 및 실기 확인 전. 정상 베타4 파일 보존.
 - 다음: CI, START/HOME/재실행 실기, CIA 패키징, 자동 등록/검색/DB/업데이트.
+
+## 베타5 첫 빌드
+- 커밋 48104df5bf97061a6a85d0451d4f0022b6f75afb.
+- CI 47537831291: 데이터 검사, CXI/3DSX 빌드 및 업로드 성공. 설치 artifact 15940107673, debug artifact 15940003116. 실기 검증 없음.
+
+## CIA 패키징 개발
+- 기존 원본 CIA RSF/배너 및 아이콘을 재사용해 동일 Helper ELF를 CIA로 패키징하도록 CI 추가.
+- Title ID 0004000000DF1100 유지(원본 CIA와 동시 설치 불가, 중복 방지). 0.5.0 버전. 3DSX는 유지. 홈 화면 표시 및 HOME/START 종료는 실기 검증 전.
+- 도구 버전 bannertool 1.2.3 / 3dstool 1.2.6 고정, CIA 정보/파일 SHA256 기록. CIA 빌드 결과는 후속 기록 확인.
