@@ -42,7 +42,7 @@ ROMFS			:=	romfs
 #GFXBUILD		:=	$(ROMFS)/gfx
 
 APP_TITLE		:=	Wumiibo-KR
-APP_VERSION		:=  "\"0.8.3-beta\""
+APP_VERSION		:=  "\"0.8.4-beta\""
 APP_DESCRIPTION	:=	Korean Wumiibo - amiibo manager
 APP_AUTHOR		:=	hax0kartik
 ICON			:=	gfx/icon_app.png

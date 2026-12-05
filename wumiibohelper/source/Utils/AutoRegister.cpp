@@ -1,4 +1,6 @@
 #include "AutoRegister.hpp"
+#include "../../../source/SeriesCatalog.h"
+#include <map>
 #include <array>
 #include <algorithm>
 #include <cerrno>
@@ -12,6 +14,7 @@
 
 namespace {
 using ID = uint64_t;
+using Catalog = std::map<std::string, ID>;
 constexpr size_t kBinSize = 540, kIdOffset = 0x1dc, kNameMax = 80;
 bool Cancelled(const Utils::CancelRegistration& stop) { return stop && stop(); }
 bool ParseId(const std::string& input, ID& id) {
@@ -75,7 +78,7 @@ bool HasBinSuffix(const std::string& s) {
 // A scan failure must not be interpreted as "no existing files".
 bool Scan(const std::string& dir, std::set<ID>& ids, unsigned depth,
           const Utils::CancelRegistration& stop, Utils::RegistryResult& result,
-          const Utils::RegistryProgress& progress) {
+          const Utils::RegistryProgress& progress, Catalog* catalog = nullptr) {
     if (depth > 8 || Cancelled(stop)) return false;
     DIR* d = opendir(dir.c_str());
     if (!d) return false;
@@ -96,7 +99,12 @@ bool Scan(const std::string& dir, std::set<ID>& ids, unsigned depth,
             ID id = 0;
             const auto read = ReadId(path, id);
             if (read == ReadResult::Error) { ok = false; break; }
-            if (read == ReadResult::Valid) ids.insert(id);
+            if (read == ReadResult::Valid) {
+                ids.insert(id);
+                if(catalog && depth==0 && name.size() < SeriesCatalog::NameBytes &&
+                   name[0]!='.' && name.compare(name.size()-4,4,".bin")==0 &&
+                   catalog->size()<SeriesCatalog::MaxRecords) catalog->emplace(name,id);
+            }
             else ++result.malformed;
             ++result.scanned;
             if (progress) progress(Utils::RegistryPhase::Scan, result);
@@ -109,7 +117,7 @@ bool Absent(const std::string& path) {
     struct stat st{};
     return stat(path.c_str(), &st) != 0 && errno == ENOENT;
 }
-bool WriteNew(const std::string& dir, const std::string& name, ID id) {
+bool WriteNew(const std::string& dir, const std::string& name, ID id, std::string& savedName) {
     // Keep names under the existing game's 80-byte list entry limit.
     std::string dest;
     for (unsigned i = 0; i < 1000; ++i) {
@@ -140,7 +148,7 @@ bool WriteNew(const std::string& dir, const std::string& name, ID id) {
     ID saved = 0;
     ok = ok && ReadId(tmp, saved) == ReadResult::Valid && saved == id;
     // There is one writer in the Helper. Recheck destination before commit.
-    if (ok && Absent(dest) && rename(tmp.c_str(), dest.c_str()) == 0) return true;
+    if (ok && Absent(dest) && rename(tmp.c_str(), dest.c_str()) == 0) { savedName=dest.substr(dir.size()+1); return true; }
     remove(tmp.c_str());
     return false;
 }
@@ -208,6 +216,49 @@ bool SaveCache(const std::string& path, ID title, const std::set<ID>& ids) {
     if (ok && InvalidateCache(path) && rename(tmp.c_str(), path.c_str()) == 0) return true;
     remove(tmp.c_str()); return false;
 }
+std::string CatalogPath(const std::string& dir) { return dir + "/" + SeriesCatalog::FileName; }
+bool ReadCatalog(const std::string& path, ID title, Catalog& catalog) {
+    using namespace SeriesCatalog;
+    FILE* f=fopen(path.c_str(),"rb");if(!f)return false;
+    bool ok=fseek(f,0,SEEK_END)==0;
+    long n=ok?ftell(f):-1;
+    ok=ok&&n>=0&&ValidSize(static_cast<uint64_t>(n))&&fseek(f,0,SEEK_SET)==0;
+    Bytes b;
+    if(ok){b.resize(n);ok=fread(b.data(),1,b.size(),f)==b.size();}
+    if(fclose(f)!=0)ok=false;
+    if(!ok||memcmp(b.data(),Magic,8)||Read64(b.data()+8)!=title||
+       Read64(b.data()+b.size()-8)!=SeriesCatalog::Hash(Offset,b.data(),b.size()-8))return false;
+    Catalog parsed;
+    for(size_t i=HeaderBytes;i<b.size()-TrailerBytes;i+=RecordBytes){
+        const auto* p=b.data()+i;
+        if(!ValidRecord(p)||!parsed.emplace(reinterpret_cast<const char*>(p),Read64(p+NameBytes)).second)return false;
+    }
+    catalog.swap(parsed);return true;
+}
+bool SaveCatalog(const std::string& path,ID title,const Catalog& catalog) {
+    using namespace SeriesCatalog;
+    if(catalog.size()>MaxRecords)return false;
+    Bytes b(HeaderBytes+catalog.size()*RecordBytes+TrailerBytes,0);
+    memcpy(b.data(),Magic,8);Write64(b.data()+8,title);
+    size_t pos=HeaderBytes;
+    for(const auto& item:catalog){
+        if(item.first.size()>=NameBytes)return false;
+        memcpy(b.data()+pos,item.first.data(),item.first.size());
+        Write64(b.data()+pos+NameBytes,item.second);
+        if(!ValidRecord(b.data()+pos))return false;
+        pos+=RecordBytes;
+    }
+    Write64(b.data()+pos,SeriesCatalog::Hash(Offset,b.data(),pos));
+    const std::string tmp=path+".tmp";
+    FILE* f=fopen(tmp.c_str(),"wb");if(!f)return false;
+    bool ok=fwrite(b.data(),1,b.size(),f)==b.size();
+    if(fflush(f)!=0)ok=false;
+    if(fclose(f)!=0)ok=false;
+    Catalog verified;
+    ok=ok&&ReadCatalog(tmp,title,verified)&&verified==catalog;
+    if(ok&&InvalidateCache(path)&&rename(tmp.c_str(),path.c_str())==0)return true;
+    remove(tmp.c_str());return false;
+}
 using ValidItems = std::vector<std::pair<std::string, ID>>;
 ValidItems Validate(const Utils::RegistryItems& items, Utils::RegistryResult& result) {
     std::set<ID> wanted;
@@ -242,7 +293,10 @@ Utils::RegistryResult Utils::RegisterGameAmiibos(const std::string& root, uint64
     if (valid.empty()) return finish();
     const std::string dir = root + "/" + Hex(title);
     const auto cache = CachePath(dir);
-    const bool cached = !forceScan && ReadCache(cache, title, known);
+    const auto catalogPath=CatalogPath(dir);
+    Catalog catalog;
+    const bool cached = !forceScan && ReadCache(cache, title, known) && ReadCatalog(catalogPath,title,catalog);
+    if(!cached){known.clear();catalog.clear();}
     if (cached) {
         for (const auto& item : valid) if (known.count(item.second)) ++result.existing;
         if (result.Complete()) {
@@ -251,7 +305,7 @@ Utils::RegistryResult Utils::RegisterGameAmiibos(const std::string& root, uint64
         }
     } else {
         Report(progress, RegistryPhase::Scan, result);
-        if (!Directory(root) || !Directory(dir) || !Scan(dir, known, 0, stop, result, progress)) {
+        if (!Directory(root) || !Directory(dir) || !Scan(dir, known, 0, stop, result, progress, &catalog)) {
             result.cancelled = Cancelled(stop);
             if (!result.cancelled) result.failed += valid.size();
             return finish();
@@ -261,7 +315,7 @@ Utils::RegistryResult Utils::RegisterGameAmiibos(const std::string& root, uint64
     if (Cancelled(stop)) { result.cancelled = true; return finish(); }
     // Invalidate before the first write. A partial new registration must
     // never leave an older complete cache that omits already-created IDs.
-    if (!InvalidateCache(cache)) {
+    if (!InvalidateCache(cache) || !InvalidateCache(catalogPath)) {
         result.failed += valid.size() - result.existing;
         if (!result.failed) ++result.failed;
         return finish();
@@ -270,12 +324,14 @@ Utils::RegistryResult Utils::RegisterGameAmiibos(const std::string& root, uint64
     for (const auto& item : valid) {
         if (Cancelled(stop)) { result.cancelled = true; break; }
         if (known.count(item.second)) continue;
-        if (WriteNew(dir, item.first, item.second)) {
+        std::string savedName;
+        if (WriteNew(dir, item.first, item.second, savedName)) {
             known.insert(item.second); ++result.created;
+            if(catalog.size()<SeriesCatalog::MaxRecords)catalog.emplace(savedName,item.second);
         } else ++result.failed;
         Report(progress, RegistryPhase::Register, result);
     }
-    if (result.Complete()) result.cacheSaved = SaveCache(cache, title, known);
+    if (result.Complete()) result.cacheSaved = SaveCatalog(catalogPath,title,catalog) && SaveCache(cache, title, known);
     return finish();
 }
 

@@ -4,6 +4,7 @@
 #include <cstdio>
 #include "KoreanSearch.h"
 #include "AmiiboIndex.h"
+#include "SeriesCatalog.h"
 #define NO_OF_AMIIBOS_PER_PAGE 10
 extern "C" {
     #include "input.h"
@@ -187,26 +188,46 @@ u64 DirectoryLister::EntryId(size_t i) {
     return m_ids[i];
 }
 void DirectoryLister::IndexEntries(){
-    const bool cached=strcmp(m_indexRoot,m_filename)==0;
-    for(size_t i=1;i<m_readentries;++i){
-        if(m_entries[i].attributes&FS_ATTRIBUTE_DIRECTORY)continue;
-        if(cached){
-            const u32 hint=EntryHint(i);
-            for(size_t j=0;j<m_indexCount;++j)if(m_indexHints[j]==hint){m_ids[i]=m_indexIds[j];break;}
-        }
-        if(!m_ids[i]){
-            if(i%8==1){
-                Draw_ClearFramebuffer();
-                Draw_DrawFormattedString(5,24,COLOR_WHITE,"시리즈 분류 중: %u/%u",unsigned(i),unsigned(m_readentries-1));
-                Draw_FlushFramebuffer();
+    // The paused game never scans BINs for classification. Unknown entries remain
+    // selectable through "기타 파일"; only an explicit selection may read a BIN.
+    using namespace SeriesCatalog;
+    memset(m_ids,0,sizeof(m_ids));
+    if(strcmp(m_filename,m_root)!=0)return;
+    uint64_t title=0;
+    if(!Title(m_filename,title))return;
+    char name[WUMIIBO_PATH_BYTES];
+    if(snprintf(name,sizeof(name),"%s/%s",m_filename,FileName)>=(int)sizeof(name))return;
+    u16 storage[WUMIIBO_PATH_BYTES];FS_Path path;
+    if(!MakeUtf8Path(name,storage,path))return;
+    Handle f=0;
+    if(R_FAILED(FSUSER_OpenFileDirectly(&f,ARCHIVE_SDMC,fsMakePath(PATH_EMPTY,NULL),path,FS_OPEN_READ,0)))return;
+    u64 size=0;u32 n=0;
+    unsigned char head[HeaderBytes],trailer[TrailerBytes],block[RecordBytes*16];
+    bool ok=R_SUCCEEDED(FSFILE_GetSize(f,&size))&&ValidSize(size);
+    if(ok)ok=R_SUCCEEDED(FSFILE_Read(f,&n,0,head,sizeof(head)))&&n==sizeof(head)&&
+       memcmp(head,Magic,8)==0&&Read64(head+8)==title;
+    uint64_t hash=ok?Hash(Offset,head,sizeof(head)):0;
+    for(u64 pos=HeaderBytes;ok&&pos<size-TrailerBytes;){
+        const u32 len=static_cast<u32>(std::min<u64>(sizeof(block),size-TrailerBytes-pos));
+        ok=R_SUCCEEDED(FSFILE_Read(f,&n,pos,block,len))&&n==len;
+        if(!ok)break;
+        hash=Hash(hash,block,len);
+        for(u32 off=0;off<len;off+=RecordBytes){
+            const auto* p=block+off;
+            if(!ValidRecord(p)){ok=false;break;}
+            for(size_t i=1;i<m_readentries;++i){
+                if(!(m_entries[i].attributes&FS_ATTRIBUTE_DIRECTORY)&&strcmp(reinterpret_cast<const char*>(p),reinterpret_cast<const char*>(m_entries[i].name))==0){
+                    if(m_ids[i])ok=false;
+                    m_ids[i]=Read64(p+NameBytes);break;
+                }
             }
-            EntryId(i);
+            if(!ok)break;
         }
+        pos+=len;
     }
-    strcpy(m_indexRoot,m_filename);m_indexCount=0;
-    for(size_t i=1;i<m_readentries;++i)if(!(m_entries[i].attributes&FS_ATTRIBUTE_DIRECTORY)&&m_ids[i]&&m_ids[i]!=kBadId){
-        m_indexHints[m_indexCount]=EntryHint(i);m_indexIds[m_indexCount++]=m_ids[i];
-    }
+    if(ok)ok=R_SUCCEEDED(FSFILE_Read(f,&n,size-TrailerBytes,trailer,sizeof(trailer)))&&n==sizeof(trailer)&&Read64(trailer)==hash;
+    if(R_FAILED(FSFILE_Close(f)))ok=false;
+    if(!ok)memset(m_ids,0,sizeof(m_ids));
 }
 void DirectoryLister::BuildView(){
     m_viewCount=0;
@@ -354,7 +375,7 @@ Result DirectoryLister::ListEntries(){
             if(key&BUTTON_Y){m_query[0]=0;BuildView();cursor=0;redraw=true;continue;}
             if(!m_viewCount)continue;
             if(key&BUTTON_X){
-                size_t entry=m_view[cursor];u64 id=EntryId(entry);
+                size_t entry=m_view[cursor];m_ids[entry]=0;u64 id=EntryId(entry);
                 if(!ToggleFavorite(id,EntryHint(entry)))Alert("즐겨찾기 저장 실패 또는 폴더입니다.");
                 BuildView();cursor=std::max(0,std::min(cursor,int(m_viewCount)-1));redraw=true;continue;
             }

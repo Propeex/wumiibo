@@ -22,5 +22,5 @@ cp romfs/database.json "$root/0004013000004002/database.json"
 "$root/package-tools/ctrtool" -i wumiibohelper.cia > "$root/debug-symbols/helper-cia-info.txt"
 mv wumiibohelper.cia "$root/0004013000004002/"
 cd "$root/0004013000004002"
-python3 "$root/scripts/generate_release_manifests.py" "$PWD" 131
+python3 "$root/scripts/generate_release_manifests.py" "$PWD" 132
 sha256sum 0004013000004002.cxi wumiibohelper.3dsx wumiibohelper.cia database.json program-manifest.json database-manifest.json > SHA256SUMS.txt

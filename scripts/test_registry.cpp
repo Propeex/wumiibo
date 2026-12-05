@@ -1,5 +1,6 @@
 #include "../wumiibohelper/source/Utils/AutoRegister.hpp"
 #include <cassert>
+#include "../source/SeriesCatalog.h"
 #include <filesystem>
 #include <fstream>
 #include <iostream>
@@ -17,6 +18,14 @@ int main() {
                                {"부케", "0x0003000100030502"}, {"중복", "0x0001000100010502"}};
     auto first = Utils::RegisterGameAmiibos(root.string(), title, items);
     assert(first.Complete() && first.required == 3 && first.created == 3);
+    const auto catalog = game / SeriesCatalog::FileName;
+    assert(fs::file_size(catalog)==SeriesCatalog::HeaderBytes+3*SeriesCatalog::RecordBytes+SeriesCatalog::TrailerBytes);
+    { std::ifstream f(catalog,std::ios::binary); std::vector<unsigned char> b((std::istreambuf_iterator<char>(f)),{});
+      assert(SeriesCatalog::ValidSize(b.size()));
+      assert(SeriesCatalog::Read64(b.data()+8)==title);
+      assert(SeriesCatalog::Read64(b.data()+b.size()-8)==SeriesCatalog::Hash(SeriesCatalog::Offset,b.data(),b.size()-8));
+      for(size_t i=SeriesCatalog::HeaderBytes;i<b.size()-8;i+=SeriesCatalog::RecordBytes)assert(SeriesCatalog::ValidRecord(b.data()+i));
+    }
     auto original = game / "쭈니.bin";
     assert(fs::file_size(original) == 540);
     { std::fstream f(original, std::ios::binary|std::ios::in|std::ios::out); f.seekp(532); f.put(1); f.put(42); }
@@ -58,6 +67,12 @@ int main() {
     std::ofstream(game / ".kr-registry-v1", std::ios::trunc) << "broken";
     auto recovered = Utils::RegisterGameAmiibos(root.string(), title, items);
     assert(recovered.Complete() && recovered.created == 0 && recovered.scanned > 0 && recovered.cacheSaved);
+    // Broken/missing catalog migrates once, without duplicate BIN writes.
+    std::ofstream(catalog,std::ios::trunc)<<"broken";
+    auto catalogRepair=Utils::RegisterGameAmiibos(root.string(),title,items);
+    assert(catalogRepair.Complete()&&catalogRepair.created==0&&catalogRepair.scanned>0);
+    auto catalogFast=Utils::RegisterGameAmiibos(root.string(),title,items);
+    assert(catalogFast.cacheHit&&catalogFast.scanned==0);
     // Interrupt a delta after the first write; next launch must scan, not duplicate.
     items.emplace_back("새 아미보1", "0x0005000100050502");
     items.emplace_back("새 아미보2", "0x0006000100060502");
