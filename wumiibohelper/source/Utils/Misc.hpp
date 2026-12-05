@@ -8,7 +8,7 @@ namespace Utils{
     namespace Misc{
         static inline void RebootToSelf(){
             nsInit();
-            Result ret = NS_RebootToTitle(MEDIATYPE_SD, 0x0004000000DF1100);
+            Result ret = NS_RebootToTitle(MEDIATYPE_SD, 0x0004000000DF1100, 0); // libctru 2.7+: preserve the original appmemtype (0).
             if(R_FAILED(ret))
                 *(u32*)ret = 0x123; // Shouldn't have happened
         }

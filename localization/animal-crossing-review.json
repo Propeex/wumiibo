@@ -30,6 +30,18 @@
     "status": "official-character-or-product-name"
   },
   {
+    "id": "0x00000000003d0102",
+    "en": "Mario - Silver Edition",
+    "ko": "마리오(실버 에디션)",
+    "series": "figure",
+    "number": null,
+    "source": "https://www.smashbros.com/ko_KR/blog/index.html?pageCount=18",
+    "secondary": null,
+    "status": "derived-korean-display-label",
+    "product_name_verified": false,
+    "note": "정식 한국어 게임 명칭 또는 국내 유통 표기를 참고한 구분용 표시명. 한국닌텐도 공식 아미보 상품명 전체는 미확인."
+  },
+  {
     "id": "0x0000010000190002",
     "en": "Dr. Mario",
     "ko": "닥터마리오",
@@ -494,8 +506,9 @@
     "ko": "여울",
     "series": "1",
     "number": 1,
-    "source": "Nintendo Korea card list",
-    "secondary": null
+    "source": "https://assets.ctfassets.net/sjvy5j5nlcjk/1lyhVKS3vuZa3YhvcKWYcp/1b29ed06dcc1d309203656a32787f0e2/76e0f2416e708aaccf6eb85423ed94fd.pdf",
+    "secondary": null,
+    "status": "official-card-number"
   },
   {
     "id": "0x01810100023f0502",
@@ -522,8 +535,9 @@
     "ko": "DJ K.K.",
     "series": "1",
     "number": 3,
-    "source": "Nintendo Korea card list",
-    "secondary": null
+    "source": "https://assets.ctfassets.net/sjvy5j5nlcjk/1lyhVKS3vuZa3YhvcKWYcp/1b29ed06dcc1d309203656a32787f0e2/76e0f2416e708aaccf6eb85423ed94fd.pdf",
+    "secondary": null,
+    "status": "official-card-number"
   },
   {
     "id": "0x0183000002420502",
@@ -540,8 +554,9 @@
     "ko": "너굴",
     "series": "1",
     "number": 2,
-    "source": "Nintendo Korea card list",
-    "secondary": null
+    "source": "https://assets.ctfassets.net/sjvy5j5nlcjk/1lyhVKS3vuZa3YhvcKWYcp/1b29ed06dcc1d309203656a32787f0e2/76e0f2416e708aaccf6eb85423ed94fd.pdf",
+    "secondary": null,
+    "status": "official-card-number"
   },
   {
     "id": "0x01840000024d0502",
@@ -558,8 +573,9 @@
     "ko": "콩돌이",
     "series": "1",
     "number": 8,
-    "source": "Nintendo Korea card list",
-    "secondary": null
+    "source": "https://assets.ctfassets.net/sjvy5j5nlcjk/1lyhVKS3vuZa3YhvcKWYcp/1b29ed06dcc1d309203656a32787f0e2/76e0f2416e708aaccf6eb85423ed94fd.pdf",
+    "secondary": null,
+    "status": "official-card-number"
   },
   {
     "id": "0x0187000100470502",
@@ -567,8 +583,9 @@
     "ko": "고옥이",
     "series": "1",
     "number": 4,
-    "source": "Nintendo Korea card list",
-    "secondary": null
+    "source": "https://assets.ctfassets.net/sjvy5j5nlcjk/1lyhVKS3vuZa3YhvcKWYcp/1b29ed06dcc1d309203656a32787f0e2/76e0f2416e708aaccf6eb85423ed94fd.pdf",
+    "secondary": null,
+    "status": "official-card-number"
   },
   {
     "id": "0x0188000002410502",
@@ -585,8 +602,9 @@
     "ko": "고순이",
     "series": "3",
     "number": 207,
-    "source": "Nintendo Korea card list",
-    "secondary": null
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/167/0aa9c4c25c372b5d46b47f2a5384680e.pdf",
+    "secondary": null,
+    "status": "official-card-number"
   },
   {
     "id": "0x0189000100ab0502",
@@ -594,8 +612,9 @@
     "ko": "케이트",
     "series": "2",
     "number": 104,
-    "source": "Nintendo Korea card list",
-    "secondary": null
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/179/4a30f16b036ab69d09b7c7e2e305ee65.pdf",
+    "secondary": null,
+    "status": "official-card-number"
   },
   {
     "id": "0x018a000002450502",
@@ -612,8 +631,9 @@
     "ko": "리사",
     "series": "2",
     "number": 102,
-    "source": "Nintendo Korea card list",
-    "secondary": null
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/179/4a30f16b036ab69d09b7c7e2e305ee65.pdf",
+    "secondary": null,
+    "status": "official-card-number"
   },
   {
     "id": "0x018b000002460502",
@@ -630,8 +650,9 @@
     "ko": "리포",
     "series": "3",
     "number": 210,
-    "source": "Nintendo Korea card list",
-    "secondary": null
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/167/0aa9c4c25c372b5d46b47f2a5384680e.pdf",
+    "secondary": null,
+    "status": "official-card-number"
   },
   {
     "id": "0x018c000002430502",
@@ -648,8 +669,9 @@
     "ko": "켄트",
     "series": "1",
     "number": 9,
-    "source": "Nintendo Korea card list",
-    "secondary": null
+    "source": "https://assets.ctfassets.net/sjvy5j5nlcjk/1lyhVKS3vuZa3YhvcKWYcp/1b29ed06dcc1d309203656a32787f0e2/76e0f2416e708aaccf6eb85423ed94fd.pdf",
+    "secondary": null,
+    "status": "official-card-number"
   },
   {
     "id": "0x018d0000024c0502",
@@ -666,8 +688,9 @@
     "ko": "낯선고양이",
     "series": "3",
     "number": 201,
-    "source": "Nintendo Korea card list",
-    "secondary": null
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/167/0aa9c4c25c372b5d46b47f2a5384680e.pdf",
+    "secondary": null,
+    "status": "official-card-number"
   },
   {
     "id": "0x018e000002490502",
@@ -684,8 +707,9 @@
     "ko": "도루묵씨",
     "series": "1",
     "number": 6,
-    "source": "Nintendo Korea card list",
-    "secondary": null
+    "source": "https://assets.ctfassets.net/sjvy5j5nlcjk/1lyhVKS3vuZa3YhvcKWYcp/1b29ed06dcc1d309203656a32787f0e2/76e0f2416e708aaccf6eb85423ed94fd.pdf",
+    "secondary": null,
+    "status": "official-card-number"
   },
   {
     "id": "0x0190000101710502",
@@ -693,8 +717,9 @@
     "ko": "마스터",
     "series": "4",
     "number": 302,
-    "source": "Nintendo Korea card list",
-    "secondary": null
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/168/e9076e992a1a95131f230e5f49cba232.pdf",
+    "secondary": null,
+    "status": "official-card-number"
   },
   {
     "id": "0x01910001004e0502",
@@ -702,8 +727,9 @@
     "ko": "카트리나",
     "series": "1",
     "number": 11,
-    "source": "Nintendo Korea card list",
-    "secondary": null
+    "source": "https://assets.ctfassets.net/sjvy5j5nlcjk/1lyhVKS3vuZa3YhvcKWYcp/1b29ed06dcc1d309203656a32787f0e2/76e0f2416e708aaccf6eb85423ed94fd.pdf",
+    "secondary": null,
+    "status": "official-card-number"
   },
   {
     "id": "0x0192000002470502",
@@ -720,8 +746,9 @@
     "ko": "부엉",
     "series": "3",
     "number": 202,
-    "source": "Nintendo Korea card list",
-    "secondary": null
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/167/0aa9c4c25c372b5d46b47f2a5384680e.pdf",
+    "secondary": null,
+    "status": "official-card-number"
   },
   {
     "id": "0x0193000002480502",
@@ -738,8 +765,9 @@
     "ko": "부옥",
     "series": "4",
     "number": 305,
-    "source": "Nintendo Korea card list",
-    "secondary": null
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/168/e9076e992a1a95131f230e5f49cba232.pdf",
+    "secondary": null,
+    "status": "official-card-number"
   },
   {
     "id": "0x01940000024a0502",
@@ -756,8 +784,9 @@
     "ko": "패트릭",
     "series": "2",
     "number": 103,
-    "source": "Nintendo Korea card list",
-    "secondary": null
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/179/4a30f16b036ab69d09b7c7e2e305ee65.pdf",
+    "secondary": null,
+    "status": "official-card-number"
   },
   {
     "id": "0x0195000100b00502",
@@ -765,8 +794,9 @@
     "ko": "역무원",
     "series": "2",
     "number": 109,
-    "source": "Nintendo Korea card list",
-    "secondary": null
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/179/4a30f16b036ab69d09b7c7e2e305ee65.pdf",
+    "secondary": null,
+    "status": "official-card-number"
   },
   {
     "id": "0x01960000024e0502",
@@ -783,8 +813,9 @@
     "ko": "갑돌",
     "series": "1",
     "number": 5,
-    "source": "Nintendo Korea card list",
-    "secondary": null
+    "source": "https://assets.ctfassets.net/sjvy5j5nlcjk/1lyhVKS3vuZa3YhvcKWYcp/1b29ed06dcc1d309203656a32787f0e2/76e0f2416e708aaccf6eb85423ed94fd.pdf",
+    "secondary": null,
+    "status": "official-card-number"
   },
   {
     "id": "0x0197000101770502",
@@ -792,8 +823,9 @@
     "ko": "갑순",
     "series": "4",
     "number": 308,
-    "source": "Nintendo Korea card list",
-    "secondary": null
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/168/e9076e992a1a95131f230e5f49cba232.pdf",
+    "secondary": null,
+    "status": "official-card-number"
   },
   {
     "id": "0x0199000101160502",
@@ -801,8 +833,9 @@
     "ko": "귀녀",
     "series": "3",
     "number": 211,
-    "source": "Nintendo Korea card list",
-    "secondary": null
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/167/0aa9c4c25c372b5d46b47f2a5384680e.pdf",
+    "secondary": null,
+    "status": "official-card-number"
   },
   {
     "id": "0x019a000100b70502",
@@ -810,8 +843,9 @@
     "ko": "뚱달",
     "series": "2",
     "number": 116,
-    "source": "Nintendo Korea card list",
-    "secondary": null
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/179/4a30f16b036ab69d09b7c7e2e305ee65.pdf",
+    "secondary": null,
+    "status": "official-card-number"
   },
   {
     "id": "0x019b000100b60502",
@@ -819,8 +853,9 @@
     "ko": "멜레옹",
     "series": "2",
     "number": 115,
-    "source": "Nintendo Korea card list",
-    "secondary": null
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/179/4a30f16b036ab69d09b7c7e2e305ee65.pdf",
+    "secondary": null,
+    "status": "official-card-number"
   },
   {
     "id": "0x019c000101730502",
@@ -828,8 +863,9 @@
     "ko": "파론티노",
     "series": "4",
     "number": 304,
-    "source": "Nintendo Korea card list",
-    "secondary": null
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/168/e9076e992a1a95131f230e5f49cba232.pdf",
+    "secondary": null,
+    "status": "official-card-number"
   },
   {
     "id": "0x019d000100ac0502",
@@ -837,8 +873,9 @@
     "ko": "경찰관",
     "series": "2",
     "number": 105,
-    "source": "Nintendo Korea card list",
-    "secondary": null
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/179/4a30f16b036ab69d09b7c7e2e305ee65.pdf",
+    "secondary": null,
+    "status": "official-card-number"
   },
   {
     "id": "0x019e000100ad0502",
@@ -846,8 +883,9 @@
     "ko": "경찰관",
     "series": "2",
     "number": 106,
-    "source": "Nintendo Korea card list",
-    "secondary": null
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/179/4a30f16b036ab69d09b7c7e2e305ee65.pdf",
+    "secondary": null,
+    "status": "official-card-number"
   },
   {
     "id": "0x019f000101110502",
@@ -855,8 +893,9 @@
     "ko": "펠리오",
     "series": "3",
     "number": 206,
-    "source": "Nintendo Korea card list",
-    "secondary": null
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/167/0aa9c4c25c372b5d46b47f2a5384680e.pdf",
+    "secondary": null,
+    "status": "official-card-number"
   },
   {
     "id": "0x01a00001010f0502",
@@ -864,8 +903,9 @@
     "ko": "펠리",
     "series": "3",
     "number": 204,
-    "source": "Nintendo Korea card list",
-    "secondary": null
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/167/0aa9c4c25c372b5d46b47f2a5384680e.pdf",
+    "secondary": null,
+    "status": "official-card-number"
   },
   {
     "id": "0x01a1000101100502",
@@ -873,8 +913,9 @@
     "ko": "펠리미",
     "series": "3",
     "number": 205,
-    "source": "Nintendo Korea card list",
-    "secondary": null
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/167/0aa9c4c25c372b5d46b47f2a5384680e.pdf",
+    "secondary": null,
+    "status": "official-card-number"
   },
   {
     "id": "0x01a20001017d0502",
@@ -891,8 +932,9 @@
     "ko": "무파라",
     "series": "1",
     "number": 7,
-    "source": "Nintendo Korea card list",
-    "secondary": null
+    "source": "https://assets.ctfassets.net/sjvy5j5nlcjk/1lyhVKS3vuZa3YhvcKWYcp/1b29ed06dcc1d309203656a32787f0e2/76e0f2416e708aaccf6eb85423ed94fd.pdf",
+    "secondary": null,
+    "status": "official-card-number"
   },
   {
     "id": "0x01a40001004d0502",
@@ -900,8 +942,9 @@
     "ko": "해탈한",
     "series": "1",
     "number": 10,
-    "source": "Nintendo Korea card list",
-    "secondary": null
+    "source": "https://assets.ctfassets.net/sjvy5j5nlcjk/1lyhVKS3vuZa3YhvcKWYcp/1b29ed06dcc1d309203656a32787f0e2/76e0f2416e708aaccf6eb85423ed94fd.pdf",
+    "secondary": null,
+    "status": "official-card-number"
   },
   {
     "id": "0x01a5000101720502",
@@ -909,8 +952,9 @@
     "ko": "마추릴라",
     "series": "4",
     "number": 303,
-    "source": "Nintendo Korea card list",
-    "secondary": null
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/168/e9076e992a1a95131f230e5f49cba232.pdf",
+    "secondary": null,
+    "status": "official-card-number"
   },
   {
     "id": "0x01a7000101140502",
@@ -918,8 +962,9 @@
     "ko": "고파유",
     "series": "3",
     "number": 209,
-    "source": "Nintendo Korea card list",
-    "secondary": null
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/167/0aa9c4c25c372b5d46b47f2a5384680e.pdf",
+    "secondary": null,
+    "status": "official-card-number"
   },
   {
     "id": "0x01a80001004f0502",
@@ -927,8 +972,9 @@
     "ko": "여욱",
     "series": "1",
     "number": 12,
-    "source": "Nintendo Korea card list",
-    "secondary": null
+    "source": "https://assets.ctfassets.net/sjvy5j5nlcjk/1lyhVKS3vuZa3YhvcKWYcp/1b29ed06dcc1d309203656a32787f0e2/76e0f2416e708aaccf6eb85423ed94fd.pdf",
+    "secondary": null,
+    "status": "official-card-number"
   },
   {
     "id": "0x01a9000101760502",
@@ -936,8 +982,9 @@
     "ko": "그레이스",
     "series": "4",
     "number": 307,
-    "source": "Nintendo Korea card list",
-    "secondary": null
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/168/e9076e992a1a95131f230e5f49cba232.pdf",
+    "secondary": null,
+    "status": "official-card-number"
   },
   {
     "id": "0x01aa000100530502",
@@ -945,8 +992,9 @@
     "ko": "안심해씨",
     "series": "1",
     "number": 16,
-    "source": "Nintendo Korea card list",
-    "secondary": null
+    "source": "https://assets.ctfassets.net/sjvy5j5nlcjk/1lyhVKS3vuZa3YhvcKWYcp/1b29ed06dcc1d309203656a32787f0e2/76e0f2416e708aaccf6eb85423ed94fd.pdf",
+    "secondary": null,
+    "status": "official-card-number"
   },
   {
     "id": "0x01ab0001017c0502",
@@ -954,8 +1002,9 @@
     "ko": "베르리나",
     "series": "4",
     "number": 313,
-    "source": "Nintendo Korea card list",
-    "secondary": null
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/168/e9076e992a1a95131f230e5f49cba232.pdf",
+    "secondary": null,
+    "status": "official-card-number"
   },
   {
     "id": "0x01ac0001017f0502",
@@ -963,8 +1012,9 @@
     "ko": "토빗",
     "series": "4",
     "number": 316,
-    "source": "Nintendo Korea card list",
-    "secondary": null
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/168/e9076e992a1a95131f230e5f49cba232.pdf",
+    "secondary": null,
+    "status": "official-card-number"
   },
   {
     "id": "0x01ad000100b80502",
@@ -972,8 +1022,9 @@
     "ko": "펌킹",
     "series": "2",
     "number": 117,
-    "source": "Nintendo Korea card list",
-    "secondary": null
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/179/4a30f16b036ab69d09b7c7e2e305ee65.pdf",
+    "secondary": null,
+    "status": "official-card-number"
   },
   {
     "id": "0x01ae0001011b0502",
@@ -981,8 +1032,9 @@
     "ko": "프랭클린",
     "series": "3",
     "number": 216,
-    "source": "Nintendo Korea card list",
-    "secondary": null
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/167/0aa9c4c25c372b5d46b47f2a5384680e.pdf",
+    "secondary": null,
+    "status": "official-card-number"
   },
   {
     "id": "0x01af0001011c0502",
@@ -990,8 +1042,9 @@
     "ko": "루돌",
     "series": "3",
     "number": 217,
-    "source": "Nintendo Korea card list",
-    "secondary": null
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/167/0aa9c4c25c372b5d46b47f2a5384680e.pdf",
+    "secondary": null,
+    "status": "official-card-number"
   },
   {
     "id": "0x01b0000100520502",
@@ -999,8 +1052,9 @@
     "ko": "고북",
     "series": "1",
     "number": 15,
-    "source": "Nintendo Korea card list",
-    "secondary": null
+    "source": "https://assets.ctfassets.net/sjvy5j5nlcjk/1lyhVKS3vuZa3YhvcKWYcp/1b29ed06dcc1d309203656a32787f0e2/76e0f2416e708aaccf6eb85423ed94fd.pdf",
+    "secondary": null,
+    "status": "official-card-number"
   },
   {
     "id": "0x01b1000100b20502",
@@ -1008,8 +1062,9 @@
     "ko": "스승",
     "series": "2",
     "number": 111,
-    "source": "Nintendo Korea card list",
-    "secondary": null
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/179/4a30f16b036ab69d09b7c7e2e305ee65.pdf",
+    "secondary": null,
+    "status": "official-card-number"
   },
   {
     "id": "0x01b3000100b50502",
@@ -1017,8 +1072,9 @@
     "ko": "아트고양이",
     "series": "2",
     "number": 114,
-    "source": "Nintendo Korea card list",
-    "secondary": null
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/179/4a30f16b036ab69d09b7c7e2e305ee65.pdf",
+    "secondary": null,
+    "status": "official-card-number"
   },
   {
     "id": "0x01b4000101130502",
@@ -1026,8 +1082,9 @@
     "ko": "늘봉",
     "series": "3",
     "number": 208,
-    "source": "Nintendo Korea card list",
-    "secondary": null
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/167/0aa9c4c25c372b5d46b47f2a5384680e.pdf",
+    "secondary": null,
+    "status": "official-card-number"
   },
   {
     "id": "0x01b5000100510502",
@@ -1035,8 +1092,9 @@
     "ko": "몽셰르",
     "series": "1",
     "number": 14,
-    "source": "Nintendo Korea card list",
-    "secondary": null
+    "source": "https://assets.ctfassets.net/sjvy5j5nlcjk/1lyhVKS3vuZa3YhvcKWYcp/1b29ed06dcc1d309203656a32787f0e2/76e0f2416e708aaccf6eb85423ed94fd.pdf",
+    "secondary": null,
+    "status": "official-card-number"
   },
   {
     "id": "0x01b6000100ae0502",
@@ -1044,8 +1102,9 @@
     "ko": "미야",
     "series": "2",
     "number": 107,
-    "source": "Nintendo Korea card list",
-    "secondary": null
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/179/4a30f16b036ab69d09b7c7e2e305ee65.pdf",
+    "secondary": null,
+    "status": "official-card-number"
   },
   {
     "id": "0x01c1000002440502",
@@ -1062,8 +1121,9 @@
     "ko": "솜이",
     "series": "1",
     "number": 17,
-    "source": "Nintendo Korea card list",
-    "secondary": null
+    "source": "https://assets.ctfassets.net/sjvy5j5nlcjk/1lyhVKS3vuZa3YhvcKWYcp/1b29ed06dcc1d309203656a32787f0e2/76e0f2416e708aaccf6eb85423ed94fd.pdf",
+    "secondary": null,
+    "status": "official-card-number"
   },
   {
     "id": "0x0200000100a10502",
@@ -1071,8 +1131,9 @@
     "ko": "사지마",
     "series": "1",
     "number": 94,
-    "source": "Nintendo Korea card list",
-    "secondary": "사지마"
+    "source": "https://assets.ctfassets.net/sjvy5j5nlcjk/1lyhVKS3vuZa3YhvcKWYcp/1b29ed06dcc1d309203656a32787f0e2/76e0f2416e708aaccf6eb85423ed94fd.pdf",
+    "secondary": "사지마",
+    "status": "official-card-number"
   },
   {
     "id": "0x02010001016a0502",
@@ -1080,8 +1141,9 @@
     "ko": "퍼머거",
     "series": "3",
     "number": 295,
-    "source": "Nintendo Korea card list",
-    "secondary": "퍼머거"
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/167/0aa9c4c25c372b5d46b47f2a5384680e.pdf",
+    "secondary": "퍼머거",
+    "status": "official-card-number"
   },
   {
     "id": "0x0202000101030502",
@@ -1089,8 +1151,9 @@
     "ko": "패트라",
     "series": "2",
     "number": 192,
-    "source": "Nintendo Korea card list",
-    "secondary": "패트라"
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/179/4a30f16b036ab69d09b7c7e2e305ee65.pdf",
+    "secondary": "패트라",
+    "status": "official-card-number"
   },
   {
     "id": "0x02030001019a0502",
@@ -1098,8 +1161,9 @@
     "ko": "아롱이",
     "series": "4",
     "number": 343,
-    "source": "Nintendo Korea card list",
-    "secondary": "아롱이"
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/168/e9076e992a1a95131f230e5f49cba232.pdf",
+    "secondary": "아롱이",
+    "status": "official-card-number"
   },
   {
     "id": "0x0206000103120502",
@@ -1107,8 +1171,9 @@
     "ko": "스누티",
     "series": "amiibo+",
     "number": 44,
-    "source": "Nintendo Korea card list",
-    "secondary": "스누티"
+    "source": "https://assets.ctfassets.net/sjvy5j5nlcjk/1lyhVKS3vuZa3YhvcKWYcp/1b29ed06dcc1d309203656a32787f0e2/76e0f2416e708aaccf6eb85423ed94fd.pdf",
+    "secondary": "스누티",
+    "status": "official-card-number"
   },
   {
     "id": "0x0208000100960502",
@@ -1116,8 +1181,9 @@
     "ko": "설백",
     "series": "1",
     "number": 83,
-    "source": "Nintendo Korea card list",
-    "secondary": "설백"
+    "source": "https://assets.ctfassets.net/sjvy5j5nlcjk/1lyhVKS3vuZa3YhvcKWYcp/1b29ed06dcc1d309203656a32787f0e2/76e0f2416e708aaccf6eb85423ed94fd.pdf",
+    "secondary": "설백",
+    "status": "official-card-number"
   },
   {
     "id": "0x02090001019f0502",
@@ -1125,8 +1191,9 @@
     "ko": "안토니오",
     "series": "4",
     "number": 348,
-    "source": "Nintendo Korea card list",
-    "secondary": "안토니오"
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/168/e9076e992a1a95131f230e5f49cba232.pdf",
+    "secondary": "안토니오",
+    "status": "official-card-number"
   },
   {
     "id": "0x0214000100e40502",
@@ -1134,8 +1201,9 @@
     "ko": "병태",
     "series": "2",
     "number": 161,
-    "source": "Nintendo Korea card list",
-    "secondary": "병태"
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/179/4a30f16b036ab69d09b7c7e2e305ee65.pdf",
+    "secondary": "병태",
+    "status": "official-card-number"
   },
   {
     "id": "0x0215000101820502",
@@ -1143,8 +1211,9 @@
     "ko": "링링",
     "series": "4",
     "number": 319,
-    "source": "Nintendo Korea card list",
-    "secondary": "링링"
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/168/e9076e992a1a95131f230e5f49cba232.pdf",
+    "secondary": "링링",
+    "status": "official-card-number"
   },
   {
     "id": "0x0216000100570502",
@@ -1152,8 +1221,9 @@
     "ko": "뚝심",
     "series": "1",
     "number": 20,
-    "source": "Nintendo Korea card list",
-    "secondary": "뚝심"
+    "source": "https://assets.ctfassets.net/sjvy5j5nlcjk/1lyhVKS3vuZa3YhvcKWYcp/1b29ed06dcc1d309203656a32787f0e2/76e0f2416e708aaccf6eb85423ed94fd.pdf",
+    "secondary": "뚝심",
+    "status": "official-card-number"
   },
   {
     "id": "0x0217000101b30502",
@@ -1161,8 +1231,9 @@
     "ko": "츄양",
     "series": "4",
     "number": 368,
-    "source": "Nintendo Korea card list",
-    "secondary": "츄양"
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/168/e9076e992a1a95131f230e5f49cba232.pdf",
+    "secondary": "츄양",
+    "status": "official-card-number"
   },
   {
     "id": "0x02190001007e0502",
@@ -1170,8 +1241,9 @@
     "ko": "박하스",
     "series": "1",
     "number": 59,
-    "source": "Nintendo Korea card list",
-    "secondary": "박하스"
+    "source": "https://assets.ctfassets.net/sjvy5j5nlcjk/1lyhVKS3vuZa3YhvcKWYcp/1b29ed06dcc1d309203656a32787f0e2/76e0f2416e708aaccf6eb85423ed94fd.pdf",
+    "secondary": "박하스",
+    "status": "official-card-number"
   },
   {
     "id": "0x021a000100da0502",
@@ -1179,8 +1251,9 @@
     "ko": "거무틱",
     "series": "2",
     "number": 151,
-    "source": "Nintendo Korea card list",
-    "secondary": "거무틱"
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/179/4a30f16b036ab69d09b7c7e2e305ee65.pdf",
+    "secondary": "거무틱",
+    "status": "official-card-number"
   },
   {
     "id": "0x021b000100800502",
@@ -1188,8 +1261,9 @@
     "ko": "연유",
     "series": "1",
     "number": 61,
-    "source": "Nintendo Korea card list",
-    "secondary": "연유"
+    "source": "https://assets.ctfassets.net/sjvy5j5nlcjk/1lyhVKS3vuZa3YhvcKWYcp/1b29ed06dcc1d309203656a32787f0e2/76e0f2416e708aaccf6eb85423ed94fd.pdf",
+    "secondary": "연유",
+    "status": "official-card-number"
   },
   {
     "id": "0x021c000102f70502",
@@ -1197,8 +1271,9 @@
     "ko": "네이아",
     "series": "amiibo+",
     "number": 17,
-    "source": "Nintendo Korea card list",
-    "secondary": "네이아"
+    "source": "https://assets.ctfassets.net/sjvy5j5nlcjk/1lyhVKS3vuZa3YhvcKWYcp/1b29ed06dcc1d309203656a32787f0e2/76e0f2416e708aaccf6eb85423ed94fd.pdf",
+    "secondary": "네이아",
+    "status": "official-card-number"
   },
   {
     "id": "0x021d000101cd0502",
@@ -1206,8 +1281,9 @@
     "ko": "무뚝",
     "series": "4",
     "number": 394,
-    "source": "Nintendo Korea card list",
-    "secondary": "무뚝"
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/168/e9076e992a1a95131f230e5f49cba232.pdf",
+    "secondary": "무뚝",
+    "status": "official-card-number"
   },
   {
     "id": "0x021e000101230502",
@@ -1215,8 +1291,9 @@
     "ko": "레이첼",
     "series": "3",
     "number": 224,
-    "source": "Nintendo Korea card list",
-    "secondary": "레이첼"
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/167/0aa9c4c25c372b5d46b47f2a5384680e.pdf",
+    "secondary": "레이첼",
+    "status": "official-card-number"
   },
   {
     "id": "0x021f000103170502",
@@ -1224,8 +1301,9 @@
     "ko": "대공",
     "series": "amiibo+",
     "number": 49,
-    "source": "Nintendo Korea card list",
-    "secondary": "대공"
+    "source": "https://assets.ctfassets.net/sjvy5j5nlcjk/1lyhVKS3vuZa3YhvcKWYcp/1b29ed06dcc1d309203656a32787f0e2/76e0f2416e708aaccf6eb85423ed94fd.pdf",
+    "secondary": "대공",
+    "status": "official-card-number"
   },
   {
     "id": "0x0220000100fd0502",
@@ -1233,8 +1311,9 @@
     "ko": "챠미",
     "series": "2",
     "number": 186,
-    "source": "Nintendo Korea card list",
-    "secondary": "챠미"
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/179/4a30f16b036ab69d09b7c7e2e305ee65.pdf",
+    "secondary": "챠미",
+    "status": "official-card-number"
   },
   {
     "id": "0x02210001013c0502",
@@ -1242,8 +1321,9 @@
     "ko": "베어드",
     "series": "3",
     "number": 249,
-    "source": "Nintendo Korea card list",
-    "secondary": "베어드"
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/167/0aa9c4c25c372b5d46b47f2a5384680e.pdf",
+    "secondary": "베어드",
+    "status": "official-card-number"
   },
   {
     "id": "0x0222000101440502",
@@ -1251,8 +1331,9 @@
     "ko": "곰도로스",
     "series": "3",
     "number": 257,
-    "source": "Nintendo Korea card list",
-    "secondary": "곰도로스"
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/167/0aa9c4c25c372b5d46b47f2a5384680e.pdf",
+    "secondary": "곰도로스",
+    "status": "official-card-number"
   },
   {
     "id": "0x022d000100f20502",
@@ -1260,8 +1341,9 @@
     "ko": "참돌이",
     "series": "2",
     "number": 175,
-    "source": "Nintendo Korea card list",
-    "secondary": "참돌이"
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/179/4a30f16b036ab69d09b7c7e2e305ee65.pdf",
+    "secondary": "참돌이",
+    "status": "official-card-number"
   },
   {
     "id": "0x022e000101d30502",
@@ -1269,8 +1351,9 @@
     "ko": "파틱",
     "series": "4",
     "number": 400,
-    "source": "Nintendo Korea card list",
-    "secondary": "파틱"
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/168/e9076e992a1a95131f230e5f49cba232.pdf",
+    "secondary": "파틱",
+    "status": "official-card-number"
   },
   {
     "id": "0x022f0001011e0502",
@@ -1278,8 +1361,9 @@
     "ko": "안쵸비",
     "series": "3",
     "number": 219,
-    "source": "Nintendo Korea card list",
-    "secondary": "안쵸비"
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/167/0aa9c4c25c372b5d46b47f2a5384680e.pdf",
+    "secondary": "안쵸비",
+    "status": "official-card-number"
   },
   {
     "id": "0x0230000101d20502",
@@ -1287,8 +1371,9 @@
     "ko": "핀틱",
     "series": "4",
     "number": 399,
-    "source": "Nintendo Korea card list",
-    "secondary": "핀틱"
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/168/e9076e992a1a95131f230e5f49cba232.pdf",
+    "secondary": "핀틱",
+    "status": "official-card-number"
   },
   {
     "id": "0x02310001006a0502",
@@ -1296,8 +1381,9 @@
     "ko": "딩요",
     "series": "1",
     "number": 39,
-    "source": "Nintendo Korea card list",
-    "secondary": "딩요"
+    "source": "https://assets.ctfassets.net/sjvy5j5nlcjk/1lyhVKS3vuZa3YhvcKWYcp/1b29ed06dcc1d309203656a32787f0e2/76e0f2416e708aaccf6eb85423ed94fd.pdf",
+    "secondary": "딩요",
+    "status": "official-card-number"
   },
   {
     "id": "0x0232000102ea0502",
@@ -1305,8 +1391,9 @@
     "ko": "파이프",
     "series": "amiibo+",
     "number": 4,
-    "source": "Nintendo Korea card list",
-    "secondary": "파이프"
+    "source": "https://assets.ctfassets.net/sjvy5j5nlcjk/1lyhVKS3vuZa3YhvcKWYcp/1b29ed06dcc1d309203656a32787f0e2/76e0f2416e708aaccf6eb85423ed94fd.pdf",
+    "secondary": "파이프",
+    "status": "official-card-number"
   },
   {
     "id": "0x0233000103060502",
@@ -1314,8 +1401,9 @@
     "ko": "일섭",
     "series": "amiibo+",
     "number": 32,
-    "source": "Nintendo Korea card list",
-    "secondary": "일섭"
+    "source": "https://assets.ctfassets.net/sjvy5j5nlcjk/1lyhVKS3vuZa3YhvcKWYcp/1b29ed06dcc1d309203656a32787f0e2/76e0f2416e708aaccf6eb85423ed94fd.pdf",
+    "secondary": "일섭",
+    "status": "official-card-number"
   },
   {
     "id": "0x0235000100840502",
@@ -1323,8 +1411,9 @@
     "ko": "핑글이",
     "series": "1",
     "number": 65,
-    "source": "Nintendo Korea card list",
-    "secondary": "핑글이"
+    "source": "https://assets.ctfassets.net/sjvy5j5nlcjk/1lyhVKS3vuZa3YhvcKWYcp/1b29ed06dcc1d309203656a32787f0e2/76e0f2416e708aaccf6eb85423ed94fd.pdf",
+    "secondary": "핑글이",
+    "status": "official-card-number"
   },
   {
     "id": "0x0238000102f80502",
@@ -1332,8 +1421,9 @@
     "ko": "야곱",
     "series": "amiibo+",
     "number": 18,
-    "source": "Nintendo Korea card list",
-    "secondary": "야곱"
+    "source": "https://assets.ctfassets.net/sjvy5j5nlcjk/1lyhVKS3vuZa3YhvcKWYcp/1b29ed06dcc1d309203656a32787f0e2/76e0f2416e708aaccf6eb85423ed94fd.pdf",
+    "secondary": "야곱",
+    "status": "official-card-number"
   },
   {
     "id": "0x023c000100bd0502",
@@ -1341,8 +1431,9 @@
     "ko": "마스카라스",
     "series": "2",
     "number": 122,
-    "source": "Nintendo Korea card list",
-    "secondary": "마스카라스"
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/179/4a30f16b036ab69d09b7c7e2e305ee65.pdf",
+    "secondary": "마스카라스",
+    "status": "official-card-number"
   },
   {
     "id": "0x023d000101b50502",
@@ -1350,8 +1441,9 @@
     "ko": "쪼끼",
     "series": "4",
     "number": 370,
-    "source": "Nintendo Korea card list",
-    "secondary": "쪼끼"
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/168/e9076e992a1a95131f230e5f49cba232.pdf",
+    "secondary": "쪼끼",
+    "status": "official-card-number"
   },
   {
     "id": "0x023e000100d10502",
@@ -1359,8 +1451,9 @@
     "ko": "문대",
     "series": "2",
     "number": 142,
-    "source": "Nintendo Korea card list",
-    "secondary": "문대"
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/179/4a30f16b036ab69d09b7c7e2e305ee65.pdf",
+    "secondary": "문대",
+    "status": "official-card-number"
   },
   {
     "id": "0x023f000101660502",
@@ -1368,8 +1461,9 @@
     "ko": "춘섭",
     "series": "3",
     "number": 291,
-    "source": "Nintendo Korea card list",
-    "secondary": "춘섭"
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/167/0aa9c4c25c372b5d46b47f2a5384680e.pdf",
+    "secondary": "춘섭",
+    "status": "official-card-number"
   },
   {
     "id": "0x024a000101d10502",
@@ -1377,8 +1471,9 @@
     "ko": "반데스",
     "series": "4",
     "number": 398,
-    "source": "Nintendo Korea card list",
-    "secondary": "반데스"
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/168/e9076e992a1a95131f230e5f49cba232.pdf",
+    "secondary": "반데스",
+    "status": "official-card-number"
   },
   {
     "id": "0x024b000101260502",
@@ -1386,8 +1481,9 @@
     "ko": "로데오",
     "series": "3",
     "number": 227,
-    "source": "Nintendo Korea card list",
-    "secondary": "로데오"
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/167/0aa9c4c25c372b5d46b47f2a5384680e.pdf",
+    "secondary": "로데오",
+    "status": "official-card-number"
   },
   {
     "id": "0x024d000102f60502",
@@ -1395,8 +1491,9 @@
     "ko": "모리스",
     "series": "amiibo+",
     "number": 16,
-    "source": "Nintendo Korea card list",
-    "secondary": "모리스"
+    "source": "https://assets.ctfassets.net/sjvy5j5nlcjk/1lyhVKS3vuZa3YhvcKWYcp/1b29ed06dcc1d309203656a32787f0e2/76e0f2416e708aaccf6eb85423ed94fd.pdf",
+    "secondary": "모리스",
+    "status": "official-card-number"
   },
   {
     "id": "0x024f000100810502",
@@ -1404,8 +1501,9 @@
     "ko": "티본",
     "series": "1",
     "number": 62,
-    "source": "Nintendo Korea card list",
-    "secondary": "티본"
+    "source": "https://assets.ctfassets.net/sjvy5j5nlcjk/1lyhVKS3vuZa3YhvcKWYcp/1b29ed06dcc1d309203656a32787f0e2/76e0f2416e708aaccf6eb85423ed94fd.pdf",
+    "secondary": "티본",
+    "status": "official-card-number"
   },
   {
     "id": "0x0251000100c10502",
@@ -1413,8 +1511,9 @@
     "ko": "철소",
     "series": "2",
     "number": 126,
-    "source": "Nintendo Korea card list",
-    "secondary": "철소"
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/179/4a30f16b036ab69d09b7c7e2e305ee65.pdf",
+    "secondary": "철소",
+    "status": "official-card-number"
   },
   {
     "id": "0x0252000100fe0502",
@@ -1422,8 +1521,9 @@
     "ko": "노르망",
     "series": "2",
     "number": 187,
-    "source": "Nintendo Korea card list",
-    "secondary": "노르망"
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/179/4a30f16b036ab69d09b7c7e2e305ee65.pdf",
+    "secondary": "노르망",
+    "status": "official-card-number"
   },
   {
     "id": "0x025d000100550502",
@@ -1431,8 +1531,9 @@
     "ko": "히죽",
     "series": "1",
     "number": 18,
-    "source": "Nintendo Korea card list",
-    "secondary": "히죽"
+    "source": "https://assets.ctfassets.net/sjvy5j5nlcjk/1lyhVKS3vuZa3YhvcKWYcp/1b29ed06dcc1d309203656a32787f0e2/76e0f2416e708aaccf6eb85423ed94fd.pdf",
+    "secondary": "히죽",
+    "status": "official-card-number"
   },
   {
     "id": "0x025e000101250502",
@@ -1440,8 +1541,9 @@
     "ko": "마르",
     "series": "3",
     "number": 226,
-    "source": "Nintendo Korea card list",
-    "secondary": "마르"
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/167/0aa9c4c25c372b5d46b47f2a5384680e.pdf",
+    "secondary": "마르",
+    "status": "official-card-number"
   },
   {
     "id": "0x025f000101c50502",
@@ -1449,8 +1551,9 @@
     "ko": "부케",
     "series": "4",
     "number": 386,
-    "source": "Nintendo Korea card list",
-    "secondary": "부케"
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/168/e9076e992a1a95131f230e5f49cba232.pdf",
+    "secondary": "부케",
+    "status": "official-card-number"
   },
   {
     "id": "0x0260000100d20502",
@@ -1458,8 +1561,9 @@
     "ko": "올리비아",
     "series": "2",
     "number": 143,
-    "source": "Nintendo Korea card list",
-    "secondary": "올리비아"
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/179/4a30f16b036ab69d09b7c7e2e305ee65.pdf",
+    "secondary": "올리비아",
+    "status": "official-card-number"
   },
   {
     "id": "0x0261000100650502",
@@ -1467,8 +1571,9 @@
     "ko": "캐비어",
     "series": "1",
     "number": 34,
-    "source": "Nintendo Korea card list",
-    "secondary": "캐비어"
+    "source": "https://assets.ctfassets.net/sjvy5j5nlcjk/1lyhVKS3vuZa3YhvcKWYcp/1b29ed06dcc1d309203656a32787f0e2/76e0f2416e708aaccf6eb85423ed94fd.pdf",
+    "secondary": "캐비어",
+    "status": "official-card-number"
   },
   {
     "id": "0x0262000101370502",
@@ -1476,8 +1581,9 @@
     "ko": "백프로",
     "series": "3",
     "number": 244,
-    "source": "Nintendo Korea card list",
-    "secondary": "백프로"
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/167/0aa9c4c25c372b5d46b47f2a5384680e.pdf",
+    "secondary": "백프로",
+    "status": "official-card-number"
   },
   {
     "id": "0x0263000100750502",
@@ -1485,8 +1591,9 @@
     "ko": "빙티",
     "series": "1",
     "number": 50,
-    "source": "Nintendo Korea card list",
-    "secondary": "빙티"
+    "source": "https://assets.ctfassets.net/sjvy5j5nlcjk/1lyhVKS3vuZa3YhvcKWYcp/1b29ed06dcc1d309203656a32787f0e2/76e0f2416e708aaccf6eb85423ed94fd.pdf",
+    "secondary": "빙티",
+    "status": "official-card-number"
   },
   {
     "id": "0x0264000101ac0502",
@@ -1494,8 +1601,9 @@
     "ko": "타마",
     "series": "4",
     "number": 361,
-    "source": "Nintendo Korea card list",
-    "secondary": "타마"
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/168/e9076e992a1a95131f230e5f49cba232.pdf",
+    "secondary": "타마",
+    "status": "official-card-number"
   },
   {
     "id": "0x0265000101540502",
@@ -1503,8 +1611,9 @@
     "ko": "진상",
     "series": "3",
     "number": 273,
-    "source": "Nintendo Korea card list",
-    "secondary": "진상"
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/167/0aa9c4c25c372b5d46b47f2a5384680e.pdf",
+    "secondary": "진상",
+    "status": "official-card-number"
   },
   {
     "id": "0x0266000100680502",
@@ -1512,8 +1621,9 @@
     "ko": "가북희",
     "series": "1",
     "number": 37,
-    "source": "Nintendo Korea card list",
-    "secondary": "가북희"
+    "source": "https://assets.ctfassets.net/sjvy5j5nlcjk/1lyhVKS3vuZa3YhvcKWYcp/1b29ed06dcc1d309203656a32787f0e2/76e0f2416e708aaccf6eb85423ed94fd.pdf",
+    "secondary": "가북희",
+    "status": "official-card-number"
   },
   {
     "id": "0x0267000101080502",
@@ -1521,8 +1631,9 @@
     "ko": "1호",
     "series": "2",
     "number": 197,
-    "source": "Nintendo Korea card list",
-    "secondary": "1호"
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/179/4a30f16b036ab69d09b7c7e2e305ee65.pdf",
+    "secondary": "1호",
+    "status": "official-card-number"
   },
   {
     "id": "0x02680001007d0502",
@@ -1530,8 +1641,9 @@
     "ko": "제인",
     "series": "1",
     "number": 58,
-    "source": "Nintendo Korea card list",
-    "secondary": "제인"
+    "source": "https://assets.ctfassets.net/sjvy5j5nlcjk/1lyhVKS3vuZa3YhvcKWYcp/1b29ed06dcc1d309203656a32787f0e2/76e0f2416e708aaccf6eb85423ed94fd.pdf",
+    "secondary": "제인",
+    "status": "official-card-number"
   },
   {
     "id": "0x02690001011f0502",
@@ -1539,8 +1651,9 @@
     "ko": "호냥이",
     "series": "3",
     "number": 220,
-    "source": "Nintendo Korea card list",
-    "secondary": "호냥이"
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/167/0aa9c4c25c372b5d46b47f2a5384680e.pdf",
+    "secondary": "호냥이",
+    "status": "official-card-number"
   },
   {
     "id": "0x026a000101460502",
@@ -1548,8 +1661,9 @@
     "ko": "땀띠",
     "series": "3",
     "number": 259,
-    "source": "Nintendo Korea card list",
-    "secondary": "땀띠"
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/167/0aa9c4c25c372b5d46b47f2a5384680e.pdf",
+    "secondary": "땀띠",
+    "status": "official-card-number"
   },
   {
     "id": "0x026b000100e90502",
@@ -1557,8 +1671,9 @@
     "ko": "쇼콜라",
     "series": "2",
     "number": 166,
-    "source": "Nintendo Korea card list",
-    "secondary": "쇼콜라"
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/179/4a30f16b036ab69d09b7c7e2e305ee65.pdf",
+    "secondary": "쇼콜라",
+    "status": "official-card-number"
   },
   {
     "id": "0x026c000100c30502",
@@ -1566,8 +1681,9 @@
     "ko": "밴덤",
     "series": "2",
     "number": 128,
-    "source": "Nintendo Korea card list",
-    "secondary": "밴덤"
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/179/4a30f16b036ab69d09b7c7e2e305ee65.pdf",
+    "secondary": "밴덤",
+    "status": "official-card-number"
   },
   {
     "id": "0x026d0001013f0502",
@@ -1575,8 +1691,9 @@
     "ko": "유네찌",
     "series": "3",
     "number": 252,
-    "source": "Nintendo Korea card list",
-    "secondary": "유네찌"
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/167/0aa9c4c25c372b5d46b47f2a5384680e.pdf",
+    "secondary": "유네찌",
+    "status": "official-card-number"
   },
   {
     "id": "0x026e000100ba0502",
@@ -1584,8 +1701,9 @@
     "ko": "예링",
     "series": "2",
     "number": 119,
-    "source": "Nintendo Korea card list",
-    "secondary": "예링"
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/179/4a30f16b036ab69d09b7c7e2e305ee65.pdf",
+    "secondary": "예링",
+    "status": "official-card-number"
   },
   {
     "id": "0x026f000101900502",
@@ -1593,8 +1711,9 @@
     "ko": "사이다",
     "series": "4",
     "number": 333,
-    "source": "Nintendo Korea card list",
-    "secondary": "사이다"
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/168/e9076e992a1a95131f230e5f49cba232.pdf",
+    "secondary": "사이다",
+    "status": "official-card-number"
   },
   {
     "id": "0x0270000100ff0502",
@@ -1602,8 +1721,9 @@
     "ko": "클레오",
     "series": "2",
     "number": 188,
-    "source": "Nintendo Korea card list",
-    "secondary": "클레오"
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/179/4a30f16b036ab69d09b7c7e2e305ee65.pdf",
+    "secondary": "클레오",
+    "status": "official-card-number"
   },
   {
     "id": "0x02710001019b0502",
@@ -1611,8 +1731,9 @@
     "ko": "찰스",
     "series": "4",
     "number": 344,
-    "source": "Nintendo Korea card list",
-    "secondary": "찰스"
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/168/e9076e992a1a95131f230e5f49cba232.pdf",
+    "secondary": "찰스",
+    "status": "official-card-number"
   },
   {
     "id": "0x0272000101860502",
@@ -1620,8 +1741,9 @@
     "ko": "쵸이",
     "series": "4",
     "number": 323,
-    "source": "Nintendo Korea card list",
-    "secondary": "쵸이"
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/168/e9076e992a1a95131f230e5f49cba232.pdf",
+    "secondary": "쵸이",
+    "status": "official-card-number"
   },
   {
     "id": "0x027d000100630502",
@@ -1629,8 +1751,9 @@
     "ko": "글루민",
     "series": "1",
     "number": 32,
-    "source": "Nintendo Korea card list",
-    "secondary": "글루민"
+    "source": "https://assets.ctfassets.net/sjvy5j5nlcjk/1lyhVKS3vuZa3YhvcKWYcp/1b29ed06dcc1d309203656a32787f0e2/76e0f2416e708aaccf6eb85423ed94fd.pdf",
+    "secondary": "글루민",
+    "status": "official-card-number"
   },
   {
     "id": "0x027e000101690502",
@@ -1638,8 +1761,9 @@
     "ko": "메이첼",
     "series": "3",
     "number": 294,
-    "source": "Nintendo Korea card list",
-    "secondary": "메이첼"
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/167/0aa9c4c25c372b5d46b47f2a5384680e.pdf",
+    "secondary": "메이첼",
+    "status": "official-card-number"
   },
   {
     "id": "0x027f000100b90502",
@@ -1647,8 +1771,9 @@
     "ko": "봉추",
     "series": "2",
     "number": 118,
-    "source": "Nintendo Korea card list",
-    "secondary": "봉추"
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/179/4a30f16b036ab69d09b7c7e2e305ee65.pdf",
+    "secondary": "봉추",
+    "status": "official-card-number"
   },
   {
     "id": "0x0280000100830502",
@@ -1656,8 +1781,9 @@
     "ko": "우띠",
     "series": "1",
     "number": 64,
-    "source": "Nintendo Korea card list",
-    "secondary": "우띠"
+    "source": "https://assets.ctfassets.net/sjvy5j5nlcjk/1lyhVKS3vuZa3YhvcKWYcp/1b29ed06dcc1d309203656a32787f0e2/76e0f2416e708aaccf6eb85423ed94fd.pdf",
+    "secondary": "우띠",
+    "status": "official-card-number"
   },
   {
     "id": "0x0281000101200502",
@@ -1665,8 +1791,9 @@
     "ko": "아이다호",
     "series": "3",
     "number": 221,
-    "source": "Nintendo Korea card list",
-    "secondary": "아이다호"
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/167/0aa9c4c25c372b5d46b47f2a5384680e.pdf",
+    "secondary": "아이다호",
+    "status": "official-card-number"
   },
   {
     "id": "0x0282000101810502",
@@ -1674,8 +1801,9 @@
     "ko": "패치",
     "series": "4",
     "number": 318,
-    "source": "Nintendo Korea card list",
-    "secondary": "패치"
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/168/e9076e992a1a95131f230e5f49cba232.pdf",
+    "secondary": "패치",
+    "status": "official-card-number"
   },
   {
     "id": "0x0283000100c70502",
@@ -1683,8 +1811,9 @@
     "ko": "곰비",
     "series": "2",
     "number": 132,
-    "source": "Nintendo Korea card list",
-    "secondary": "곰비"
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/179/4a30f16b036ab69d09b7c7e2e305ee65.pdf",
+    "secondary": "곰비",
+    "status": "official-card-number"
   },
   {
     "id": "0x0284000102fe0502",
@@ -1692,8 +1821,9 @@
     "ko": "머피",
     "series": "amiibo+",
     "number": 24,
-    "source": "Nintendo Korea card list",
-    "secondary": "머피"
+    "source": "https://assets.ctfassets.net/sjvy5j5nlcjk/1lyhVKS3vuZa3YhvcKWYcp/1b29ed06dcc1d309203656a32787f0e2/76e0f2416e708aaccf6eb85423ed94fd.pdf",
+    "secondary": "머피",
+    "status": "official-card-number"
   },
   {
     "id": "0x0286000103130502",
@@ -1701,8 +1831,9 @@
     "ko": "올리브",
     "series": "amiibo+",
     "number": 45,
-    "source": "Nintendo Korea card list",
-    "secondary": "올리브"
+    "source": "https://assets.ctfassets.net/sjvy5j5nlcjk/1lyhVKS3vuZa3YhvcKWYcp/1b29ed06dcc1d309203656a32787f0e2/76e0f2416e708aaccf6eb85423ed94fd.pdf",
+    "secondary": "올리브",
+    "status": "official-card-number"
   },
   {
     "id": "0x02870001005a0502",
@@ -1710,8 +1841,9 @@
     "ko": "아세로라",
     "series": "1",
     "number": 23,
-    "source": "Nintendo Korea card list",
-    "secondary": "아세로라"
+    "source": "https://assets.ctfassets.net/sjvy5j5nlcjk/1lyhVKS3vuZa3YhvcKWYcp/1b29ed06dcc1d309203656a32787f0e2/76e0f2416e708aaccf6eb85423ed94fd.pdf",
+    "secondary": "아세로라",
+    "status": "official-card-number"
   },
   {
     "id": "0x028a000102e90502",
@@ -1719,8 +1851,9 @@
     "ko": "메이",
     "series": "amiibo+",
     "number": 3,
-    "source": "Nintendo Korea card list",
-    "secondary": "메이"
+    "source": "https://assets.ctfassets.net/sjvy5j5nlcjk/1lyhVKS3vuZa3YhvcKWYcp/1b29ed06dcc1d309203656a32787f0e2/76e0f2416e708aaccf6eb85423ed94fd.pdf",
+    "secondary": "메이",
+    "status": "official-card-number"
   },
   {
     "id": "0x028b000100e30502",
@@ -1728,8 +1861,9 @@
     "ko": "재스민",
     "series": "2",
     "number": 160,
-    "source": "Nintendo Korea card list",
-    "secondary": "재스민"
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/179/4a30f16b036ab69d09b7c7e2e305ee65.pdf",
+    "secondary": "재스민",
+    "status": "official-card-number"
   },
   {
     "id": "0x028c0001013e0502",
@@ -1737,8 +1871,9 @@
     "ko": "팬타",
     "series": "3",
     "number": 251,
-    "source": "Nintendo Korea card list",
-    "secondary": "팬타"
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/167/0aa9c4c25c372b5d46b47f2a5384680e.pdf",
+    "secondary": "팬타",
+    "status": "official-card-number"
   },
   {
     "id": "0x028d000101bd0502",
@@ -1746,8 +1881,9 @@
     "ko": "곰시",
     "series": "4",
     "number": 378,
-    "source": "Nintendo Korea card list",
-    "secondary": "곰시"
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/168/e9076e992a1a95131f230e5f49cba232.pdf",
+    "secondary": "곰시",
+    "status": "official-card-number"
   },
   {
     "id": "0x028e0001019e0502",
@@ -1755,8 +1891,9 @@
     "ko": "아네사",
     "series": "4",
     "number": 347,
-    "source": "Nintendo Korea card list",
-    "secondary": "아네사"
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/168/e9076e992a1a95131f230e5f49cba232.pdf",
+    "secondary": "아네사",
+    "status": "official-card-number"
   },
   {
     "id": "0x028f0101031a0502",
@@ -1764,8 +1901,9 @@
     "ko": "마티",
     "series": "Sanrio",
     "number": 2,
-    "source": "Nintendo Korea card list",
-    "secondary": null
+    "source": "https://assets.ctfassets.net/sjvy5j5nlcjk/1lyhVKS3vuZa3YhvcKWYcp/1b29ed06dcc1d309203656a32787f0e2/76e0f2416e708aaccf6eb85423ed94fd.pdf",
+    "secondary": null,
+    "status": "official-card-number"
   },
   {
     "id": "0x0299000100950502",
@@ -1773,8 +1911,9 @@
     "ko": "건태",
     "series": "1",
     "number": 82,
-    "source": "Nintendo Korea card list",
-    "secondary": "건태"
+    "source": "https://assets.ctfassets.net/sjvy5j5nlcjk/1lyhVKS3vuZa3YhvcKWYcp/1b29ed06dcc1d309203656a32787f0e2/76e0f2416e708aaccf6eb85423ed94fd.pdf",
+    "secondary": "건태",
+    "status": "official-card-number"
   },
   {
     "id": "0x029a000100ee0502",
@@ -1782,8 +1921,9 @@
     "ko": "페니실린",
     "series": "2",
     "number": 171,
-    "source": "Nintendo Korea card list",
-    "secondary": "페니실린"
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/179/4a30f16b036ab69d09b7c7e2e305ee65.pdf",
+    "secondary": "페니실린",
+    "status": "official-card-number"
   },
   {
     "id": "0x029b000100cb0502",
@@ -1791,8 +1931,9 @@
     "ko": "김희",
     "series": "2",
     "number": 136,
-    "source": "Nintendo Korea card list",
-    "secondary": "김희"
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/179/4a30f16b036ab69d09b7c7e2e305ee65.pdf",
+    "secondary": "김희",
+    "status": "official-card-number"
   },
   {
     "id": "0x029e0001013d0502",
@@ -1800,8 +1941,9 @@
     "ko": "에바",
     "series": "3",
     "number": 250,
-    "source": "Nintendo Korea card list",
-    "secondary": "에바"
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/167/0aa9c4c25c372b5d46b47f2a5384680e.pdf",
+    "secondary": "에바",
+    "status": "official-card-number"
   },
   {
     "id": "0x02a2000101ba0502",
@@ -1809,8 +1951,9 @@
     "ko": "아리아",
     "series": "4",
     "number": 375,
-    "source": "Nintendo Korea card list",
-    "secondary": "아리아"
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/168/e9076e992a1a95131f230e5f49cba232.pdf",
+    "secondary": "아리아",
+    "status": "official-card-number"
   },
   {
     "id": "0x02a3000102ff0502",
@@ -1818,8 +1961,9 @@
     "ko": "파타야",
     "series": "amiibo+",
     "number": 25,
-    "source": "Nintendo Korea card list",
-    "secondary": "파타야"
+    "source": "https://assets.ctfassets.net/sjvy5j5nlcjk/1lyhVKS3vuZa3YhvcKWYcp/1b29ed06dcc1d309203656a32787f0e2/76e0f2416e708aaccf6eb85423ed94fd.pdf",
+    "secondary": "파타야",
+    "status": "official-card-number"
   },
   {
     "id": "0x02a4000100720502",
@@ -1827,8 +1971,9 @@
     "ko": "금끼오",
     "series": "1",
     "number": 47,
-    "source": "Nintendo Korea card list",
-    "secondary": "금끼오"
+    "source": "https://assets.ctfassets.net/sjvy5j5nlcjk/1lyhVKS3vuZa3YhvcKWYcp/1b29ed06dcc1d309203656a32787f0e2/76e0f2416e708aaccf6eb85423ed94fd.pdf",
+    "secondary": "금끼오",
+    "status": "official-card-number"
   },
   {
     "id": "0x02a50001018c0502",
@@ -1836,8 +1981,9 @@
     "ko": "히킨",
     "series": "4",
     "number": 329,
-    "source": "Nintendo Korea card list",
-    "secondary": "히킨"
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/168/e9076e992a1a95131f230e5f49cba232.pdf",
+    "secondary": "히킨",
+    "status": "official-card-number"
   },
   {
     "id": "0x02a6000101240502",
@@ -1845,8 +1991,9 @@
     "ko": "오골",
     "series": "3",
     "number": 225,
-    "source": "Nintendo Korea card list",
-    "secondary": "오골"
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/167/0aa9c4c25c372b5d46b47f2a5384680e.pdf",
+    "secondary": "오골",
+    "status": "official-card-number"
   },
   {
     "id": "0x02b1000100690502",
@@ -1854,8 +2001,9 @@
     "ko": "밀크",
     "series": "1",
     "number": 38,
-    "source": "Nintendo Korea card list",
-    "secondary": "밀크"
+    "source": "https://assets.ctfassets.net/sjvy5j5nlcjk/1lyhVKS3vuZa3YhvcKWYcp/1b29ed06dcc1d309203656a32787f0e2/76e0f2416e708aaccf6eb85423ed94fd.pdf",
+    "secondary": "밀크",
+    "status": "official-card-number"
   },
   {
     "id": "0x02b2000100c40502",
@@ -1863,8 +2011,9 @@
     "ko": "마틸다",
     "series": "2",
     "number": 129,
-    "source": "Nintendo Korea card list",
-    "secondary": "마틸다"
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/179/4a30f16b036ab69d09b7c7e2e305ee65.pdf",
+    "secondary": "마틸다",
+    "status": "official-card-number"
   },
   {
     "id": "0x02b70001030f0502",
@@ -1872,8 +2021,9 @@
     "ko": "미자",
     "series": "amiibo+",
     "number": 41,
-    "source": "Nintendo Korea card list",
-    "secondary": "미자"
+    "source": "https://assets.ctfassets.net/sjvy5j5nlcjk/1lyhVKS3vuZa3YhvcKWYcp/1b29ed06dcc1d309203656a32787f0e2/76e0f2416e708aaccf6eb85423ed94fd.pdf",
+    "secondary": "미자",
+    "status": "official-card-number"
   },
   {
     "id": "0x02b80001019c0502",
@@ -1881,8 +2031,9 @@
     "ko": "화자",
     "series": "4",
     "number": 345,
-    "source": "Nintendo Korea card list",
-    "secondary": "화자"
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/168/e9076e992a1a95131f230e5f49cba232.pdf",
+    "secondary": "화자",
+    "status": "official-card-number"
   },
   {
     "id": "0x02c3000100dc0502",
@@ -1890,8 +2041,9 @@
     "ko": "알베르트",
     "series": "2",
     "number": 153,
-    "source": "Nintendo Korea card list",
-    "secondary": "알베르트"
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/179/4a30f16b036ab69d09b7c7e2e305ee65.pdf",
+    "secondary": "알베르트",
+    "status": "official-card-number"
   },
   {
     "id": "0x02c4000100670502",
@@ -1899,8 +2051,9 @@
     "ko": "크로크",
     "series": "1",
     "number": 36,
-    "source": "Nintendo Korea card list",
-    "secondary": "크로크"
+    "source": "https://assets.ctfassets.net/sjvy5j5nlcjk/1lyhVKS3vuZa3YhvcKWYcp/1b29ed06dcc1d309203656a32787f0e2/76e0f2416e708aaccf6eb85423ed94fd.pdf",
+    "secondary": "크로크",
+    "status": "official-card-number"
   },
   {
     "id": "0x02c5000103080502",
@@ -1908,8 +2061,9 @@
     "ko": "풍작",
     "series": "amiibo+",
     "number": 34,
-    "source": "Nintendo Korea card list",
-    "secondary": "풍작"
+    "source": "https://assets.ctfassets.net/sjvy5j5nlcjk/1lyhVKS3vuZa3YhvcKWYcp/1b29ed06dcc1d309203656a32787f0e2/76e0f2416e708aaccf6eb85423ed94fd.pdf",
+    "secondary": "풍작",
+    "status": "official-card-number"
   },
   {
     "id": "0x02c7000101220502",
@@ -1917,8 +2071,9 @@
     "ko": "파도맨",
     "series": "3",
     "number": 223,
-    "source": "Nintendo Korea card list",
-    "secondary": "파도맨"
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/167/0aa9c4c25c372b5d46b47f2a5384680e.pdf",
+    "secondary": "파도맨",
+    "status": "official-card-number"
   },
   {
     "id": "0x02c9000100cd0502",
@@ -1926,8 +2081,9 @@
     "ko": "하이드",
     "series": "2",
     "number": 138,
-    "source": "Nintendo Korea card list",
-    "secondary": "하이드"
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/179/4a30f16b036ab69d09b7c7e2e305ee65.pdf",
+    "secondary": "하이드",
+    "status": "official-card-number"
   },
   {
     "id": "0x02ca000101ca0502",
@@ -1935,8 +2091,9 @@
     "ko": "앨리",
     "series": "4",
     "number": 391,
-    "source": "Nintendo Korea card list",
-    "secondary": "앨리"
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/168/e9076e992a1a95131f230e5f49cba232.pdf",
+    "secondary": "앨리",
+    "status": "official-card-number"
   },
   {
     "id": "0x02cb000101360502",
@@ -1944,8 +2101,9 @@
     "ko": "용남이",
     "series": "3",
     "number": 243,
-    "source": "Nintendo Korea card list",
-    "secondary": "용남이"
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/167/0aa9c4c25c372b5d46b47f2a5384680e.pdf",
+    "secondary": "용남이",
+    "status": "official-card-number"
   },
   {
     "id": "0x02d6000100560502",
@@ -1953,8 +2111,9 @@
     "ko": "솔미",
     "series": "1",
     "number": 19,
-    "source": "Nintendo Korea card list",
-    "secondary": "솔미"
+    "source": "https://assets.ctfassets.net/sjvy5j5nlcjk/1lyhVKS3vuZa3YhvcKWYcp/1b29ed06dcc1d309203656a32787f0e2/76e0f2416e708aaccf6eb85423ed94fd.pdf",
+    "secondary": "솔미",
+    "status": "official-card-number"
   },
   {
     "id": "0x02d7000101300502",
@@ -1962,8 +2121,9 @@
     "ko": "록키",
     "series": "3",
     "number": 237,
-    "source": "Nintendo Korea card list",
-    "secondary": "록키"
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/167/0aa9c4c25c372b5d46b47f2a5384680e.pdf",
+    "secondary": "록키",
+    "status": "official-card-number"
   },
   {
     "id": "0x02d8000100e20502",
@@ -1971,8 +2131,9 @@
     "ko": "넬슨",
     "series": "2",
     "number": 159,
-    "source": "Nintendo Korea card list",
-    "secondary": "넬슨"
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/179/4a30f16b036ab69d09b7c7e2e305ee65.pdf",
+    "secondary": "넬슨",
+    "status": "official-card-number"
   },
   {
     "id": "0x02d9000101c80502",
@@ -1980,8 +2141,9 @@
     "ko": "브루스",
     "series": "4",
     "number": 389,
-    "source": "Nintendo Korea card list",
-    "secondary": "브루스"
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/168/e9076e992a1a95131f230e5f49cba232.pdf",
+    "secondary": "브루스",
+    "status": "official-card-number"
   },
   {
     "id": "0x02da000101330502",
@@ -1989,8 +2151,9 @@
     "ko": "나디아",
     "series": "3",
     "number": 240,
-    "source": "Nintendo Korea card list",
-    "secondary": "나디아"
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/167/0aa9c4c25c372b5d46b47f2a5384680e.pdf",
+    "secondary": "나디아",
+    "status": "official-card-number"
   },
   {
     "id": "0x02db0001005e0502",
@@ -1998,8 +2161,9 @@
     "ko": "톰슨",
     "series": "1",
     "number": 27,
-    "source": "Nintendo Korea card list",
-    "secondary": "톰슨"
+    "source": "https://assets.ctfassets.net/sjvy5j5nlcjk/1lyhVKS3vuZa3YhvcKWYcp/1b29ed06dcc1d309203656a32787f0e2/76e0f2416e708aaccf6eb85423ed94fd.pdf",
+    "secondary": "톰슨",
+    "status": "official-card-number"
   },
   {
     "id": "0x02dc000100be0502",
@@ -2007,8 +2171,9 @@
     "ko": "제시카",
     "series": "2",
     "number": 123,
-    "source": "Nintendo Korea card list",
-    "secondary": "제시카"
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/179/4a30f16b036ab69d09b7c7e2e305ee65.pdf",
+    "secondary": "제시카",
+    "status": "official-card-number"
   },
   {
     "id": "0x02dd000100ea0502",
@@ -2016,8 +2181,9 @@
     "ko": "피터",
     "series": "2",
     "number": 167,
-    "source": "Nintendo Korea card list",
-    "secondary": "피터"
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/179/4a30f16b036ab69d09b7c7e2e305ee65.pdf",
+    "secondary": "피터",
+    "status": "official-card-number"
   },
   {
     "id": "0x02de0001009c0502",
@@ -2025,8 +2191,9 @@
     "ko": "나탈리",
     "series": "1",
     "number": 89,
-    "source": "Nintendo Korea card list",
-    "secondary": "나탈리"
+    "source": "https://assets.ctfassets.net/sjvy5j5nlcjk/1lyhVKS3vuZa3YhvcKWYcp/1b29ed06dcc1d309203656a32787f0e2/76e0f2416e708aaccf6eb85423ed94fd.pdf",
+    "secondary": "나탈리",
+    "status": "official-card-number"
   },
   {
     "id": "0x02df000101910502",
@@ -2034,8 +2201,9 @@
     "ko": "자끄",
     "series": "4",
     "number": 334,
-    "source": "Nintendo Korea card list",
-    "secondary": "자끄"
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/168/e9076e992a1a95131f230e5f49cba232.pdf",
+    "secondary": "자끄",
+    "status": "official-card-number"
   },
   {
     "id": "0x02e00101031d0502",
@@ -2043,8 +2211,9 @@
     "ko": "첼시",
     "series": "Sanrio",
     "number": 5,
-    "source": "Nintendo Korea card list",
-    "secondary": null
+    "source": "https://assets.ctfassets.net/sjvy5j5nlcjk/1lyhVKS3vuZa3YhvcKWYcp/1b29ed06dcc1d309203656a32787f0e2/76e0f2416e708aaccf6eb85423ed94fd.pdf",
+    "secondary": null,
+    "status": "official-card-number"
   },
   {
     "id": "0x02ea000101800502",
@@ -2052,8 +2221,9 @@
     "ko": "카라멜",
     "series": "4",
     "number": 317,
-    "source": "Nintendo Korea card list",
-    "secondary": "카라멜"
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/168/e9076e992a1a95131f230e5f49cba232.pdf",
+    "secondary": "카라멜",
+    "status": "official-card-number"
   },
   {
     "id": "0x02eb000100de0502",
@@ -2061,8 +2231,9 @@
     "ko": "존",
     "series": "2",
     "number": 155,
-    "source": "Nintendo Korea card list",
-    "secondary": "존"
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/179/4a30f16b036ab69d09b7c7e2e305ee65.pdf",
+    "secondary": "존",
+    "status": "official-card-number"
   },
   {
     "id": "0x02ec000101c40502",
@@ -2070,8 +2241,9 @@
     "ko": "럭키",
     "series": "4",
     "number": 385,
-    "source": "Nintendo Korea card list",
-    "secondary": "럭키"
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/168/e9076e992a1a95131f230e5f49cba232.pdf",
+    "secondary": "럭키",
+    "status": "official-card-number"
   },
   {
     "id": "0x02ed0001015a0502",
@@ -2079,8 +2251,9 @@
     "ko": "로빈",
     "series": "3",
     "number": 279,
-    "source": "Nintendo Korea card list",
-    "secondary": "로빈"
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/167/0aa9c4c25c372b5d46b47f2a5384680e.pdf",
+    "secondary": "로빈",
+    "status": "official-card-number"
   },
   {
     "id": "0x02ee000101990502",
@@ -2088,8 +2261,9 @@
     "ko": "토미",
     "series": "4",
     "number": 342,
-    "source": "Nintendo Korea card list",
-    "secondary": "토미"
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/168/e9076e992a1a95131f230e5f49cba232.pdf",
+    "secondary": "토미",
+    "status": "official-card-number"
   },
   {
     "id": "0x02ef000100580502",
@@ -2097,8 +2271,9 @@
     "ko": "블랜더",
     "series": "1",
     "number": 21,
-    "source": "Nintendo Korea card list",
-    "secondary": "블랜더"
+    "source": "https://assets.ctfassets.net/sjvy5j5nlcjk/1lyhVKS3vuZa3YhvcKWYcp/1b29ed06dcc1d309203656a32787f0e2/76e0f2416e708aaccf6eb85423ed94fd.pdf",
+    "secondary": "블랜더",
+    "status": "official-card-number"
   },
   {
     "id": "0x02f0000100a70502",
@@ -2106,8 +2281,9 @@
     "ko": "벤",
     "series": "1",
     "number": 100,
-    "source": "Nintendo Korea card list",
-    "secondary": "벤"
+    "source": "https://assets.ctfassets.net/sjvy5j5nlcjk/1lyhVKS3vuZa3YhvcKWYcp/1b29ed06dcc1d309203656a32787f0e2/76e0f2416e708aaccf6eb85423ed94fd.pdf",
+    "secondary": "벤",
+    "status": "official-card-number"
   },
   {
     "id": "0x02f1000101450502",
@@ -2115,8 +2291,9 @@
     "ko": "바닐라",
     "series": "3",
     "number": 258,
-    "source": "Nintendo Korea card list",
-    "secondary": "바닐라"
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/167/0aa9c4c25c372b5d46b47f2a5384680e.pdf",
+    "secondary": "바닐라",
+    "status": "official-card-number"
   },
   {
     "id": "0x02f2000100cc0502",
@@ -2124,8 +2301,9 @@
     "ko": "베리",
     "series": "2",
     "number": 137,
-    "source": "Nintendo Korea card list",
-    "secondary": "베리"
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/179/4a30f16b036ab69d09b7c7e2e305ee65.pdf",
+    "secondary": "베리",
+    "status": "official-card-number"
   },
   {
     "id": "0x02f3000102f90502",
@@ -2133,8 +2311,9 @@
     "ko": "마롱",
     "series": "amiibo+",
     "number": 19,
-    "source": "Nintendo Korea card list",
-    "secondary": "마롱"
+    "source": "https://assets.ctfassets.net/sjvy5j5nlcjk/1lyhVKS3vuZa3YhvcKWYcp/1b29ed06dcc1d309203656a32787f0e2/76e0f2416e708aaccf6eb85423ed94fd.pdf",
+    "secondary": "마롱",
+    "status": "official-card-number"
   },
   {
     "id": "0x02f4000103050502",
@@ -2142,8 +2321,9 @@
     "ko": "베이글",
     "series": "amiibo+",
     "number": 31,
-    "source": "Nintendo Korea card list",
-    "secondary": "베이글"
+    "source": "https://assets.ctfassets.net/sjvy5j5nlcjk/1lyhVKS3vuZa3YhvcKWYcp/1b29ed06dcc1d309203656a32787f0e2/76e0f2416e708aaccf6eb85423ed94fd.pdf",
+    "secondary": "베이글",
+    "status": "official-card-number"
   },
   {
     "id": "0x02f8000101380502",
@@ -2151,8 +2331,9 @@
     "ko": "챔프",
     "series": "3",
     "number": 245,
-    "source": "Nintendo Korea card list",
-    "secondary": "챔프"
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/167/0aa9c4c25c372b5d46b47f2a5384680e.pdf",
+    "secondary": "챔프",
+    "status": "official-card-number"
   },
   {
     "id": "0x02f9000101020502",
@@ -2160,8 +2341,9 @@
     "ko": "에드워드",
     "series": "2",
     "number": 191,
-    "source": "Nintendo Korea card list",
-    "secondary": "에드워드"
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/179/4a30f16b036ab69d09b7c7e2e305ee65.pdf",
+    "secondary": "에드워드",
+    "status": "official-card-number"
   },
   {
     "id": "0x02fa000100970502",
@@ -2169,8 +2351,9 @@
     "ko": "땡칠이",
     "series": "1",
     "number": 84,
-    "source": "Nintendo Korea card list",
-    "secondary": "땡칠이"
+    "source": "https://assets.ctfassets.net/sjvy5j5nlcjk/1lyhVKS3vuZa3YhvcKWYcp/1b29ed06dcc1d309203656a32787f0e2/76e0f2416e708aaccf6eb85423ed94fd.pdf",
+    "secondary": "땡칠이",
+    "status": "official-card-number"
   },
   {
     "id": "0x02fb000100900502",
@@ -2178,8 +2361,9 @@
     "ko": "한나",
     "series": "1",
     "number": 77,
-    "source": "Nintendo Korea card list",
-    "secondary": "한나"
+    "source": "https://assets.ctfassets.net/sjvy5j5nlcjk/1lyhVKS3vuZa3YhvcKWYcp/1b29ed06dcc1d309203656a32787f0e2/76e0f2416e708aaccf6eb85423ed94fd.pdf",
+    "secondary": "한나",
+    "status": "official-card-number"
   },
   {
     "id": "0x02fc0001018f0502",
@@ -2187,8 +2371,9 @@
     "ko": "밥",
     "series": "4",
     "number": 332,
-    "source": "Nintendo Korea card list",
-    "secondary": "밥"
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/168/e9076e992a1a95131f230e5f49cba232.pdf",
+    "secondary": "밥",
+    "status": "official-card-number"
   },
   {
     "id": "0x0307000100640502",
@@ -2196,8 +2381,9 @@
     "ko": "코코아",
     "series": "1",
     "number": 33,
-    "source": "Nintendo Korea card list",
-    "secondary": "코코아"
+    "source": "https://assets.ctfassets.net/sjvy5j5nlcjk/1lyhVKS3vuZa3YhvcKWYcp/1b29ed06dcc1d309203656a32787f0e2/76e0f2416e708aaccf6eb85423ed94fd.pdf",
+    "secondary": "코코아",
+    "status": "official-card-number"
   },
   {
     "id": "0x03080001014d0502",
@@ -2205,8 +2391,9 @@
     "ko": "리처드",
     "series": "3",
     "number": 266,
-    "source": "Nintendo Korea card list",
-    "secondary": "리처드"
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/167/0aa9c4c25c372b5d46b47f2a5384680e.pdf",
+    "secondary": "리처드",
+    "status": "official-card-number"
   },
   {
     "id": "0x0309000100c60502",
@@ -2214,8 +2401,9 @@
     "ko": "나키",
     "series": "2",
     "number": 131,
-    "source": "Nintendo Korea card list",
-    "secondary": "나키"
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/179/4a30f16b036ab69d09b7c7e2e305ee65.pdf",
+    "secondary": "나키",
+    "status": "official-card-number"
   },
   {
     "id": "0x030a000101c70502",
@@ -2223,8 +2411,9 @@
     "ko": "앤",
     "series": "4",
     "number": 388,
-    "source": "Nintendo Korea card list",
-    "secondary": "앤"
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/168/e9076e992a1a95131f230e5f49cba232.pdf",
+    "secondary": "앤",
+    "status": "official-card-number"
   },
   {
     "id": "0x030b000100790502",
@@ -2232,8 +2421,9 @@
     "ko": "마리모",
     "series": "1",
     "number": 54,
-    "source": "Nintendo Korea card list",
-    "secondary": "마리모"
+    "source": "https://assets.ctfassets.net/sjvy5j5nlcjk/1lyhVKS3vuZa3YhvcKWYcp/1b29ed06dcc1d309203656a32787f0e2/76e0f2416e708aaccf6eb85423ed94fd.pdf",
+    "secondary": "마리모",
+    "status": "official-card-number"
   },
   {
     "id": "0x030c000101b80502",
@@ -2241,8 +2431,9 @@
     "ko": "주디",
     "series": "4",
     "number": 373,
-    "source": "Nintendo Korea card list",
-    "secondary": "주디"
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/168/e9076e992a1a95131f230e5f49cba232.pdf",
+    "secondary": "주디",
+    "status": "official-card-number"
   },
   {
     "id": "0x030d000101840502",
@@ -2250,8 +2441,9 @@
     "ko": "스미모",
     "series": "4",
     "number": 321,
-    "source": "Nintendo Korea card list",
-    "secondary": "스미모"
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/168/e9076e992a1a95131f230e5f49cba232.pdf",
+    "secondary": "스미모",
+    "status": "official-card-number"
   },
   {
     "id": "0x030e0001012f0502",
@@ -2259,8 +2451,9 @@
     "ko": "다랑어",
     "series": "3",
     "number": 236,
-    "source": "Nintendo Korea card list",
-    "secondary": "다랑어"
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/167/0aa9c4c25c372b5d46b47f2a5384680e.pdf",
+    "secondary": "다랑어",
+    "status": "official-card-number"
   },
   {
     "id": "0x030f0001016d0502",
@@ -2268,8 +2461,9 @@
     "ko": "봉",
     "series": "3",
     "number": 298,
-    "source": "Nintendo Korea card list",
-    "secondary": "봉"
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/167/0aa9c4c25c372b5d46b47f2a5384680e.pdf",
+    "secondary": "봉",
+    "status": "official-card-number"
   },
   {
     "id": "0x0310000100f80502",
@@ -2277,8 +2471,9 @@
     "ko": "푸아그라",
     "series": "2",
     "number": 181,
-    "source": "Nintendo Korea card list",
-    "secondary": "푸아그라"
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/179/4a30f16b036ab69d09b7c7e2e305ee65.pdf",
+    "secondary": "푸아그라",
+    "status": "official-card-number"
   },
   {
     "id": "0x0311000100d60502",
@@ -2286,8 +2481,9 @@
     "ko": "지키미",
     "series": "2",
     "number": 147,
-    "source": "Nintendo Korea card list",
-    "secondary": "지키미"
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/179/4a30f16b036ab69d09b7c7e2e305ee65.pdf",
+    "secondary": "지키미",
+    "status": "official-card-number"
   },
   {
     "id": "0x0312000103090502",
@@ -2295,8 +2491,9 @@
     "ko": "아잠만",
     "series": "amiibo+",
     "number": 35,
-    "source": "Nintendo Korea card list",
-    "secondary": "아잠만"
+    "source": "https://assets.ctfassets.net/sjvy5j5nlcjk/1lyhVKS3vuZa3YhvcKWYcp/1b29ed06dcc1d309203656a32787f0e2/76e0f2416e708aaccf6eb85423ed94fd.pdf",
+    "secondary": "아잠만",
+    "status": "official-card-number"
   },
   {
     "id": "0x0313000101210502",
@@ -2304,8 +2501,9 @@
     "ko": "미란다",
     "series": "3",
     "number": 222,
-    "source": "Nintendo Korea card list",
-    "secondary": "미란다"
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/167/0aa9c4c25c372b5d46b47f2a5384680e.pdf",
+    "secondary": "미란다",
+    "status": "official-card-number"
   },
   {
     "id": "0x0314000102f40502",
@@ -2313,8 +2511,9 @@
     "ko": "케첩",
     "series": "amiibo+",
     "number": 14,
-    "source": "Nintendo Korea card list",
-    "secondary": "케첩"
+    "source": "https://assets.ctfassets.net/sjvy5j5nlcjk/1lyhVKS3vuZa3YhvcKWYcp/1b29ed06dcc1d309203656a32787f0e2/76e0f2416e708aaccf6eb85423ed94fd.pdf",
+    "secondary": "케첩",
+    "status": "official-card-number"
   },
   {
     "id": "0x0316000101c00502",
@@ -2322,8 +2521,9 @@
     "ko": "마릴린",
     "series": "4",
     "number": 381,
-    "source": "Nintendo Korea card list",
-    "secondary": "마릴린"
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/168/e9076e992a1a95131f230e5f49cba232.pdf",
+    "secondary": "마릴린",
+    "status": "official-card-number"
   },
   {
     "id": "0x0317000100a60502",
@@ -2331,8 +2531,9 @@
     "ko": "귀오미",
     "series": "1",
     "number": 99,
-    "source": "Nintendo Korea card list",
-    "secondary": "귀오미"
+    "source": "https://assets.ctfassets.net/sjvy5j5nlcjk/1lyhVKS3vuZa3YhvcKWYcp/1b29ed06dcc1d309203656a32787f0e2/76e0f2416e708aaccf6eb85423ed94fd.pdf",
+    "secondary": "귀오미",
+    "status": "official-card-number"
   },
   {
     "id": "0x03180001006c0502",
@@ -2340,8 +2541,9 @@
     "ko": "덕근",
     "series": "1",
     "number": 41,
-    "source": "Nintendo Korea card list",
-    "secondary": "덕근"
+    "source": "https://assets.ctfassets.net/sjvy5j5nlcjk/1lyhVKS3vuZa3YhvcKWYcp/1b29ed06dcc1d309203656a32787f0e2/76e0f2416e708aaccf6eb85423ed94fd.pdf",
+    "secondary": "덕근",
+    "status": "official-card-number"
   },
   {
     "id": "0x0323000100760502",
@@ -2349,8 +2551,9 @@
     "ko": "오팔",
     "series": "1",
     "number": 51,
-    "source": "Nintendo Korea card list",
-    "secondary": "오팔"
+    "source": "https://assets.ctfassets.net/sjvy5j5nlcjk/1lyhVKS3vuZa3YhvcKWYcp/1b29ed06dcc1d309203656a32787f0e2/76e0f2416e708aaccf6eb85423ed94fd.pdf",
+    "secondary": "오팔",
+    "status": "official-card-number"
   },
   {
     "id": "0x0324000101890502",
@@ -2358,8 +2561,9 @@
     "ko": "휴지",
     "series": "4",
     "number": 326,
-    "source": "Nintendo Korea card list",
-    "secondary": "휴지"
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/168/e9076e992a1a95131f230e5f49cba232.pdf",
+    "secondary": "휴지",
+    "status": "official-card-number"
   },
   {
     "id": "0x03250001010a0502",
@@ -2367,8 +2571,9 @@
     "ko": "3호",
     "series": "2",
     "number": 199,
-    "source": "Nintendo Korea card list",
-    "secondary": "3호"
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/179/4a30f16b036ab69d09b7c7e2e305ee65.pdf",
+    "secondary": "3호",
+    "status": "official-card-number"
   },
   {
     "id": "0x0326000101390502",
@@ -2376,8 +2581,9 @@
     "ko": "엘레핀",
     "series": "3",
     "number": 246,
-    "source": "Nintendo Korea card list",
-    "secondary": "엘레핀"
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/167/0aa9c4c25c372b5d46b47f2a5384680e.pdf",
+    "secondary": "엘레핀",
+    "status": "official-card-number"
   },
   {
     "id": "0x0327000101c30502",
@@ -2385,8 +2591,9 @@
     "ko": "샐리",
     "series": "4",
     "number": 384,
-    "source": "Nintendo Korea card list",
-    "secondary": "샐리"
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/168/e9076e992a1a95131f230e5f49cba232.pdf",
+    "secondary": "샐리",
+    "status": "official-card-number"
   },
   {
     "id": "0x0328000102eb0502",
@@ -2394,8 +2601,9 @@
     "ko": "파올로",
     "series": "amiibo+",
     "number": 5,
-    "source": "Nintendo Korea card list",
-    "secondary": "파올로"
+    "source": "https://assets.ctfassets.net/sjvy5j5nlcjk/1lyhVKS3vuZa3YhvcKWYcp/1b29ed06dcc1d309203656a32787f0e2/76e0f2416e708aaccf6eb85423ed94fd.pdf",
+    "secondary": "파올로",
+    "status": "official-card-number"
   },
   {
     "id": "0x03290001009d0502",
@@ -2403,8 +2611,9 @@
     "ko": "엑스엘리",
     "series": "1",
     "number": 90,
-    "source": "Nintendo Korea card list",
-    "secondary": "엑스엘리"
+    "source": "https://assets.ctfassets.net/sjvy5j5nlcjk/1lyhVKS3vuZa3YhvcKWYcp/1b29ed06dcc1d309203656a32787f0e2/76e0f2416e708aaccf6eb85423ed94fd.pdf",
+    "secondary": "엑스엘리",
+    "status": "official-card-number"
   },
   {
     "id": "0x032a000103070502",
@@ -2412,8 +2621,9 @@
     "ko": "에끌레르",
     "series": "amiibo+",
     "number": 33,
-    "source": "Nintendo Korea card list",
-    "secondary": "에끌레르"
+    "source": "https://assets.ctfassets.net/sjvy5j5nlcjk/1lyhVKS3vuZa3YhvcKWYcp/1b29ed06dcc1d309203656a32787f0e2/76e0f2416e708aaccf6eb85423ed94fd.pdf",
+    "secondary": "에끌레르",
+    "status": "official-card-number"
   },
   {
     "id": "0x032c000101480502",
@@ -2421,8 +2631,9 @@
     "ko": "맘모",
     "series": "3",
     "number": 261,
-    "source": "Nintendo Korea card list",
-    "secondary": "맘모"
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/167/0aa9c4c25c372b5d46b47f2a5384680e.pdf",
+    "secondary": "맘모",
+    "status": "official-card-number"
   },
   {
     "id": "0x032d000100bc0502",
@@ -2430,8 +2641,9 @@
     "ko": "티나",
     "series": "2",
     "number": 121,
-    "source": "Nintendo Korea card list",
-    "secondary": "티나"
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/179/4a30f16b036ab69d09b7c7e2e305ee65.pdf",
+    "secondary": "티나",
+    "status": "official-card-number"
   },
   {
     "id": "0x032e0101031c0502",
@@ -2439,8 +2651,9 @@
     "ko": "피카",
     "series": "Sanrio",
     "number": 4,
-    "source": "Nintendo Korea card list",
-    "secondary": null
+    "source": "https://assets.ctfassets.net/sjvy5j5nlcjk/1lyhVKS3vuZa3YhvcKWYcp/1b29ed06dcc1d309203656a32787f0e2/76e0f2416e708aaccf6eb85423ed94fd.pdf",
+    "secondary": null,
+    "status": "official-card-number"
   },
   {
     "id": "0x03380001011d0502",
@@ -2448,8 +2661,9 @@
     "ko": "레이니",
     "series": "3",
     "number": 218,
-    "source": "Nintendo Korea card list",
-    "secondary": "레이니"
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/167/0aa9c4c25c372b5d46b47f2a5384680e.pdf",
+    "secondary": "레이니",
+    "status": "official-card-number"
   },
   {
     "id": "0x0339000101b10502",
@@ -2457,8 +2671,9 @@
     "ko": "철컥",
     "series": "4",
     "number": 366,
-    "source": "Nintendo Korea card list",
-    "secondary": "철컥"
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/168/e9076e992a1a95131f230e5f49cba232.pdf",
+    "secondary": "철컥",
+    "status": "official-card-number"
   },
   {
     "id": "0x033a000101cc0502",
@@ -2466,8 +2681,9 @@
     "ko": "구리구리",
     "series": "4",
     "number": 393,
-    "source": "Nintendo Korea card list",
-    "secondary": "구리구리"
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/168/e9076e992a1a95131f230e5f49cba232.pdf",
+    "secondary": "구리구리",
+    "status": "official-card-number"
   },
   {
     "id": "0x033b000100fa0502",
@@ -2475,8 +2691,9 @@
     "ko": "충성",
     "series": "2",
     "number": 183,
-    "source": "Nintendo Korea card list",
-    "secondary": "충성"
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/179/4a30f16b036ab69d09b7c7e2e305ee65.pdf",
+    "secondary": "충성",
+    "status": "official-card-number"
   },
   {
     "id": "0x033c000101000502",
@@ -2484,8 +2701,9 @@
     "ko": "덕",
     "series": "2",
     "number": 189,
-    "source": "Nintendo Korea card list",
-    "secondary": "덕"
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/179/4a30f16b036ab69d09b7c7e2e305ee65.pdf",
+    "secondary": "덕",
+    "status": "official-card-number"
   },
   {
     "id": "0x033d0001013a0502",
@@ -2493,8 +2711,9 @@
     "ko": "샘",
     "series": "3",
     "number": 247,
-    "source": "Nintendo Korea card list",
-    "secondary": "샘"
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/167/0aa9c4c25c372b5d46b47f2a5384680e.pdf",
+    "secondary": "샘",
+    "status": "official-card-number"
   },
   {
     "id": "0x033e000101a20502",
@@ -2502,8 +2721,9 @@
     "ko": "가위",
     "series": "4",
     "number": 351,
-    "source": "Nintendo Korea card list",
-    "secondary": "가위"
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/168/e9076e992a1a95131f230e5f49cba232.pdf",
+    "secondary": "가위",
+    "status": "official-card-number"
   },
   {
     "id": "0x033f0001008f0502",
@@ -2511,8 +2731,9 @@
     "ko": "드리미",
     "series": "1",
     "number": 76,
-    "source": "Nintendo Korea card list",
-    "secondary": "드리미"
+    "source": "https://assets.ctfassets.net/sjvy5j5nlcjk/1lyhVKS3vuZa3YhvcKWYcp/1b29ed06dcc1d309203656a32787f0e2/76e0f2416e708aaccf6eb85423ed94fd.pdf",
+    "secondary": "드리미",
+    "status": "official-card-number"
   },
   {
     "id": "0x03410001030e0502",
@@ -2520,8 +2741,9 @@
     "ko": "텀보",
     "series": "amiibo+",
     "number": 40,
-    "source": "Nintendo Korea card list",
-    "secondary": "텀보"
+    "source": "https://assets.ctfassets.net/sjvy5j5nlcjk/1lyhVKS3vuZa3YhvcKWYcp/1b29ed06dcc1d309203656a32787f0e2/76e0f2416e708aaccf6eb85423ed94fd.pdf",
+    "secondary": "텀보",
+    "status": "official-card-number"
   },
   {
     "id": "0x0342000101280502",
@@ -2529,8 +2751,9 @@
     "ko": "왕서방",
     "series": "3",
     "number": 229,
-    "source": "Nintendo Korea card list",
-    "secondary": "왕서방"
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/167/0aa9c4c25c372b5d46b47f2a5384680e.pdf",
+    "secondary": "왕서방",
+    "status": "official-card-number"
   },
   {
     "id": "0x0343000102ef0502",
@@ -2538,8 +2761,9 @@
     "ko": "스트로",
     "series": "amiibo+",
     "number": 9,
-    "source": "Nintendo Korea card list",
-    "secondary": "스트로"
+    "source": "https://assets.ctfassets.net/sjvy5j5nlcjk/1lyhVKS3vuZa3YhvcKWYcp/1b29ed06dcc1d309203656a32787f0e2/76e0f2416e708aaccf6eb85423ed94fd.pdf",
+    "secondary": "스트로",
+    "status": "official-card-number"
   },
   {
     "id": "0x0344000100c50502",
@@ -2547,8 +2771,9 @@
     "ko": "카일",
     "series": "2",
     "number": 130,
-    "source": "Nintendo Korea card list",
-    "secondary": "카일"
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/179/4a30f16b036ab69d09b7c7e2e305ee65.pdf",
+    "secondary": "카일",
+    "status": "official-card-number"
   },
   {
     "id": "0x03450001005f0502",
@@ -2556,8 +2781,9 @@
     "ko": "에스메랄다",
     "series": "1",
     "number": 28,
-    "source": "Nintendo Korea card list",
-    "secondary": "에스메랄다"
+    "source": "https://assets.ctfassets.net/sjvy5j5nlcjk/1lyhVKS3vuZa3YhvcKWYcp/1b29ed06dcc1d309203656a32787f0e2/76e0f2416e708aaccf6eb85423ed94fd.pdf",
+    "secondary": "에스메랄다",
+    "status": "official-card-number"
   },
   {
     "id": "0x0347000103020502",
@@ -2565,8 +2791,9 @@
     "ko": "개군",
     "series": "amiibo+",
     "number": 28,
-    "source": "Nintendo Korea card list",
-    "secondary": "개군"
+    "source": "https://assets.ctfassets.net/sjvy5j5nlcjk/1lyhVKS3vuZa3YhvcKWYcp/1b29ed06dcc1d309203656a32787f0e2/76e0f2416e708aaccf6eb85423ed94fd.pdf",
+    "secondary": "개군",
+    "status": "official-card-number"
   },
   {
     "id": "0x03480001006b0502",
@@ -2574,8 +2801,9 @@
     "ko": "린다",
     "series": "1",
     "number": 40,
-    "source": "Nintendo Korea card list",
-    "secondary": "린다"
+    "source": "https://assets.ctfassets.net/sjvy5j5nlcjk/1lyhVKS3vuZa3YhvcKWYcp/1b29ed06dcc1d309203656a32787f0e2/76e0f2416e708aaccf6eb85423ed94fd.pdf",
+    "secondary": "린다",
+    "status": "official-card-number"
   },
   {
     "id": "0x03490001018d0502",
@@ -2583,8 +2811,9 @@
     "ko": "투투",
     "series": "4",
     "number": 330,
-    "source": "Nintendo Korea card list",
-    "secondary": "투투"
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/168/e9076e992a1a95131f230e5f49cba232.pdf",
+    "secondary": "투투",
+    "status": "official-card-number"
   },
   {
     "id": "0x034a000101430502",
@@ -2592,8 +2821,9 @@
     "ko": "아이다",
     "series": "3",
     "number": 256,
-    "source": "Nintendo Korea card list",
-    "secondary": "아이다"
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/167/0aa9c4c25c372b5d46b47f2a5384680e.pdf",
+    "secondary": "아이다",
+    "status": "official-card-number"
   },
   {
     "id": "0x034b0001009f0502",
@@ -2601,8 +2831,9 @@
     "ko": "헨리",
     "series": "1",
     "number": 92,
-    "source": "Nintendo Korea card list",
-    "secondary": "헨리"
+    "source": "https://assets.ctfassets.net/sjvy5j5nlcjk/1lyhVKS3vuZa3YhvcKWYcp/1b29ed06dcc1d309203656a32787f0e2/76e0f2416e708aaccf6eb85423ed94fd.pdf",
+    "secondary": "헨리",
+    "status": "official-card-number"
   },
   {
     "id": "0x0356000101350502",
@@ -2610,8 +2841,9 @@
     "ko": "윤이",
     "series": "3",
     "number": 242,
-    "source": "Nintendo Korea card list",
-    "secondary": "윤이"
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/167/0aa9c4c25c372b5d46b47f2a5384680e.pdf",
+    "secondary": "윤이",
+    "status": "official-card-number"
   },
   {
     "id": "0x0357000100eb0502",
@@ -2619,8 +2851,9 @@
     "ko": "순이",
     "series": "2",
     "number": 168,
-    "source": "Nintendo Korea card list",
-    "secondary": "순이"
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/179/4a30f16b036ab69d09b7c7e2e305ee65.pdf",
+    "secondary": "순이",
+    "status": "official-card-number"
   },
   {
     "id": "0x0358000102fa0502",
@@ -2628,8 +2861,9 @@
     "ko": "힘드러",
     "series": "amiibo+",
     "number": 20,
-    "source": "Nintendo Korea card list",
-    "secondary": "힘드러"
+    "source": "https://assets.ctfassets.net/sjvy5j5nlcjk/1lyhVKS3vuZa3YhvcKWYcp/1b29ed06dcc1d309203656a32787f0e2/76e0f2416e708aaccf6eb85423ed94fd.pdf",
+    "secondary": "힘드러",
+    "status": "official-card-number"
   },
   {
     "id": "0x035a000100850502",
@@ -2637,8 +2871,9 @@
     "ko": "빌리",
     "series": "1",
     "number": 66,
-    "source": "Nintendo Korea card list",
-    "secondary": "빌리"
+    "source": "https://assets.ctfassets.net/sjvy5j5nlcjk/1lyhVKS3vuZa3YhvcKWYcp/1b29ed06dcc1d309203656a32787f0e2/76e0f2416e708aaccf6eb85423ed94fd.pdf",
+    "secondary": "빌리",
+    "status": "official-card-number"
   },
   {
     "id": "0x035c000101290502",
@@ -2646,8 +2881,9 @@
     "ko": "벨마",
     "series": "3",
     "number": 230,
-    "source": "Nintendo Korea card list",
-    "secondary": "벨마"
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/167/0aa9c4c25c372b5d46b47f2a5384680e.pdf",
+    "secondary": "벨마",
+    "status": "official-card-number"
   },
   {
     "id": "0x035d000100c90502",
@@ -2655,8 +2891,9 @@
     "ko": "염두리",
     "series": "2",
     "number": 134,
-    "source": "Nintendo Korea card list",
-    "secondary": "염두리"
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/179/4a30f16b036ab69d09b7c7e2e305ee65.pdf",
+    "secondary": "염두리",
+    "status": "official-card-number"
   },
   {
     "id": "0x035e0001018e0502",
@@ -2664,8 +2901,9 @@
     "ko": "바바라",
     "series": "4",
     "number": 331,
-    "source": "Nintendo Korea card list",
-    "secondary": "바바라"
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/168/e9076e992a1a95131f230e5f49cba232.pdf",
+    "secondary": "바바라",
+    "status": "official-card-number"
   },
   {
     "id": "0x0369000100d30502",
@@ -2673,8 +2911,9 @@
     "ko": "앨런",
     "series": "2",
     "number": 144,
-    "source": "Nintendo Korea card list",
-    "secondary": "앨런"
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/179/4a30f16b036ab69d09b7c7e2e305ee65.pdf",
+    "secondary": "앨런",
+    "status": "official-card-number"
   },
   {
     "id": "0x036a0001019d0502",
@@ -2682,8 +2921,9 @@
     "ko": "덤벨",
     "series": "4",
     "number": 346,
-    "source": "Nintendo Korea card list",
-    "secondary": "덤벨"
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/168/e9076e992a1a95131f230e5f49cba232.pdf",
+    "secondary": "덤벨",
+    "status": "official-card-number"
   },
   {
     "id": "0x036b0001018b0502",
@@ -2691,8 +2931,9 @@
     "ko": "만복이",
     "series": "4",
     "number": 328,
-    "source": "Nintendo Korea card list",
-    "secondary": "만복이"
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/168/e9076e992a1a95131f230e5f49cba232.pdf",
+    "secondary": "만복이",
+    "status": "official-card-number"
   },
   {
     "id": "0x036d000103040502",
@@ -2700,8 +2941,9 @@
     "ko": "머슬",
     "series": "amiibo+",
     "number": 30,
-    "source": "Nintendo Korea card list",
-    "secondary": "머슬"
+    "source": "https://assets.ctfassets.net/sjvy5j5nlcjk/1lyhVKS3vuZa3YhvcKWYcp/1b29ed06dcc1d309203656a32787f0e2/76e0f2416e708aaccf6eb85423ed94fd.pdf",
+    "secondary": "머슬",
+    "status": "official-card-number"
   },
   {
     "id": "0x036e000102fb0502",
@@ -2709,8 +2951,9 @@
     "ko": "보이드",
     "series": "amiibo+",
     "number": 21,
-    "source": "Nintendo Korea card list",
-    "secondary": "보이드"
+    "source": "https://assets.ctfassets.net/sjvy5j5nlcjk/1lyhVKS3vuZa3YhvcKWYcp/1b29ed06dcc1d309203656a32787f0e2/76e0f2416e708aaccf6eb85423ed94fd.pdf",
+    "secondary": "보이드",
+    "status": "official-card-number"
   },
   {
     "id": "0x03700001015d0502",
@@ -2718,8 +2961,9 @@
     "ko": "줌마",
     "series": "3",
     "number": 282,
-    "source": "Nintendo Korea card list",
-    "secondary": "줌마"
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/167/0aa9c4c25c372b5d46b47f2a5384680e.pdf",
+    "secondary": "줌마",
+    "status": "official-card-number"
   },
   {
     "id": "0x03710001005c0502",
@@ -2727,8 +2971,9 @@
     "ko": "우락",
     "series": "1",
     "number": 25,
-    "source": "Nintendo Korea card list",
-    "secondary": "우락"
+    "source": "https://assets.ctfassets.net/sjvy5j5nlcjk/1lyhVKS3vuZa3YhvcKWYcp/1b29ed06dcc1d309203656a32787f0e2/76e0f2416e708aaccf6eb85423ed94fd.pdf",
+    "secondary": "우락",
+    "status": "official-card-number"
   },
   {
     "id": "0x03720001010b0502",
@@ -2736,8 +2981,9 @@
     "ko": "4호",
     "series": "2",
     "number": 200,
-    "source": "Nintendo Korea card list",
-    "secondary": "4호"
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/179/4a30f16b036ab69d09b7c7e2e305ee65.pdf",
+    "secondary": "4호",
+    "status": "official-card-number"
   },
   {
     "id": "0x0373000101340502",
@@ -2745,8 +2991,9 @@
     "ko": "스나일",
     "series": "3",
     "number": 241,
-    "source": "Nintendo Korea card list",
-    "secondary": "스나일"
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/167/0aa9c4c25c372b5d46b47f2a5384680e.pdf",
+    "secondary": "스나일",
+    "status": "official-card-number"
   },
   {
     "id": "0x0374010103190502",
@@ -2754,8 +3001,9 @@
     "ko": "릴라",
     "series": "Sanrio",
     "number": 1,
-    "source": "Nintendo Korea card list",
-    "secondary": null
+    "source": "https://assets.ctfassets.net/sjvy5j5nlcjk/1lyhVKS3vuZa3YhvcKWYcp/1b29ed06dcc1d309203656a32787f0e2/76e0f2416e708aaccf6eb85423ed94fd.pdf",
+    "secondary": null,
+    "status": "official-card-number"
   },
   {
     "id": "0x037e000101560502",
@@ -2763,8 +3011,9 @@
     "ko": "햄스틴",
     "series": "3",
     "number": 275,
-    "source": "Nintendo Korea card list",
-    "secondary": "햄스틴"
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/167/0aa9c4c25c372b5d46b47f2a5384680e.pdf",
+    "secondary": "햄스틴",
+    "status": "official-card-number"
   },
   {
     "id": "0x037f000101aa0502",
@@ -2772,8 +3021,9 @@
     "ko": "애플",
     "series": "4",
     "number": 359,
-    "source": "Nintendo Korea card list",
-    "secondary": "애플"
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/168/e9076e992a1a95131f230e5f49cba232.pdf",
+    "secondary": "애플",
+    "status": "official-card-number"
   },
   {
     "id": "0x0380000101870502",
@@ -2781,8 +3031,9 @@
     "ko": "글라햄",
     "series": "4",
     "number": 324,
-    "source": "Nintendo Korea card list",
-    "secondary": "글라햄"
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/168/e9076e992a1a95131f230e5f49cba232.pdf",
+    "secondary": "글라햄",
+    "status": "official-card-number"
   },
   {
     "id": "0x0381000100d50502",
@@ -2790,8 +3041,9 @@
     "ko": "지미",
     "series": "2",
     "number": 146,
-    "source": "Nintendo Korea card list",
-    "secondary": "지미"
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/179/4a30f16b036ab69d09b7c7e2e305ee65.pdf",
+    "secondary": "지미",
+    "status": "official-card-number"
   },
   {
     "id": "0x03820001016b0502",
@@ -2799,8 +3051,9 @@
     "ko": "샨티",
     "series": "3",
     "number": 296,
-    "source": "Nintendo Korea card list",
-    "secondary": "샨티"
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/167/0aa9c4c25c372b5d46b47f2a5384680e.pdf",
+    "secondary": "샨티",
+    "status": "official-card-number"
   },
   {
     "id": "0x03830001009b0502",
@@ -2808,8 +3061,9 @@
     "ko": "햄둥",
     "series": "1",
     "number": 88,
-    "source": "Nintendo Korea card list",
-    "secondary": "햄둥"
+    "source": "https://assets.ctfassets.net/sjvy5j5nlcjk/1lyhVKS3vuZa3YhvcKWYcp/1b29ed06dcc1d309203656a32787f0e2/76e0f2416e708aaccf6eb85423ed94fd.pdf",
+    "secondary": "햄둥",
+    "status": "official-card-number"
   },
   {
     "id": "0x0384000100860502",
@@ -2817,8 +3071,9 @@
     "ko": "뽀야미",
     "series": "1",
     "number": 67,
-    "source": "Nintendo Korea card list",
-    "secondary": "뽀야미"
+    "source": "https://assets.ctfassets.net/sjvy5j5nlcjk/1lyhVKS3vuZa3YhvcKWYcp/1b29ed06dcc1d309203656a32787f0e2/76e0f2416e708aaccf6eb85423ed94fd.pdf",
+    "secondary": "뽀야미",
+    "status": "official-card-number"
   },
   {
     "id": "0x0385000101060502",
@@ -2826,8 +3081,9 @@
     "ko": "햄쥐",
     "series": "2",
     "number": 195,
-    "source": "Nintendo Korea card list",
-    "secondary": "햄쥐"
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/179/4a30f16b036ab69d09b7c7e2e305ee65.pdf",
+    "secondary": "햄쥐",
+    "status": "official-card-number"
   },
   {
     "id": "0x0390000101850502",
@@ -2835,8 +3091,9 @@
     "ko": "곤잘레스",
     "series": "4",
     "number": 322,
-    "source": "Nintendo Korea card list",
-    "secondary": "곤잘레스"
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/168/e9076e992a1a95131f230e5f49cba232.pdf",
+    "secondary": "곤잘레스",
+    "status": "official-card-number"
   },
   {
     "id": "0x0392000101270502",
@@ -2844,8 +3101,9 @@
     "ko": "차코",
     "series": "3",
     "number": 228,
-    "source": "Nintendo Korea card list",
-    "secondary": "차코"
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/167/0aa9c4c25c372b5d46b47f2a5384680e.pdf",
+    "secondary": "차코",
+    "status": "official-card-number"
   },
   {
     "id": "0x0393000100a00502",
@@ -2853,8 +3111,9 @@
     "ko": "베티",
     "series": "1",
     "number": 93,
-    "source": "Nintendo Korea card list",
-    "secondary": "베티"
+    "source": "https://assets.ctfassets.net/sjvy5j5nlcjk/1lyhVKS3vuZa3YhvcKWYcp/1b29ed06dcc1d309203656a32787f0e2/76e0f2416e708aaccf6eb85423ed94fd.pdf",
+    "secondary": "베티",
+    "status": "official-card-number"
   },
   {
     "id": "0x0394000100890502",
@@ -2862,8 +3121,9 @@
     "ko": "가브리엘",
     "series": "1",
     "number": 70,
-    "source": "Nintendo Korea card list",
-    "secondary": "가브리엘"
+    "source": "https://assets.ctfassets.net/sjvy5j5nlcjk/1lyhVKS3vuZa3YhvcKWYcp/1b29ed06dcc1d309203656a32787f0e2/76e0f2416e708aaccf6eb85423ed94fd.pdf",
+    "secondary": "가브리엘",
+    "status": "official-card-number"
   },
   {
     "id": "0x0395000102fc0502",
@@ -2871,8 +3131,9 @@
     "ko": "비티",
     "series": "amiibo+",
     "number": 22,
-    "source": "Nintendo Korea card list",
-    "secondary": "비티"
+    "source": "https://assets.ctfassets.net/sjvy5j5nlcjk/1lyhVKS3vuZa3YhvcKWYcp/1b29ed06dcc1d309203656a32787f0e2/76e0f2416e708aaccf6eb85423ed94fd.pdf",
+    "secondary": "비티",
+    "status": "official-card-number"
   },
   {
     "id": "0x0398000100bf0502",
@@ -2880,8 +3141,9 @@
     "ko": "올리버",
     "series": "2",
     "number": 124,
-    "source": "Nintendo Korea card list",
-    "secondary": "올리버"
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/179/4a30f16b036ab69d09b7c7e2e305ee65.pdf",
+    "secondary": "올리버",
+    "status": "official-card-number"
   },
   {
     "id": "0x0399000101c20502",
@@ -2889,8 +3151,9 @@
     "ko": "데이빗",
     "series": "4",
     "number": 383,
-    "source": "Nintendo Korea card list",
-    "secondary": "데이빗"
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/168/e9076e992a1a95131f230e5f49cba232.pdf",
+    "secondary": "데이빗",
+    "status": "official-card-number"
   },
   {
     "id": "0x03a40001014f0502",
@@ -2898,8 +3161,9 @@
     "ko": "바야시코프",
     "series": "3",
     "number": 268,
-    "source": "Nintendo Korea card list",
-    "secondary": "바야시코프"
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/167/0aa9c4c25c372b5d46b47f2a5384680e.pdf",
+    "secondary": "바야시코프",
+    "status": "official-card-number"
   },
   {
     "id": "0x03a50001015b0502",
@@ -2907,8 +3171,9 @@
     "ko": "센트엘로",
     "series": "3",
     "number": 280,
-    "source": "Nintendo Korea card list",
-    "secondary": "센트엘로"
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/167/0aa9c4c25c372b5d46b47f2a5384680e.pdf",
+    "secondary": "센트엘로",
+    "status": "official-card-number"
   },
   {
     "id": "0x03a6000100c80502",
@@ -2916,8 +3181,9 @@
     "ko": "사반나",
     "series": "2",
     "number": 133,
-    "source": "Nintendo Korea card list",
-    "secondary": "사반나"
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/179/4a30f16b036ab69d09b7c7e2e305ee65.pdf",
+    "secondary": "사반나",
+    "status": "official-card-number"
   },
   {
     "id": "0x03a7000101a10502",
@@ -2925,8 +3191,9 @@
     "ko": "샤브렌",
     "series": "4",
     "number": 350,
-    "source": "Nintendo Korea card list",
-    "secondary": "샤브렌"
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/168/e9076e992a1a95131f230e5f49cba232.pdf",
+    "secondary": "샤브렌",
+    "status": "official-card-number"
   },
   {
     "id": "0x03a9000100710502",
@@ -2934,8 +3201,9 @@
     "ko": "카로틴",
     "series": "1",
     "number": 46,
-    "source": "Nintendo Korea card list",
-    "secondary": "카로틴"
+    "source": "https://assets.ctfassets.net/sjvy5j5nlcjk/1lyhVKS3vuZa3YhvcKWYcp/1b29ed06dcc1d309203656a32787f0e2/76e0f2416e708aaccf6eb85423ed94fd.pdf",
+    "secondary": "카로틴",
+    "status": "official-card-number"
   },
   {
     "id": "0x03aa000100e60502",
@@ -2943,8 +3211,9 @@
     "ko": "꺼벙",
     "series": "2",
     "number": 163,
-    "source": "Nintendo Korea card list",
-    "secondary": "꺼벙"
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/179/4a30f16b036ab69d09b7c7e2e305ee65.pdf",
+    "secondary": "꺼벙",
+    "status": "official-card-number"
   },
   {
     "id": "0x03ab000103160502",
@@ -2952,8 +3221,9 @@
     "ko": "아이소토프",
     "series": "amiibo+",
     "number": 48,
-    "source": "Nintendo Korea card list",
-    "secondary": "아이소토프"
+    "source": "https://assets.ctfassets.net/sjvy5j5nlcjk/1lyhVKS3vuZa3YhvcKWYcp/1b29ed06dcc1d309203656a32787f0e2/76e0f2416e708aaccf6eb85423ed94fd.pdf",
+    "secondary": "아이소토프",
+    "status": "official-card-number"
   },
   {
     "id": "0x03ac000101880502",
@@ -2961,8 +3231,9 @@
     "ko": "말자",
     "series": "4",
     "number": 325,
-    "source": "Nintendo Korea card list",
-    "secondary": "말자"
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/168/e9076e992a1a95131f230e5f49cba232.pdf",
+    "secondary": "말자",
+    "status": "official-card-number"
   },
   {
     "id": "0x03ad000101b20502",
@@ -2970,8 +3241,9 @@
     "ko": "실부플레",
     "series": "4",
     "number": 367,
-    "source": "Nintendo Korea card list",
-    "secondary": "실부플레"
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/168/e9076e992a1a95131f230e5f49cba232.pdf",
+    "secondary": "실부플레",
+    "status": "official-card-number"
   },
   {
     "id": "0x03ae000100870502",
@@ -2979,8 +3251,9 @@
     "ko": "마철이",
     "series": "1",
     "number": 68,
-    "source": "Nintendo Korea card list",
-    "secondary": "마철이"
+    "source": "https://assets.ctfassets.net/sjvy5j5nlcjk/1lyhVKS3vuZa3YhvcKWYcp/1b29ed06dcc1d309203656a32787f0e2/76e0f2416e708aaccf6eb85423ed94fd.pdf",
+    "secondary": "마철이",
+    "status": "official-card-number"
   },
   {
     "id": "0x03af0001012c0502",
@@ -2988,8 +3261,9 @@
     "ko": "안소니",
     "series": "3",
     "number": 233,
-    "source": "Nintendo Korea card list",
-    "secondary": "안소니"
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/167/0aa9c4c25c372b5d46b47f2a5384680e.pdf",
+    "secondary": "안소니",
+    "status": "official-card-number"
   },
   {
     "id": "0x03b0000101a90502",
@@ -2997,8 +3271,9 @@
     "ko": "마사마",
     "series": "4",
     "number": 358,
-    "source": "Nintendo Korea card list",
-    "secondary": "마사마"
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/168/e9076e992a1a95131f230e5f49cba232.pdf",
+    "secondary": "마사마",
+    "status": "official-card-number"
   },
   {
     "id": "0x03b1000100f00502",
@@ -3006,8 +3281,9 @@
     "ko": "유니오",
     "series": "2",
     "number": 173,
-    "source": "Nintendo Korea card list",
-    "secondary": "유니오"
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/179/4a30f16b036ab69d09b7c7e2e305ee65.pdf",
+    "secondary": "유니오",
+    "status": "official-card-number"
   },
   {
     "id": "0x03bc0001008a0502",
@@ -3015,8 +3291,9 @@
     "ko": "유카리",
     "series": "1",
     "number": 71,
-    "source": "Nintendo Korea card list",
-    "secondary": "유카리"
+    "source": "https://assets.ctfassets.net/sjvy5j5nlcjk/1lyhVKS3vuZa3YhvcKWYcp/1b29ed06dcc1d309203656a32787f0e2/76e0f2416e708aaccf6eb85423ed94fd.pdf",
+    "secondary": "유카리",
+    "status": "official-card-number"
   },
   {
     "id": "0x03bd000100f90502",
@@ -3024,8 +3301,9 @@
     "ko": "멜버른",
     "series": "2",
     "number": 182,
-    "source": "Nintendo Korea card list",
-    "secondary": "멜버른"
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/179/4a30f16b036ab69d09b7c7e2e305ee65.pdf",
+    "secondary": "멜버른",
+    "status": "official-card-number"
   },
   {
     "id": "0x03be000101980502",
@@ -3033,8 +3311,9 @@
     "ko": "아델레이드",
     "series": "4",
     "number": 341,
-    "source": "Nintendo Korea card list",
-    "secondary": "아델레이드"
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/168/e9076e992a1a95131f230e5f49cba232.pdf",
+    "secondary": "아델레이드",
+    "status": "official-card-number"
   },
   {
     "id": "0x03bf000101bc0502",
@@ -3042,8 +3321,9 @@
     "ko": "시드니",
     "series": "4",
     "number": 377,
-    "source": "Nintendo Korea card list",
-    "secondary": "시드니"
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/168/e9076e992a1a95131f230e5f49cba232.pdf",
+    "secondary": "시드니",
+    "status": "official-card-number"
   },
   {
     "id": "0x03c0000103100502",
@@ -3051,8 +3331,9 @@
     "ko": "근성",
     "series": "amiibo+",
     "number": 42,
-    "source": "Nintendo Korea card list",
-    "secondary": "근성"
+    "source": "https://assets.ctfassets.net/sjvy5j5nlcjk/1lyhVKS3vuZa3YhvcKWYcp/1b29ed06dcc1d309203656a32787f0e2/76e0f2416e708aaccf6eb85423ed94fd.pdf",
+    "secondary": "근성",
+    "status": "official-card-number"
   },
   {
     "id": "0x03c1000100bb0502",
@@ -3060,8 +3341,9 @@
     "ko": "동동이",
     "series": "2",
     "number": 120,
-    "source": "Nintendo Korea card list",
-    "secondary": "동동이"
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/179/4a30f16b036ab69d09b7c7e2e305ee65.pdf",
+    "secondary": "동동이",
+    "status": "official-card-number"
   },
   {
     "id": "0x03c40001012b0502",
@@ -3069,8 +3351,9 @@
     "ko": "캔버라",
     "series": "3",
     "number": 232,
-    "source": "Nintendo Korea card list",
-    "secondary": "캔버라"
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/167/0aa9c4c25c372b5d46b47f2a5384680e.pdf",
+    "secondary": "캔버라",
+    "status": "official-card-number"
   },
   {
     "id": "0x03c50001015c0502",
@@ -3078,8 +3361,9 @@
     "ko": "오즈먼드",
     "series": "3",
     "number": 281,
-    "source": "Nintendo Korea card list",
-    "secondary": "오즈먼드"
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/167/0aa9c4c25c372b5d46b47f2a5384680e.pdf",
+    "secondary": "오즈먼드",
+    "status": "official-card-number"
   },
   {
     "id": "0x03c6000100930502",
@@ -3087,8 +3371,9 @@
     "ko": "코알",
     "series": "1",
     "number": 80,
-    "source": "Nintendo Korea card list",
-    "secondary": "코알"
+    "source": "https://assets.ctfassets.net/sjvy5j5nlcjk/1lyhVKS3vuZa3YhvcKWYcp/1b29ed06dcc1d309203656a32787f0e2/76e0f2416e708aaccf6eb85423ed94fd.pdf",
+    "secondary": "코알",
+    "status": "official-card-number"
   },
   {
     "id": "0x03d1000100c20502",
@@ -3096,8 +3381,9 @@
     "ko": "애플리케",
     "series": "2",
     "number": 127,
-    "source": "Nintendo Korea card list",
-    "secondary": "애플리케"
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/179/4a30f16b036ab69d09b7c7e2e305ee65.pdf",
+    "secondary": "애플리케",
+    "status": "official-card-number"
   },
   {
     "id": "0x03d2000100e50502",
@@ -3105,8 +3391,9 @@
     "ko": "안젤라",
     "series": "2",
     "number": 162,
-    "source": "Nintendo Korea card list",
-    "secondary": "안젤라"
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/179/4a30f16b036ab69d09b7c7e2e305ee65.pdf",
+    "secondary": "안젤라",
+    "status": "official-card-number"
   },
   {
     "id": "0x03d3000102f30502",
@@ -3114,8 +3401,9 @@
     "ko": "마미",
     "series": "amiibo+",
     "number": 13,
-    "source": "Nintendo Korea card list",
-    "secondary": "마미"
+    "source": "https://assets.ctfassets.net/sjvy5j5nlcjk/1lyhVKS3vuZa3YhvcKWYcp/1b29ed06dcc1d309203656a32787f0e2/76e0f2416e708aaccf6eb85423ed94fd.pdf",
+    "secondary": "마미",
+    "status": "official-card-number"
   },
   {
     "id": "0x03d6000101570502",
@@ -3123,8 +3411,9 @@
     "ko": "펑키맘",
     "series": "3",
     "number": 276,
-    "source": "Nintendo Korea card list",
-    "secondary": "펑키맘"
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/167/0aa9c4c25c372b5d46b47f2a5384680e.pdf",
+    "secondary": "펑키맘",
+    "status": "official-card-number"
   },
   {
     "id": "0x03d7000101b40502",
@@ -3132,8 +3421,9 @@
     "ko": "실비아",
     "series": "4",
     "number": 369,
-    "source": "Nintendo Korea card list",
-    "secondary": "실비아"
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/168/e9076e992a1a95131f230e5f49cba232.pdf",
+    "secondary": "실비아",
+    "status": "official-card-number"
   },
   {
     "id": "0x03d9000101a50502",
@@ -3141,8 +3431,9 @@
     "ko": "관록",
     "series": "4",
     "number": 354,
-    "source": "Nintendo Korea card list",
-    "secondary": "관록"
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/168/e9076e992a1a95131f230e5f49cba232.pdf",
+    "secondary": "관록",
+    "status": "official-card-number"
   },
   {
     "id": "0x03da000101510502",
@@ -3150,8 +3441,9 @@
     "ko": "마이크",
     "series": "3",
     "number": 270,
-    "source": "Nintendo Korea card list",
-    "secondary": "마이크"
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/167/0aa9c4c25c372b5d46b47f2a5384680e.pdf",
+    "secondary": "마이크",
+    "status": "official-card-number"
   },
   {
     "id": "0x03db0001006d0502",
@@ -3159,8 +3451,9 @@
     "ko": "마리아",
     "series": "1",
     "number": 42,
-    "source": "Nintendo Korea card list",
-    "secondary": "마리아"
+    "source": "https://assets.ctfassets.net/sjvy5j5nlcjk/1lyhVKS3vuZa3YhvcKWYcp/1b29ed06dcc1d309203656a32787f0e2/76e0f2416e708aaccf6eb85423ed94fd.pdf",
+    "secondary": "마리아",
+    "status": "official-card-number"
   },
   {
     "id": "0x03e6000100ec0502",
@@ -3168,8 +3461,9 @@
     "ko": "선글",
     "series": "2",
     "number": 169,
-    "source": "Nintendo Korea card list",
-    "secondary": "선글"
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/179/4a30f16b036ab69d09b7c7e2e305ee65.pdf",
+    "secondary": "선글",
+    "status": "official-card-number"
   },
   {
     "id": "0x03e70001012a0502",
@@ -3177,8 +3471,9 @@
     "ko": "킹",
     "series": "3",
     "number": 231,
-    "source": "Nintendo Korea card list",
-    "secondary": "킹"
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/167/0aa9c4c25c372b5d46b47f2a5384680e.pdf",
+    "secondary": "킹",
+    "status": "official-card-number"
   },
   {
     "id": "0x03e8000102f50502",
@@ -3186,8 +3481,9 @@
     "ko": "렉스",
     "series": "amiibo+",
     "number": 15,
-    "source": "Nintendo Korea card list",
-    "secondary": "렉스"
+    "source": "https://assets.ctfassets.net/sjvy5j5nlcjk/1lyhVKS3vuZa3YhvcKWYcp/1b29ed06dcc1d309203656a32787f0e2/76e0f2416e708aaccf6eb85423ed94fd.pdf",
+    "secondary": "렉스",
+    "status": "official-card-number"
   },
   {
     "id": "0x03ea0001030b0502",
@@ -3195,8 +3491,9 @@
     "ko": "티처",
     "series": "amiibo+",
     "number": 37,
-    "source": "Nintendo Korea card list",
-    "secondary": "티처"
+    "source": "https://assets.ctfassets.net/sjvy5j5nlcjk/1lyhVKS3vuZa3YhvcKWYcp/1b29ed06dcc1d309203656a32787f0e2/76e0f2416e708aaccf6eb85423ed94fd.pdf",
+    "secondary": "티처",
+    "status": "official-card-number"
   },
   {
     "id": "0x03ec000101830502",
@@ -3204,8 +3501,9 @@
     "ko": "릭",
     "series": "4",
     "number": 320,
-    "source": "Nintendo Korea card list",
-    "secondary": "릭"
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/168/e9076e992a1a95131f230e5f49cba232.pdf",
+    "secondary": "릭",
+    "status": "official-card-number"
   },
   {
     "id": "0x03ed000101a30502",
@@ -3213,8 +3511,9 @@
     "ko": "아더",
     "series": "4",
     "number": 352,
-    "source": "Nintendo Korea card list",
-    "secondary": "아더"
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/168/e9076e992a1a95131f230e5f49cba232.pdf",
+    "secondary": "아더",
+    "status": "official-card-number"
   },
   {
     "id": "0x03ee0001008b0502",
@@ -3222,8 +3521,9 @@
     "ko": "라이오넬",
     "series": "1",
     "number": 72,
-    "source": "Nintendo Korea card list",
-    "secondary": "라이오넬"
+    "source": "https://assets.ctfassets.net/sjvy5j5nlcjk/1lyhVKS3vuZa3YhvcKWYcp/1b29ed06dcc1d309203656a32787f0e2/76e0f2416e708aaccf6eb85423ed94fd.pdf",
+    "secondary": "라이오넬",
+    "status": "official-card-number"
   },
   {
     "id": "0x03fa000100d00502",
@@ -3231,8 +3531,9 @@
     "ko": "키키",
     "series": "2",
     "number": 141,
-    "source": "Nintendo Korea card list",
-    "secondary": "키키"
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/179/4a30f16b036ab69d09b7c7e2e305ee65.pdf",
+    "secondary": "키키",
+    "status": "official-card-number"
   },
   {
     "id": "0x03fb000101cf0502",
@@ -3240,8 +3541,9 @@
     "ko": "시몬",
     "series": "4",
     "number": 396,
-    "source": "Nintendo Korea card list",
-    "secondary": "시몬"
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/168/e9076e992a1a95131f230e5f49cba232.pdf",
+    "secondary": "시몬",
+    "status": "official-card-number"
   },
   {
     "id": "0x03fc000101470502",
@@ -3249,8 +3551,9 @@
     "ko": "에이프릴",
     "series": "3",
     "number": 260,
-    "source": "Nintendo Korea card list",
-    "secondary": "에이프릴"
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/167/0aa9c4c25c372b5d46b47f2a5384680e.pdf",
+    "secondary": "에이프릴",
+    "status": "official-card-number"
   },
   {
     "id": "0x03fd000101580502",
@@ -3258,8 +3561,9 @@
     "ko": "몽티",
     "series": "3",
     "number": 277,
-    "source": "Nintendo Korea card list",
-    "secondary": "몽티"
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/167/0aa9c4c25c372b5d46b47f2a5384680e.pdf",
+    "secondary": "몽티",
+    "status": "official-card-number"
   },
   {
     "id": "0x03fe000101a40502",
@@ -3267,8 +3571,9 @@
     "ko": "몽자",
     "series": "4",
     "number": 353,
-    "source": "Nintendo Korea card list",
-    "secondary": "몽자"
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/168/e9076e992a1a95131f230e5f49cba232.pdf",
+    "secondary": "몽자",
+    "status": "official-card-number"
   },
   {
     "id": "0x03ff000100f40502",
@@ -3276,8 +3581,9 @@
     "ko": "원승",
     "series": "2",
     "number": 177,
-    "source": "Nintendo Korea card list",
-    "secondary": "원승"
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/179/4a30f16b036ab69d09b7c7e2e305ee65.pdf",
+    "secondary": "원승",
+    "status": "official-card-number"
   },
   {
     "id": "0x04000001006f0502",
@@ -3285,8 +3591,9 @@
     "ko": "젤리",
     "series": "1",
     "number": 44,
-    "source": "Nintendo Korea card list",
-    "secondary": "젤리"
+    "source": "https://assets.ctfassets.net/sjvy5j5nlcjk/1lyhVKS3vuZa3YhvcKWYcp/1b29ed06dcc1d309203656a32787f0e2/76e0f2416e708aaccf6eb85423ed94fd.pdf",
+    "secondary": "젤리",
+    "status": "official-card-number"
   },
   {
     "id": "0x0401000100660502",
@@ -3294,8 +3601,9 @@
     "ko": "델리",
     "series": "1",
     "number": 35,
-    "source": "Nintendo Korea card list",
-    "secondary": "델리"
+    "source": "https://assets.ctfassets.net/sjvy5j5nlcjk/1lyhVKS3vuZa3YhvcKWYcp/1b29ed06dcc1d309203656a32787f0e2/76e0f2416e708aaccf6eb85423ed94fd.pdf",
+    "secondary": "델리",
+    "status": "official-card-number"
   },
   {
     "id": "0x040c000101590502",
@@ -3303,8 +3611,9 @@
     "ko": "티미",
     "series": "3",
     "number": 278,
-    "source": "Nintendo Korea card list",
-    "secondary": "티미"
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/167/0aa9c4c25c372b5d46b47f2a5384680e.pdf",
+    "secondary": "티미",
+    "status": "official-card-number"
   },
   {
     "id": "0x040d000100780502",
@@ -3312,8 +3621,9 @@
     "ko": "단무지",
     "series": "1",
     "number": 53,
-    "source": "Nintendo Korea card list",
-    "secondary": "단무지"
+    "source": "https://assets.ctfassets.net/sjvy5j5nlcjk/1lyhVKS3vuZa3YhvcKWYcp/1b29ed06dcc1d309203656a32787f0e2/76e0f2416e708aaccf6eb85423ed94fd.pdf",
+    "secondary": "단무지",
+    "status": "official-card-number"
   },
   {
     "id": "0x040e000100880502",
@@ -3321,8 +3631,9 @@
     "ko": "이자벨",
     "series": "1",
     "number": 69,
-    "source": "Nintendo Korea card list",
-    "secondary": "이자벨"
+    "source": "https://assets.ctfassets.net/sjvy5j5nlcjk/1lyhVKS3vuZa3YhvcKWYcp/1b29ed06dcc1d309203656a32787f0e2/76e0f2416e708aaccf6eb85423ed94fd.pdf",
+    "secondary": "이자벨",
+    "status": "official-card-number"
   },
   {
     "id": "0x040f000101500502",
@@ -3330,8 +3641,9 @@
     "ko": "사라",
     "series": "3",
     "number": 269,
-    "source": "Nintendo Korea card list",
-    "secondary": "사라"
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/167/0aa9c4c25c372b5d46b47f2a5384680e.pdf",
+    "secondary": "사라",
+    "status": "official-card-number"
   },
   {
     "id": "0x04100001007f0502",
@@ -3339,8 +3651,9 @@
     "ko": "피스",
     "series": "1",
     "number": 60,
-    "source": "Nintendo Korea card list",
-    "secondary": "피스"
+    "source": "https://assets.ctfassets.net/sjvy5j5nlcjk/1lyhVKS3vuZa3YhvcKWYcp/1b29ed06dcc1d309203656a32787f0e2/76e0f2416e708aaccf6eb85423ed94fd.pdf",
+    "secondary": "피스",
+    "status": "official-card-number"
   },
   {
     "id": "0x0411000101ab0502",
@@ -3348,8 +3661,9 @@
     "ko": "쟝",
     "series": "4",
     "number": 360,
-    "source": "Nintendo Korea card list",
-    "secondary": "쟝"
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/168/e9076e992a1a95131f230e5f49cba232.pdf",
+    "secondary": "쟝",
+    "status": "official-card-number"
   },
   {
     "id": "0x04140001030a0502",
@@ -3357,8 +3671,9 @@
     "ko": "사탕",
     "series": "amiibo+",
     "number": 36,
-    "source": "Nintendo Korea card list",
-    "secondary": "사탕"
+    "source": "https://assets.ctfassets.net/sjvy5j5nlcjk/1lyhVKS3vuZa3YhvcKWYcp/1b29ed06dcc1d309203656a32787f0e2/76e0f2416e708aaccf6eb85423ed94fd.pdf",
+    "secondary": "사탕",
+    "status": "official-card-number"
   },
   {
     "id": "0x0415000101bb0502",
@@ -3366,8 +3681,9 @@
     "ko": "조르쥐",
     "series": "4",
     "number": 376,
-    "source": "Nintendo Korea card list",
-    "secondary": "조르쥐"
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/168/e9076e992a1a95131f230e5f49cba232.pdf",
+    "secondary": "조르쥐",
+    "status": "official-card-number"
   },
   {
     "id": "0x0416000100fb0502",
@@ -3375,8 +3691,9 @@
     "ko": "라자냐",
     "series": "2",
     "number": 184,
-    "source": "Nintendo Korea card list",
-    "secondary": "라자냐"
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/179/4a30f16b036ab69d09b7c7e2e305ee65.pdf",
+    "secondary": "라자냐",
+    "status": "official-card-number"
   },
   {
     "id": "0x0418000100d80502",
@@ -3384,8 +3701,9 @@
     "ko": "브로콜리",
     "series": "2",
     "number": 149,
-    "source": "Nintendo Korea card list",
-    "secondary": "브로콜리"
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/179/4a30f16b036ab69d09b7c7e2e305ee65.pdf",
+    "secondary": "브로콜리",
+    "status": "official-card-number"
   },
   {
     "id": "0x041a000100e00502",
@@ -3393,8 +3711,9 @@
     "ko": "핑",
     "series": "2",
     "number": 157,
-    "source": "Nintendo Korea card list",
-    "secondary": "핑"
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/179/4a30f16b036ab69d09b7c7e2e305ee65.pdf",
+    "secondary": "핑",
+    "status": "official-card-number"
   },
   {
     "id": "0x041b000100f10502",
@@ -3402,8 +3721,9 @@
     "ko": "마르카",
     "series": "2",
     "number": 174,
-    "source": "Nintendo Korea card list",
-    "secondary": "마르카"
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/179/4a30f16b036ab69d09b7c7e2e305ee65.pdf",
+    "secondary": "마르카",
+    "status": "official-card-number"
   },
   {
     "id": "0x041c000101410502",
@@ -3411,8 +3731,9 @@
     "ko": "복자",
     "series": "3",
     "number": 254,
-    "source": "Nintendo Korea card list",
-    "secondary": "복자"
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/167/0aa9c4c25c372b5d46b47f2a5384680e.pdf",
+    "secondary": "복자",
+    "status": "official-card-number"
   },
   {
     "id": "0x041d0001018a0502",
@@ -3420,8 +3741,9 @@
     "ko": "찍순이",
     "series": "4",
     "number": 327,
-    "source": "Nintendo Korea card list",
-    "secondary": "찍순이"
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/168/e9076e992a1a95131f230e5f49cba232.pdf",
+    "secondary": "찍순이",
+    "status": "official-card-number"
   },
   {
     "id": "0x041e0001015f0502",
@@ -3429,8 +3751,9 @@
     "ko": "치즈",
     "series": "3",
     "number": 284,
-    "source": "Nintendo Korea card list",
-    "secondary": "치즈"
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/167/0aa9c4c25c372b5d46b47f2a5384680e.pdf",
+    "secondary": "치즈",
+    "status": "official-card-number"
   },
   {
     "id": "0x0429000100700502",
@@ -3438,8 +3761,9 @@
     "ko": "문복",
     "series": "1",
     "number": 45,
-    "source": "Nintendo Korea card list",
-    "secondary": "문복"
+    "source": "https://assets.ctfassets.net/sjvy5j5nlcjk/1lyhVKS3vuZa3YhvcKWYcp/1b29ed06dcc1d309203656a32787f0e2/76e0f2416e708aaccf6eb85423ed94fd.pdf",
+    "secondary": "문복",
+    "status": "official-card-number"
   },
   {
     "id": "0x042a0001012d0502",
@@ -3447,8 +3771,9 @@
     "ko": "문리나",
     "series": "3",
     "number": 234,
-    "source": "Nintendo Korea card list",
-    "secondary": "문리나"
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/167/0aa9c4c25c372b5d46b47f2a5384680e.pdf",
+    "secondary": "문리나",
+    "status": "official-card-number"
   },
   {
     "id": "0x042b000101af0502",
@@ -3456,8 +3781,9 @@
     "ko": "탁호",
     "series": "4",
     "number": 364,
-    "source": "Nintendo Korea card list",
-    "secondary": "탁호"
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/168/e9076e992a1a95131f230e5f49cba232.pdf",
+    "secondary": "탁호",
+    "status": "official-card-number"
   },
   {
     "id": "0x0436000101940502",
@@ -3465,8 +3791,9 @@
     "ko": "택주",
     "series": "4",
     "number": 337,
-    "source": "Nintendo Korea card list",
-    "secondary": "택주"
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/168/e9076e992a1a95131f230e5f49cba232.pdf",
+    "secondary": "택주",
+    "status": "official-card-number"
   },
   {
     "id": "0x0437000101050502",
@@ -3474,8 +3801,9 @@
     "ko": "빅토리아",
     "series": "2",
     "number": 194,
-    "source": "Nintendo Korea card list",
-    "secondary": "빅토리아"
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/179/4a30f16b036ab69d09b7c7e2e305ee65.pdf",
+    "secondary": "빅토리아",
+    "status": "official-card-number"
   },
   {
     "id": "0x0438000103000502",
@@ -3483,8 +3811,9 @@
     "ko": "샌디",
     "series": "amiibo+",
     "number": 26,
-    "source": "Nintendo Korea card list",
-    "secondary": "샌디"
+    "source": "https://assets.ctfassets.net/sjvy5j5nlcjk/1lyhVKS3vuZa3YhvcKWYcp/1b29ed06dcc1d309203656a32787f0e2/76e0f2416e708aaccf6eb85423ed94fd.pdf",
+    "secondary": "샌디",
+    "status": "official-card-number"
   },
   {
     "id": "0x0439000103110502",
@@ -3492,8 +3821,9 @@
     "ko": "헤르츠",
     "series": "amiibo+",
     "number": 43,
-    "source": "Nintendo Korea card list",
-    "secondary": "헤르츠"
+    "source": "https://assets.ctfassets.net/sjvy5j5nlcjk/1lyhVKS3vuZa3YhvcKWYcp/1b29ed06dcc1d309203656a32787f0e2/76e0f2416e708aaccf6eb85423ed94fd.pdf",
+    "secondary": "헤르츠",
+    "status": "official-card-number"
   },
   {
     "id": "0x043b000103030502",
@@ -3501,8 +3831,9 @@
     "ko": "줄리아",
     "series": "amiibo+",
     "number": 29,
-    "source": "Nintendo Korea card list",
-    "secondary": "줄리아"
+    "source": "https://assets.ctfassets.net/sjvy5j5nlcjk/1lyhVKS3vuZa3YhvcKWYcp/1b29ed06dcc1d309203656a32787f0e2/76e0f2416e708aaccf6eb85423ed94fd.pdf",
+    "secondary": "줄리아",
+    "status": "official-card-number"
   },
   {
     "id": "0x043c000101cb0502",
@@ -3510,8 +3841,9 @@
     "ko": "타키",
     "series": "4",
     "number": 392,
-    "source": "Nintendo Korea card list",
-    "secondary": "타키"
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/168/e9076e992a1a95131f230e5f49cba232.pdf",
+    "secondary": "타키",
+    "status": "official-card-number"
   },
   {
     "id": "0x043d0001007c0502",
@@ -3519,8 +3851,9 @@
     "ko": "케인",
     "series": "1",
     "number": 57,
-    "source": "Nintendo Korea card list",
-    "secondary": "케인"
+    "source": "https://assets.ctfassets.net/sjvy5j5nlcjk/1lyhVKS3vuZa3YhvcKWYcp/1b29ed06dcc1d309203656a32787f0e2/76e0f2416e708aaccf6eb85423ed94fd.pdf",
+    "secondary": "케인",
+    "status": "official-card-number"
   },
   {
     "id": "0x043e000101490502",
@@ -3528,8 +3861,9 @@
     "ko": "신옥",
     "series": "3",
     "number": 262,
-    "source": "Nintendo Korea card list",
-    "secondary": "신옥"
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/167/0aa9c4c25c372b5d46b47f2a5384680e.pdf",
+    "secondary": "신옥",
+    "status": "official-card-number"
   },
   {
     "id": "0x043f000101550502",
@@ -3537,8 +3871,9 @@
     "ko": "플라라",
     "series": "3",
     "number": 274,
-    "source": "Nintendo Korea card list",
-    "secondary": "플라라"
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/167/0aa9c4c25c372b5d46b47f2a5384680e.pdf",
+    "secondary": "플라라",
+    "status": "official-card-number"
   },
   {
     "id": "0x0440000100ca0502",
@@ -3546,8 +3881,9 @@
     "ko": "휘니",
     "series": "2",
     "number": 135,
-    "source": "Nintendo Korea card list",
-    "secondary": "휘니"
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/179/4a30f16b036ab69d09b7c7e2e305ee65.pdf",
+    "secondary": "휘니",
+    "status": "official-card-number"
   },
   {
     "id": "0x044b0001016c0502",
@@ -3555,8 +3891,9 @@
     "ko": "아폴로",
     "series": "3",
     "number": 297,
-    "source": "Nintendo Korea card list",
-    "secondary": "아폴로"
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/167/0aa9c4c25c372b5d46b47f2a5384680e.pdf",
+    "secondary": "아폴로",
+    "status": "official-card-number"
   },
   {
     "id": "0x044c0001008e0502",
@@ -3564,8 +3901,9 @@
     "ko": "안데스",
     "series": "1",
     "number": 75,
-    "source": "Nintendo Korea card list",
-    "secondary": "안데스"
+    "source": "https://assets.ctfassets.net/sjvy5j5nlcjk/1lyhVKS3vuZa3YhvcKWYcp/1b29ed06dcc1d309203656a32787f0e2/76e0f2416e708aaccf6eb85423ed94fd.pdf",
+    "secondary": "안데스",
+    "status": "official-card-number"
   },
   {
     "id": "0x044d000101930502",
@@ -3573,8 +3911,9 @@
     "ko": "세바스찬",
     "series": "4",
     "number": 336,
-    "source": "Nintendo Korea card list",
-    "secondary": "세바스찬"
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/168/e9076e992a1a95131f230e5f49cba232.pdf",
+    "secondary": "세바스찬",
+    "status": "official-card-number"
   },
   {
     "id": "0x044e000103150502",
@@ -3582,8 +3921,9 @@
     "ko": "근엄",
     "series": "amiibo+",
     "number": 47,
-    "source": "Nintendo Korea card list",
-    "secondary": "근엄"
+    "source": "https://assets.ctfassets.net/sjvy5j5nlcjk/1lyhVKS3vuZa3YhvcKWYcp/1b29ed06dcc1d309203656a32787f0e2/76e0f2416e708aaccf6eb85423ed94fd.pdf",
+    "secondary": "근엄",
+    "status": "official-card-number"
   },
   {
     "id": "0x0450000100cf0502",
@@ -3591,8 +3931,9 @@
     "ko": "쿠스케처",
     "series": "2",
     "number": 140,
-    "source": "Nintendo Korea card list",
-    "secondary": "쿠스케처"
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/179/4a30f16b036ab69d09b7c7e2e305ee65.pdf",
+    "secondary": "쿠스케처",
+    "status": "official-card-number"
   },
   {
     "id": "0x04510001015e0502",
@@ -3600,8 +3941,9 @@
     "ko": "헐크",
     "series": "3",
     "number": 283,
-    "source": "Nintendo Korea card list",
-    "secondary": "헐크"
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/167/0aa9c4c25c372b5d46b47f2a5384680e.pdf",
+    "secondary": "헐크",
+    "status": "official-card-number"
   },
   {
     "id": "0x0452000100730502",
@@ -3609,8 +3951,9 @@
     "ko": "은수리",
     "series": "1",
     "number": 48,
-    "source": "Nintendo Korea card list",
-    "secondary": "은수리"
+    "source": "https://assets.ctfassets.net/sjvy5j5nlcjk/1lyhVKS3vuZa3YhvcKWYcp/1b29ed06dcc1d309203656a32787f0e2/76e0f2416e708aaccf6eb85423ed94fd.pdf",
+    "secondary": "은수리",
+    "status": "official-card-number"
   },
   {
     "id": "0x0453000101040502",
@@ -3618,8 +3961,9 @@
     "ko": "프랭크",
     "series": "2",
     "number": 193,
-    "source": "Nintendo Korea card list",
-    "secondary": "프랭크"
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/179/4a30f16b036ab69d09b7c7e2e305ee65.pdf",
+    "secondary": "프랭크",
+    "status": "official-card-number"
   },
   {
     "id": "0x0454000101ae0502",
@@ -3627,8 +3971,9 @@
     "ko": "티파니",
     "series": "4",
     "number": 363,
-    "source": "Nintendo Korea card list",
-    "secondary": "티파니"
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/168/e9076e992a1a95131f230e5f49cba232.pdf",
+    "secondary": "티파니",
+    "status": "official-card-number"
   },
   {
     "id": "0x045f000101a80502",
@@ -3636,8 +3981,9 @@
     "ko": "오로라",
     "series": "4",
     "number": 357,
-    "source": "Nintendo Korea card list",
-    "secondary": "오로라"
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/168/e9076e992a1a95131f230e5f49cba232.pdf",
+    "secondary": "오로라",
+    "status": "official-card-number"
   },
   {
     "id": "0x0460000100a50502",
@@ -3645,8 +3991,9 @@
     "ko": "펭수",
     "series": "1",
     "number": 98,
-    "source": "Nintendo Korea card list",
-    "secondary": "펭수"
+    "source": "https://assets.ctfassets.net/sjvy5j5nlcjk/1lyhVKS3vuZa3YhvcKWYcp/1b29ed06dcc1d309203656a32787f0e2/76e0f2416e708aaccf6eb85423ed94fd.pdf",
+    "secondary": "펭수",
+    "status": "official-card-number"
   },
   {
     "id": "0x0461000101610502",
@@ -3654,8 +4001,9 @@
     "ko": "빙수",
     "series": "3",
     "number": 286,
-    "source": "Nintendo Korea card list",
-    "secondary": "빙수"
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/167/0aa9c4c25c372b5d46b47f2a5384680e.pdf",
+    "secondary": "빙수",
+    "status": "official-card-number"
   },
   {
     "id": "0x0462000100f60502",
@@ -3663,8 +4011,9 @@
     "ko": "달만이",
     "series": "2",
     "number": 179,
-    "source": "Nintendo Korea card list",
-    "secondary": "달만이"
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/179/4a30f16b036ab69d09b7c7e2e305ee65.pdf",
+    "secondary": "달만이",
+    "status": "official-card-number"
   },
   {
     "id": "0x0463000101310502",
@@ -3672,8 +4021,9 @@
     "ko": "사브리나",
     "series": "3",
     "number": 238,
-    "source": "Nintendo Korea card list",
-    "secondary": "사브리나"
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/167/0aa9c4c25c372b5d46b47f2a5384680e.pdf",
+    "secondary": "사브리나",
+    "status": "official-card-number"
   },
   {
     "id": "0x0464000100c00502",
@@ -3681,8 +4031,9 @@
     "ko": "폴라",
     "series": "2",
     "number": 125,
-    "source": "Nintendo Korea card list",
-    "secondary": "폴라"
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/179/4a30f16b036ab69d09b7c7e2e305ee65.pdf",
+    "secondary": "폴라",
+    "status": "official-card-number"
   },
   {
     "id": "0x04650001006e0502",
@@ -3690,8 +4041,9 @@
     "ko": "하키",
     "series": "1",
     "number": 43,
-    "source": "Nintendo Korea card list",
-    "secondary": "하키"
+    "source": "https://assets.ctfassets.net/sjvy5j5nlcjk/1lyhVKS3vuZa3YhvcKWYcp/1b29ed06dcc1d309203656a32787f0e2/76e0f2416e708aaccf6eb85423ed94fd.pdf",
+    "secondary": "하키",
+    "status": "official-card-number"
   },
   {
     "id": "0x0468000102f20502",
@@ -3699,8 +4051,9 @@
     "ko": "호떡",
     "series": "amiibo+",
     "number": 12,
-    "source": "Nintendo Korea card list",
-    "secondary": "호떡"
+    "source": "https://assets.ctfassets.net/sjvy5j5nlcjk/1lyhVKS3vuZa3YhvcKWYcp/1b29ed06dcc1d309203656a32787f0e2/76e0f2416e708aaccf6eb85423ed94fd.pdf",
+    "secondary": "호떡",
+    "status": "official-card-number"
   },
   {
     "id": "0x0469000101640502",
@@ -3708,8 +4061,9 @@
     "ko": "팽기",
     "series": "3",
     "number": 289,
-    "source": "Nintendo Korea card list",
-    "secondary": "팽기"
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/167/0aa9c4c25c372b5d46b47f2a5384680e.pdf",
+    "secondary": "팽기",
+    "status": "official-card-number"
   },
   {
     "id": "0x046a000101d00502",
@@ -3717,8 +4071,9 @@
     "ko": "김말이",
     "series": "4",
     "number": 397,
-    "source": "Nintendo Korea card list",
-    "secondary": "김말이"
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/168/e9076e992a1a95131f230e5f49cba232.pdf",
+    "secondary": "김말이",
+    "status": "official-card-number"
   },
   {
     "id": "0x046b000101970502",
@@ -3726,8 +4081,9 @@
     "ko": "볼트",
     "series": "4",
     "number": 340,
-    "source": "Nintendo Korea card list",
-    "secondary": "볼트"
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/168/e9076e992a1a95131f230e5f49cba232.pdf",
+    "secondary": "볼트",
+    "status": "official-card-number"
   },
   {
     "id": "0x046c0001008c0502",
@@ -3735,8 +4091,9 @@
     "ko": "레이라",
     "series": "1",
     "number": 73,
-    "source": "Nintendo Korea card list",
-    "secondary": "레이라"
+    "source": "https://assets.ctfassets.net/sjvy5j5nlcjk/1lyhVKS3vuZa3YhvcKWYcp/1b29ed06dcc1d309203656a32787f0e2/76e0f2416e708aaccf6eb85423ed94fd.pdf",
+    "secondary": "레이라",
+    "status": "official-card-number"
   },
   {
     "id": "0x046d000100f30502",
@@ -3744,8 +4101,9 @@
     "ko": "크리미",
     "series": "2",
     "number": 176,
-    "source": "Nintendo Korea card list",
-    "secondary": "크리미"
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/179/4a30f16b036ab69d09b7c7e2e305ee65.pdf",
+    "secondary": "크리미",
+    "status": "official-card-number"
   },
   {
     "id": "0x0478000101630502",
@@ -3753,8 +4111,9 @@
     "ko": "햄까스",
     "series": "3",
     "number": 288,
-    "source": "Nintendo Korea card list",
-    "secondary": "햄까스"
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/167/0aa9c4c25c372b5d46b47f2a5384680e.pdf",
+    "secondary": "햄까스",
+    "status": "official-card-number"
   },
   {
     "id": "0x0479000100920502",
@@ -3762,8 +4121,9 @@
     "ko": "탱고",
     "series": "1",
     "number": 79,
-    "source": "Nintendo Korea card list",
-    "secondary": "탱고"
+    "source": "https://assets.ctfassets.net/sjvy5j5nlcjk/1lyhVKS3vuZa3YhvcKWYcp/1b29ed06dcc1d309203656a32787f0e2/76e0f2416e708aaccf6eb85423ed94fd.pdf",
+    "secondary": "탱고",
+    "status": "official-card-number"
   },
   {
     "id": "0x047a000100600502",
@@ -3771,8 +4131,9 @@
     "ko": "글레이",
     "series": "1",
     "number": 29,
-    "source": "Nintendo Korea card list",
-    "secondary": "글레이"
+    "source": "https://assets.ctfassets.net/sjvy5j5nlcjk/1lyhVKS3vuZa3YhvcKWYcp/1b29ed06dcc1d309203656a32787f0e2/76e0f2416e708aaccf6eb85423ed94fd.pdf",
+    "secondary": "글레이",
+    "status": "official-card-number"
   },
   {
     "id": "0x047b000100f50502",
@@ -3780,8 +4141,9 @@
     "ko": "먹고파",
     "series": "2",
     "number": 178,
-    "source": "Nintendo Korea card list",
-    "secondary": "먹고파"
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/179/4a30f16b036ab69d09b7c7e2e305ee65.pdf",
+    "secondary": "먹고파",
+    "status": "official-card-number"
   },
   {
     "id": "0x047c000101a00502",
@@ -3789,8 +4151,9 @@
     "ko": "루시",
     "series": "4",
     "number": 349,
-    "source": "Nintendo Korea card list",
-    "secondary": "루시"
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/168/e9076e992a1a95131f230e5f49cba232.pdf",
+    "secondary": "루시",
+    "status": "official-card-number"
   },
   {
     "id": "0x04800001008d0502",
@@ -3798,8 +4161,9 @@
     "ko": "박사",
     "series": "1",
     "number": 74,
-    "source": "Nintendo Korea card list",
-    "secondary": "박사"
+    "source": "https://assets.ctfassets.net/sjvy5j5nlcjk/1lyhVKS3vuZa3YhvcKWYcp/1b29ed06dcc1d309203656a32787f0e2/76e0f2416e708aaccf6eb85423ed94fd.pdf",
+    "secondary": "박사",
+    "status": "official-card-number"
   },
   {
     "id": "0x0481000102f10502",
@@ -3807,8 +4171,9 @@
     "ko": "보리",
     "series": "amiibo+",
     "number": 11,
-    "source": "Nintendo Korea card list",
-    "secondary": "보리"
+    "source": "https://assets.ctfassets.net/sjvy5j5nlcjk/1lyhVKS3vuZa3YhvcKWYcp/1b29ed06dcc1d309203656a32787f0e2/76e0f2416e708aaccf6eb85423ed94fd.pdf",
+    "secondary": "보리",
+    "status": "official-card-number"
   },
   {
     "id": "0x0482000102fd0502",
@@ -3816,8 +4181,9 @@
     "ko": "마가렛",
     "series": "amiibo+",
     "number": 23,
-    "source": "Nintendo Korea card list",
-    "secondary": "마가렛"
+    "source": "https://assets.ctfassets.net/sjvy5j5nlcjk/1lyhVKS3vuZa3YhvcKWYcp/1b29ed06dcc1d309203656a32787f0e2/76e0f2416e708aaccf6eb85423ed94fd.pdf",
+    "secondary": "마가렛",
+    "status": "official-card-number"
   },
   {
     "id": "0x0483000101b00502",
@@ -3825,8 +4191,9 @@
     "ko": "체리",
     "series": "4",
     "number": 365,
-    "source": "Nintendo Korea card list",
-    "secondary": "체리"
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/168/e9076e992a1a95131f230e5f49cba232.pdf",
+    "secondary": "체리",
+    "status": "official-card-number"
   },
   {
     "id": "0x04850001014c0502",
@@ -3834,8 +4201,9 @@
     "ko": "꽃지",
     "series": "3",
     "number": 265,
-    "source": "Nintendo Korea card list",
-    "secondary": "꽃지"
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/167/0aa9c4c25c372b5d46b47f2a5384680e.pdf",
+    "secondary": "꽃지",
+    "status": "official-card-number"
   },
   {
     "id": "0x0486000100fc0502",
@@ -3843,8 +4211,9 @@
     "ko": "돈후앙",
     "series": "2",
     "number": 185,
-    "source": "Nintendo Korea card list",
-    "secondary": "돈후앙"
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/179/4a30f16b036ab69d09b7c7e2e305ee65.pdf",
+    "secondary": "돈후앙",
+    "status": "official-card-number"
   },
   {
     "id": "0x0487000101bf0502",
@@ -3852,8 +4221,9 @@
     "ko": "멧지",
     "series": "4",
     "number": 380,
-    "source": "Nintendo Korea card list",
-    "secondary": "멧지"
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/168/e9076e992a1a95131f230e5f49cba232.pdf",
+    "secondary": "멧지",
+    "status": "official-card-number"
   },
   {
     "id": "0x0488000100980502",
@@ -3861,8 +4231,9 @@
     "ko": "브리트니",
     "series": "1",
     "number": 85,
-    "source": "Nintendo Korea card list",
-    "secondary": "브리트니"
+    "source": "https://assets.ctfassets.net/sjvy5j5nlcjk/1lyhVKS3vuZa3YhvcKWYcp/1b29ed06dcc1d309203656a32787f0e2/76e0f2416e708aaccf6eb85423ed94fd.pdf",
+    "secondary": "브리트니",
+    "status": "official-card-number"
   },
   {
     "id": "0x0489000100ef0502",
@@ -3870,8 +4241,9 @@
     "ko": "아그네스",
     "series": "2",
     "number": 172,
-    "source": "Nintendo Korea card list",
-    "secondary": "아그네스"
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/179/4a30f16b036ab69d09b7c7e2e305ee65.pdf",
+    "secondary": "아그네스",
+    "status": "official-card-number"
   },
   {
     "id": "0x04940001009a0502",
@@ -3879,8 +4251,9 @@
     "ko": "릴리안",
     "series": "1",
     "number": 87,
-    "source": "Nintendo Korea card list",
-    "secondary": "릴리안"
+    "source": "https://assets.ctfassets.net/sjvy5j5nlcjk/1lyhVKS3vuZa3YhvcKWYcp/1b29ed06dcc1d309203656a32787f0e2/76e0f2416e708aaccf6eb85423ed94fd.pdf",
+    "secondary": "릴리안",
+    "status": "official-card-number"
   },
   {
     "id": "0x0495000101920502",
@@ -3888,8 +4261,9 @@
     "ko": "서머",
     "series": "4",
     "number": 335,
-    "source": "Nintendo Korea card list",
-    "secondary": "서머"
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/168/e9076e992a1a95131f230e5f49cba232.pdf",
+    "secondary": "서머",
+    "status": "official-card-number"
   },
   {
     "id": "0x0496000100d90502",
@@ -3897,8 +4271,9 @@
     "ko": "이요",
     "series": "2",
     "number": 150,
-    "source": "Nintendo Korea card list",
-    "secondary": "이요"
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/179/4a30f16b036ab69d09b7c7e2e305ee65.pdf",
+    "secondary": "이요",
+    "status": "official-card-number"
   },
   {
     "id": "0x04970001007a0502",
@@ -3906,8 +4281,9 @@
     "ko": "닌토",
     "series": "1",
     "number": 55,
-    "source": "Nintendo Korea card list",
-    "secondary": "닌토"
+    "source": "https://assets.ctfassets.net/sjvy5j5nlcjk/1lyhVKS3vuZa3YhvcKWYcp/1b29ed06dcc1d309203656a32787f0e2/76e0f2416e708aaccf6eb85423ed94fd.pdf",
+    "secondary": "닌토",
+    "status": "official-card-number"
   },
   {
     "id": "0x04980001014a0502",
@@ -3915,8 +4291,9 @@
     "ko": "대길",
     "series": "3",
     "number": 263,
-    "source": "Nintendo Korea card list",
-    "secondary": "대길"
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/167/0aa9c4c25c372b5d46b47f2a5384680e.pdf",
+    "secondary": "대길",
+    "status": "official-card-number"
   },
   {
     "id": "0x0499000100df0502",
@@ -3924,8 +4301,9 @@
     "ko": "패티카",
     "series": "2",
     "number": 156,
-    "source": "Nintendo Korea card list",
-    "secondary": "패티카"
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/179/4a30f16b036ab69d09b7c7e2e305ee65.pdf",
+    "secondary": "패티카",
+    "status": "official-card-number"
   },
   {
     "id": "0x049a0001014e0502",
@@ -3933,8 +4311,9 @@
     "ko": "로타",
     "series": "3",
     "number": 267,
-    "source": "Nintendo Korea card list",
-    "secondary": "로타"
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/167/0aa9c4c25c372b5d46b47f2a5384680e.pdf",
+    "secondary": "로타",
+    "status": "official-card-number"
   },
   {
     "id": "0x049b000100610502",
@@ -3942,8 +4321,9 @@
     "ko": "바슬레",
     "series": "1",
     "number": 30,
-    "source": "Nintendo Korea card list",
-    "secondary": "바슬레"
+    "source": "https://assets.ctfassets.net/sjvy5j5nlcjk/1lyhVKS3vuZa3YhvcKWYcp/1b29ed06dcc1d309203656a32787f0e2/76e0f2416e708aaccf6eb85423ed94fd.pdf",
+    "secondary": "바슬레",
+    "status": "official-card-number"
   },
   {
     "id": "0x049c000101400502",
@@ -3951,8 +4331,9 @@
     "ko": "토시",
     "series": "3",
     "number": 253,
-    "source": "Nintendo Korea card list",
-    "secondary": "토시"
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/167/0aa9c4c25c372b5d46b47f2a5384680e.pdf",
+    "secondary": "토시",
+    "status": "official-card-number"
   },
   {
     "id": "0x049d000100ed0502",
@@ -3960,8 +4341,9 @@
     "ko": "루나",
     "series": "2",
     "number": 170,
-    "source": "Nintendo Korea card list",
-    "secondary": "루나"
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/179/4a30f16b036ab69d09b7c7e2e305ee65.pdf",
+    "secondary": "루나",
+    "status": "official-card-number"
   },
   {
     "id": "0x049e000101b70502",
@@ -3969,8 +4351,9 @@
     "ko": "토니",
     "series": "4",
     "number": 372,
-    "source": "Nintendo Korea card list",
-    "secondary": "토니"
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/168/e9076e992a1a95131f230e5f49cba232.pdf",
+    "secondary": "토니",
+    "status": "official-card-number"
   },
   {
     "id": "0x049f000103010502",
@@ -3978,8 +4361,9 @@
     "ko": "비니거",
     "series": "amiibo+",
     "number": 27,
-    "source": "Nintendo Korea card list",
-    "secondary": "비니거"
+    "source": "https://assets.ctfassets.net/sjvy5j5nlcjk/1lyhVKS3vuZa3YhvcKWYcp/1b29ed06dcc1d309203656a32787f0e2/76e0f2416e708aaccf6eb85423ed94fd.pdf",
+    "secondary": "비니거",
+    "status": "official-card-number"
   },
   {
     "id": "0x04a00001016e0502",
@@ -3987,8 +4371,9 @@
     "ko": "프랑소와",
     "series": "3",
     "number": 299,
-    "source": "Nintendo Korea card list",
-    "secondary": "프랑소와"
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/167/0aa9c4c25c372b5d46b47f2a5384680e.pdf",
+    "secondary": "프랑소와",
+    "status": "official-card-number"
   },
   {
     "id": "0x04a10001016f0502",
@@ -3996,8 +4381,9 @@
     "ko": "크리스틴",
     "series": "3",
     "number": 300,
-    "source": "Nintendo Korea card list",
-    "secondary": "크리스틴"
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/167/0aa9c4c25c372b5d46b47f2a5384680e.pdf",
+    "secondary": "크리스틴",
+    "status": "official-card-number"
   },
   {
     "id": "0x04a2000102e80502",
@@ -4005,8 +4391,9 @@
     "ko": "홉킨스",
     "series": "amiibo+",
     "number": 2,
-    "source": "Nintendo Korea card list",
-    "secondary": "홉킨스"
+    "source": "https://assets.ctfassets.net/sjvy5j5nlcjk/1lyhVKS3vuZa3YhvcKWYcp/1b29ed06dcc1d309203656a32787f0e2/76e0f2416e708aaccf6eb85423ed94fd.pdf",
+    "secondary": "홉킨스",
+    "status": "official-card-number"
   },
   {
     "id": "0x04a4000100d40502",
@@ -4014,8 +4401,9 @@
     "ko": "초코",
     "series": "2",
     "number": 145,
-    "source": "Nintendo Korea card list",
-    "secondary": "초코"
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/179/4a30f16b036ab69d09b7c7e2e305ee65.pdf",
+    "secondary": "초코",
+    "status": "official-card-number"
   },
   {
     "id": "0x04a5000100740502",
@@ -4023,8 +4411,9 @@
     "ko": "미미",
     "series": "1",
     "number": 49,
-    "source": "Nintendo Korea card list",
-    "secondary": "미미"
+    "source": "https://assets.ctfassets.net/sjvy5j5nlcjk/1lyhVKS3vuZa3YhvcKWYcp/1b29ed06dcc1d309203656a32787f0e2/76e0f2416e708aaccf6eb85423ed94fd.pdf",
+    "secondary": "미미",
+    "status": "official-card-number"
   },
   {
     "id": "0x04a6000100a30502",
@@ -4032,8 +4421,9 @@
     "ko": "아마민",
     "series": "1",
     "number": 96,
-    "source": "Nintendo Korea card list",
-    "secondary": "아마민"
+    "source": "https://assets.ctfassets.net/sjvy5j5nlcjk/1lyhVKS3vuZa3YhvcKWYcp/1b29ed06dcc1d309203656a32787f0e2/76e0f2416e708aaccf6eb85423ed94fd.pdf",
+    "secondary": "아마민",
+    "status": "official-card-number"
   },
   {
     "id": "0x04a7000101a60502",
@@ -4041,8 +4431,9 @@
     "ko": "미랑",
     "series": "4",
     "number": 355,
-    "source": "Nintendo Korea card list",
-    "secondary": "미랑"
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/168/e9076e992a1a95131f230e5f49cba232.pdf",
+    "secondary": "미랑",
+    "status": "official-card-number"
   },
   {
     "id": "0x04a80101031e0502",
@@ -4050,8 +4441,9 @@
     "ko": "토비",
     "series": "Sanrio",
     "number": 6,
-    "source": "Nintendo Korea card list",
-    "secondary": null
+    "source": "https://assets.ctfassets.net/sjvy5j5nlcjk/1lyhVKS3vuZa3YhvcKWYcp/1b29ed06dcc1d309203656a32787f0e2/76e0f2416e708aaccf6eb85423ed94fd.pdf",
+    "secondary": null,
+    "status": "official-card-number"
   },
   {
     "id": "0x04b2000101b90502",
@@ -4059,8 +4451,9 @@
     "ko": "탱크",
     "series": "4",
     "number": 374,
-    "source": "Nintendo Korea card list",
-    "secondary": "탱크"
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/168/e9076e992a1a95131f230e5f49cba232.pdf",
+    "secondary": "탱크",
+    "status": "official-card-number"
   },
   {
     "id": "0x04b3000100dd0502",
@@ -4068,8 +4461,9 @@
     "ko": "론다",
     "series": "2",
     "number": 154,
-    "source": "Nintendo Korea card list",
-    "secondary": "론다"
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/179/4a30f16b036ab69d09b7c7e2e305ee65.pdf",
+    "secondary": "론다",
+    "status": "official-card-number"
   },
   {
     "id": "0x04b40001030c0502",
@@ -4077,8 +4471,9 @@
     "ko": "스쿼트",
     "series": "amiibo+",
     "number": 38,
-    "source": "Nintendo Korea card list",
-    "secondary": "스쿼트"
+    "source": "https://assets.ctfassets.net/sjvy5j5nlcjk/1lyhVKS3vuZa3YhvcKWYcp/1b29ed06dcc1d309203656a32787f0e2/76e0f2416e708aaccf6eb85423ed94fd.pdf",
+    "secondary": "스쿼트",
+    "status": "official-card-number"
   },
   {
     "id": "0x04b6000102ec0502",
@@ -4086,8 +4481,9 @@
     "ko": "뿌람",
     "series": "amiibo+",
     "number": 6,
-    "source": "Nintendo Korea card list",
-    "secondary": "뿌람"
+    "source": "https://assets.ctfassets.net/sjvy5j5nlcjk/1lyhVKS3vuZa3YhvcKWYcp/1b29ed06dcc1d309203656a32787f0e2/76e0f2416e708aaccf6eb85423ed94fd.pdf",
+    "secondary": "뿌람",
+    "status": "official-card-number"
   },
   {
     "id": "0x04b9000101600502",
@@ -4095,8 +4491,9 @@
     "ko": "스트로베리",
     "series": "3",
     "number": 285,
-    "source": "Nintendo Korea card list",
-    "secondary": "스트로베리"
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/167/0aa9c4c25c372b5d46b47f2a5384680e.pdf",
+    "secondary": "스트로베리",
+    "status": "official-card-number"
   },
   {
     "id": "0x04ba0001005d0502",
@@ -4104,8 +4501,9 @@
     "ko": "뿔님이",
     "series": "1",
     "number": 26,
-    "source": "Nintendo Korea card list",
-    "secondary": "뿔님이"
+    "source": "https://assets.ctfassets.net/sjvy5j5nlcjk/1lyhVKS3vuZa3YhvcKWYcp/1b29ed06dcc1d309203656a32787f0e2/76e0f2416e708aaccf6eb85423ed94fd.pdf",
+    "secondary": "뿔님이",
+    "status": "official-card-number"
   },
   {
     "id": "0x04c5000101010502",
@@ -4113,8 +4511,9 @@
     "ko": "메리어스",
     "series": "2",
     "number": 190,
-    "source": "Nintendo Korea card list",
-    "secondary": "메리어스"
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/179/4a30f16b036ab69d09b7c7e2e305ee65.pdf",
+    "secondary": "메리어스",
+    "status": "official-card-number"
   },
   {
     "id": "0x04c6000101670502",
@@ -4122,8 +4521,9 @@
     "ko": "트로와",
     "series": "3",
     "number": 292,
-    "source": "Nintendo Korea card list",
-    "secondary": "트로와"
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/167/0aa9c4c25c372b5d46b47f2a5384680e.pdf",
+    "secondary": "트로와",
+    "status": "official-card-number"
   },
   {
     "id": "0x04c7000100940502",
@@ -4131,8 +4531,9 @@
     "ko": "곱슬이",
     "series": "1",
     "number": 81,
-    "source": "Nintendo Korea card list",
-    "secondary": "곱슬이"
+    "source": "https://assets.ctfassets.net/sjvy5j5nlcjk/1lyhVKS3vuZa3YhvcKWYcp/1b29ed06dcc1d309203656a32787f0e2/76e0f2416e708aaccf6eb85423ed94fd.pdf",
+    "secondary": "곱슬이",
+    "status": "official-card-number"
   },
   {
     "id": "0x04c8000102ed0502",
@@ -4140,8 +4541,9 @@
     "ko": "아크릴",
     "series": "amiibo+",
     "number": 7,
-    "source": "Nintendo Korea card list",
-    "secondary": "아크릴"
+    "source": "https://assets.ctfassets.net/sjvy5j5nlcjk/1lyhVKS3vuZa3YhvcKWYcp/1b29ed06dcc1d309203656a32787f0e2/76e0f2416e708aaccf6eb85423ed94fd.pdf",
+    "secondary": "아크릴",
+    "status": "official-card-number"
   },
   {
     "id": "0x04c90001030d0502",
@@ -4149,8 +4551,9 @@
     "ko": "캐시미어",
     "series": "amiibo+",
     "number": 39,
-    "source": "Nintendo Korea card list",
-    "secondary": "캐시미어"
+    "source": "https://assets.ctfassets.net/sjvy5j5nlcjk/1lyhVKS3vuZa3YhvcKWYcp/1b29ed06dcc1d309203656a32787f0e2/76e0f2416e708aaccf6eb85423ed94fd.pdf",
+    "secondary": "캐시미어",
+    "status": "official-card-number"
   },
   {
     "id": "0x04cc000100a40502",
@@ -4158,8 +4561,9 @@
     "ko": "마리",
     "series": "1",
     "number": 97,
-    "source": "Nintendo Korea card list",
-    "secondary": "마리"
+    "source": "https://assets.ctfassets.net/sjvy5j5nlcjk/1lyhVKS3vuZa3YhvcKWYcp/1b29ed06dcc1d309203656a32787f0e2/76e0f2416e708aaccf6eb85423ed94fd.pdf",
+    "secondary": "마리",
+    "status": "official-card-number"
   },
   {
     "id": "0x04cd000101520502",
@@ -4167,8 +4571,9 @@
     "ko": "카를로스",
     "series": "3",
     "number": 271,
-    "source": "Nintendo Korea card list",
-    "secondary": "카를로스"
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/167/0aa9c4c25c372b5d46b47f2a5384680e.pdf",
+    "secondary": "카를로스",
+    "status": "official-card-number"
   },
   {
     "id": "0x04ce000100db0502",
@@ -4176,8 +4581,9 @@
     "ko": "눈송이",
     "series": "2",
     "number": 152,
-    "source": "Nintendo Korea card list",
-    "secondary": "눈송이"
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/179/4a30f16b036ab69d09b7c7e2e305ee65.pdf",
+    "secondary": "눈송이",
+    "status": "official-card-number"
   },
   {
     "id": "0x04cf000100e10502",
@@ -4185,8 +4591,9 @@
     "ko": "잔디",
     "series": "2",
     "number": 158,
-    "source": "Nintendo Korea card list",
-    "secondary": "잔디"
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/179/4a30f16b036ab69d09b7c7e2e305ee65.pdf",
+    "secondary": "잔디",
+    "status": "official-card-number"
   },
   {
     "id": "0x04d0000101960502",
@@ -4194,8 +4601,9 @@
     "ko": "웬디",
     "series": "4",
     "number": 339,
-    "source": "Nintendo Korea card list",
-    "secondary": "웬디"
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/168/e9076e992a1a95131f230e5f49cba232.pdf",
+    "secondary": "웬디",
+    "status": "official-card-number"
   },
   {
     "id": "0x04d10001009e0502",
@@ -4203,8 +4611,9 @@
     "ko": "프릴",
     "series": "1",
     "number": 91,
-    "source": "Nintendo Korea card list",
-    "secondary": "프릴"
+    "source": "https://assets.ctfassets.net/sjvy5j5nlcjk/1lyhVKS3vuZa3YhvcKWYcp/1b29ed06dcc1d309203656a32787f0e2/76e0f2416e708aaccf6eb85423ed94fd.pdf",
+    "secondary": "프릴",
+    "status": "official-card-number"
   },
   {
     "id": "0x04d2000101a70502",
@@ -4212,8 +4621,9 @@
     "ko": "피엘",
     "series": "4",
     "number": 356,
-    "source": "Nintendo Korea card list",
-    "secondary": "피엘"
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/168/e9076e992a1a95131f230e5f49cba232.pdf",
+    "secondary": "피엘",
+    "status": "official-card-number"
   },
   {
     "id": "0x04d30101031b0502",
@@ -4221,8 +4631,9 @@
     "ko": "에뜨와르",
     "series": "Sanrio",
     "number": 3,
-    "source": "Nintendo Korea card list",
-    "secondary": null
+    "source": "https://assets.ctfassets.net/sjvy5j5nlcjk/1lyhVKS3vuZa3YhvcKWYcp/1b29ed06dcc1d309203656a32787f0e2/76e0f2416e708aaccf6eb85423ed94fd.pdf",
+    "secondary": null,
+    "status": "official-card-number"
   },
   {
     "id": "0x04dd000100a20502",
@@ -4230,8 +4641,9 @@
     "ko": "핑키",
     "series": "1",
     "number": 95,
-    "source": "Nintendo Korea card list",
-    "secondary": "핑키"
+    "source": "https://assets.ctfassets.net/sjvy5j5nlcjk/1lyhVKS3vuZa3YhvcKWYcp/1b29ed06dcc1d309203656a32787f0e2/76e0f2416e708aaccf6eb85423ed94fd.pdf",
+    "secondary": "핑키",
+    "status": "official-card-number"
   },
   {
     "id": "0x04de000100ce0502",
@@ -4239,8 +4651,9 @@
     "ko": "실루엣",
     "series": "2",
     "number": 139,
-    "source": "Nintendo Korea card list",
-    "secondary": "실루엣"
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/179/4a30f16b036ab69d09b7c7e2e305ee65.pdf",
+    "secondary": "실루엣",
+    "status": "official-card-number"
   },
   {
     "id": "0x04df000100e80502",
@@ -4248,8 +4661,9 @@
     "ko": "리키",
     "series": "2",
     "number": 165,
-    "source": "Nintendo Korea card list",
-    "secondary": "리키"
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/179/4a30f16b036ab69d09b7c7e2e305ee65.pdf",
+    "secondary": "리키",
+    "status": "official-card-number"
   },
   {
     "id": "0x04e0000100f70502",
@@ -4257,8 +4671,9 @@
     "ko": "레베카",
     "series": "2",
     "number": 180,
-    "source": "Nintendo Korea card list",
-    "secondary": "레베카"
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/179/4a30f16b036ab69d09b7c7e2e305ee65.pdf",
+    "secondary": "레베카",
+    "status": "official-card-number"
   },
   {
     "id": "0x04e1000101be0502",
@@ -4266,8 +4681,9 @@
     "ko": "그리미",
     "series": "4",
     "number": 379,
-    "source": "Nintendo Korea card list",
-    "secondary": "그리미"
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/168/e9076e992a1a95131f230e5f49cba232.pdf",
+    "secondary": "그리미",
+    "status": "official-card-number"
   },
   {
     "id": "0x04e2000101090502",
@@ -4275,8 +4691,9 @@
     "ko": "2호",
     "series": "2",
     "number": 198,
-    "source": "Nintendo Korea card list",
-    "secondary": "2호"
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/179/4a30f16b036ab69d09b7c7e2e305ee65.pdf",
+    "secondary": "2호",
+    "status": "official-card-number"
   },
   {
     "id": "0x04e3000101650502",
@@ -4284,8 +4701,9 @@
     "ko": "캐롤라인",
     "series": "3",
     "number": 290,
-    "source": "Nintendo Korea card list",
-    "secondary": "캐롤라인"
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/167/0aa9c4c25c372b5d46b47f2a5384680e.pdf",
+    "secondary": "캐롤라인",
+    "status": "official-card-number"
   },
   {
     "id": "0x04e4000101b60502",
@@ -4293,8 +4711,9 @@
     "ko": "라라미",
     "series": "4",
     "number": 371,
-    "source": "Nintendo Korea card list",
-    "secondary": "라라미"
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/168/e9076e992a1a95131f230e5f49cba232.pdf",
+    "secondary": "라라미",
+    "status": "official-card-number"
   },
   {
     "id": "0x04e5000101ad0502",
@@ -4302,8 +4721,9 @@
     "ko": "스파크",
     "series": "4",
     "number": 362,
-    "source": "Nintendo Korea card list",
-    "secondary": "스파크"
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/168/e9076e992a1a95131f230e5f49cba232.pdf",
+    "secondary": "스파크",
+    "status": "official-card-number"
   },
   {
     "id": "0x04e6000100820502",
@@ -4311,8 +4731,9 @@
     "ko": "민트",
     "series": "1",
     "number": 63,
-    "source": "Nintendo Korea card list",
-    "secondary": "민트"
+    "source": "https://assets.ctfassets.net/sjvy5j5nlcjk/1lyhVKS3vuZa3YhvcKWYcp/1b29ed06dcc1d309203656a32787f0e2/76e0f2416e708aaccf6eb85423ed94fd.pdf",
+    "secondary": "민트",
+    "status": "official-card-number"
   },
   {
     "id": "0x04e7000101320502",
@@ -4320,8 +4741,9 @@
     "ko": "갈가리",
     "series": "3",
     "number": 239,
-    "source": "Nintendo Korea card list",
-    "secondary": "갈가리"
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/167/0aa9c4c25c372b5d46b47f2a5384680e.pdf",
+    "secondary": "갈가리",
+    "status": "official-card-number"
   },
   {
     "id": "0x04e8000101ce0502",
@@ -4329,8 +4751,9 @@
     "ko": "파슬리",
     "series": "4",
     "number": 395,
-    "source": "Nintendo Korea card list",
-    "secondary": "파슬리"
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/168/e9076e992a1a95131f230e5f49cba232.pdf",
+    "secondary": "파슬리",
+    "status": "official-card-number"
   },
   {
     "id": "0x04ea000103180502",
@@ -4338,8 +4761,9 @@
     "ko": "나타샤",
     "series": "amiibo+",
     "number": 50,
-    "source": "Nintendo Korea card list",
-    "secondary": "나타샤"
+    "source": "https://assets.ctfassets.net/sjvy5j5nlcjk/1lyhVKS3vuZa3YhvcKWYcp/1b29ed06dcc1d309203656a32787f0e2/76e0f2416e708aaccf6eb85423ed94fd.pdf",
+    "secondary": "나타샤",
+    "status": "official-card-number"
   },
   {
     "id": "0x04eb000102f00502",
@@ -4347,8 +4771,9 @@
     "ko": "실바나",
     "series": "amiibo+",
     "number": 10,
-    "source": "Nintendo Korea card list",
-    "secondary": "실바나"
+    "source": "https://assets.ctfassets.net/sjvy5j5nlcjk/1lyhVKS3vuZa3YhvcKWYcp/1b29ed06dcc1d309203656a32787f0e2/76e0f2416e708aaccf6eb85423ed94fd.pdf",
+    "secondary": "실바나",
+    "status": "official-card-number"
   },
   {
     "id": "0x04ec000100770502",
@@ -4356,8 +4781,9 @@
     "ko": "다람",
     "series": "1",
     "number": 52,
-    "source": "Nintendo Korea card list",
-    "secondary": "다람"
+    "source": "https://assets.ctfassets.net/sjvy5j5nlcjk/1lyhVKS3vuZa3YhvcKWYcp/1b29ed06dcc1d309203656a32787f0e2/76e0f2416e708aaccf6eb85423ed94fd.pdf",
+    "secondary": "다람",
+    "status": "official-card-number"
   },
   {
     "id": "0x04ed000100620502",
@@ -4365,8 +4791,9 @@
     "ko": "크리스",
     "series": "1",
     "number": 31,
-    "source": "Nintendo Korea card list",
-    "secondary": "크리스"
+    "source": "https://assets.ctfassets.net/sjvy5j5nlcjk/1lyhVKS3vuZa3YhvcKWYcp/1b29ed06dcc1d309203656a32787f0e2/76e0f2416e708aaccf6eb85423ed94fd.pdf",
+    "secondary": "크리스",
+    "status": "official-card-number"
   },
   {
     "id": "0x04ee0001014b0502",
@@ -4374,8 +4801,9 @@
     "ko": "쭈니",
     "series": "3",
     "number": 264,
-    "source": "Nintendo Korea card list",
-    "secondary": "쭈니"
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/167/0aa9c4c25c372b5d46b47f2a5384680e.pdf",
+    "secondary": "쭈니",
+    "status": "official-card-number"
   },
   {
     "id": "0x04ef0001013b0502",
@@ -4383,8 +4811,9 @@
     "ko": "아이리스",
     "series": "3",
     "number": 248,
-    "source": "Nintendo Korea card list",
-    "secondary": "아이리스"
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/167/0aa9c4c25c372b5d46b47f2a5384680e.pdf",
+    "secondary": "아이리스",
+    "status": "official-card-number"
   },
   {
     "id": "0x04fa000101680502",
@@ -4392,8 +4821,9 @@
     "ko": "호랭이",
     "series": "3",
     "number": 293,
-    "source": "Nintendo Korea card list",
-    "secondary": "호랭이"
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/167/0aa9c4c25c372b5d46b47f2a5384680e.pdf",
+    "secondary": "호랭이",
+    "status": "official-card-number"
   },
   {
     "id": "0x04fb000101c60502",
@@ -4401,8 +4831,9 @@
     "ko": "고메스",
     "series": "4",
     "number": 387,
-    "source": "Nintendo Korea card list",
-    "secondary": "고메스"
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/168/e9076e992a1a95131f230e5f49cba232.pdf",
+    "secondary": "고메스",
+    "status": "official-card-number"
   },
   {
     "id": "0x04fc000102ee0502",
@@ -4410,8 +4841,9 @@
     "ko": "티볼트",
     "series": "amiibo+",
     "number": 8,
-    "source": "Nintendo Korea card list",
-    "secondary": "티볼트"
+    "source": "https://assets.ctfassets.net/sjvy5j5nlcjk/1lyhVKS3vuZa3YhvcKWYcp/1b29ed06dcc1d309203656a32787f0e2/76e0f2416e708aaccf6eb85423ed94fd.pdf",
+    "secondary": "티볼트",
+    "status": "official-card-number"
   },
   {
     "id": "0x04fd0001007b0502",
@@ -4419,8 +4851,9 @@
     "ko": "루주",
     "series": "1",
     "number": 56,
-    "source": "Nintendo Korea card list",
-    "secondary": "루주"
+    "source": "https://assets.ctfassets.net/sjvy5j5nlcjk/1lyhVKS3vuZa3YhvcKWYcp/1b29ed06dcc1d309203656a32787f0e2/76e0f2416e708aaccf6eb85423ed94fd.pdf",
+    "secondary": "루주",
+    "status": "official-card-number"
   },
   {
     "id": "0x04fe000100590502",
@@ -4428,8 +4861,9 @@
     "ko": "범호",
     "series": "1",
     "number": 22,
-    "source": "Nintendo Korea card list",
-    "secondary": "범호"
+    "source": "https://assets.ctfassets.net/sjvy5j5nlcjk/1lyhVKS3vuZa3YhvcKWYcp/1b29ed06dcc1d309203656a32787f0e2/76e0f2416e708aaccf6eb85423ed94fd.pdf",
+    "secondary": "범호",
+    "status": "official-card-number"
   },
   {
     "id": "0x04ff000101620502",
@@ -4437,8 +4871,9 @@
     "ko": "신디",
     "series": "3",
     "number": 287,
-    "source": "Nintendo Korea card list",
-    "secondary": "신디"
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/167/0aa9c4c25c372b5d46b47f2a5384680e.pdf",
+    "secondary": "신디",
+    "status": "official-card-number"
   },
   {
     "id": "0x0500000100e70502",
@@ -4446,8 +4881,9 @@
     "ko": "백희",
     "series": "2",
     "number": 164,
-    "source": "Nintendo Korea card list",
-    "secondary": "백희"
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/179/4a30f16b036ab69d09b7c7e2e305ee65.pdf",
+    "secondary": "백희",
+    "status": "official-card-number"
   },
   {
     "id": "0x050b000100990502",
@@ -4455,8 +4891,9 @@
     "ko": "대장",
     "series": "1",
     "number": 86,
-    "source": "Nintendo Korea card list",
-    "secondary": "대장"
+    "source": "https://assets.ctfassets.net/sjvy5j5nlcjk/1lyhVKS3vuZa3YhvcKWYcp/1b29ed06dcc1d309203656a32787f0e2/76e0f2416e708aaccf6eb85423ed94fd.pdf",
+    "secondary": "대장",
+    "status": "official-card-number"
   },
   {
     "id": "0x050c000101c10502",
@@ -4464,8 +4901,9 @@
     "ko": "늑태",
     "series": "4",
     "number": 382,
-    "source": "Nintendo Korea card list",
-    "secondary": "늑태"
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/168/e9076e992a1a95131f230e5f49cba232.pdf",
+    "secondary": "늑태",
+    "status": "official-card-number"
   },
   {
     "id": "0x050d000101420502",
@@ -4473,8 +4911,9 @@
     "ko": "로보",
     "series": "3",
     "number": 255,
-    "source": "Nintendo Korea card list",
-    "secondary": "로보"
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/167/0aa9c4c25c372b5d46b47f2a5384680e.pdf",
+    "secondary": "로보",
+    "status": "official-card-number"
   },
   {
     "id": "0x050e000100d70502",
@@ -4482,8 +4921,9 @@
     "ko": "비앙카",
     "series": "2",
     "number": 148,
-    "source": "Nintendo Korea card list",
-    "secondary": "비앙카"
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/179/4a30f16b036ab69d09b7c7e2e305ee65.pdf",
+    "secondary": "비앙카",
+    "status": "official-card-number"
   },
   {
     "id": "0x050f000103140502",
@@ -4491,8 +4931,9 @@
     "ko": "켄",
     "series": "amiibo+",
     "number": 46,
-    "source": "Nintendo Korea card list",
-    "secondary": "켄"
+    "source": "https://assets.ctfassets.net/sjvy5j5nlcjk/1lyhVKS3vuZa3YhvcKWYcp/1b29ed06dcc1d309203656a32787f0e2/76e0f2416e708aaccf6eb85423ed94fd.pdf",
+    "secondary": "켄",
+    "status": "official-card-number"
   },
   {
     "id": "0x0510000101070502",
@@ -4500,8 +4941,9 @@
     "ko": "산드라",
     "series": "2",
     "number": 196,
-    "source": "Nintendo Korea card list",
-    "secondary": "산드라"
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/179/4a30f16b036ab69d09b7c7e2e305ee65.pdf",
+    "secondary": "산드라",
+    "status": "official-card-number"
   },
   {
     "id": "0x0511000101950502",
@@ -4509,8 +4951,9 @@
     "ko": "시베리아",
     "series": "4",
     "number": 338,
-    "source": "Nintendo Korea card list",
-    "secondary": "시베리아"
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/168/e9076e992a1a95131f230e5f49cba232.pdf",
+    "secondary": "시베리아",
+    "status": "official-card-number"
   },
   {
     "id": "0x0513000102e70502",
@@ -4518,8 +4961,9 @@
     "ko": "바네사",
     "series": "amiibo+",
     "number": 1,
-    "source": "Nintendo Korea card list",
-    "secondary": "바네사"
+    "source": "https://assets.ctfassets.net/sjvy5j5nlcjk/1lyhVKS3vuZa3YhvcKWYcp/1b29ed06dcc1d309203656a32787f0e2/76e0f2416e708aaccf6eb85423ed94fd.pdf",
+    "secondary": "바네사",
+    "status": "official-card-number"
   },
   {
     "id": "0x0514000101530502",
@@ -4527,8 +4971,9 @@
     "ko": "릴리",
     "series": "3",
     "number": 272,
-    "source": "Nintendo Korea card list",
-    "secondary": "릴리"
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/167/0aa9c4c25c372b5d46b47f2a5384680e.pdf",
+    "secondary": "릴리",
+    "status": "official-card-number"
   },
   {
     "id": "0x05150001005b0502",
@@ -4536,8 +4981,9 @@
     "ko": "리카르도",
     "series": "1",
     "number": 24,
-    "source": "Nintendo Korea card list",
-    "secondary": "리카르도"
+    "source": "https://assets.ctfassets.net/sjvy5j5nlcjk/1lyhVKS3vuZa3YhvcKWYcp/1b29ed06dcc1d309203656a32787f0e2/76e0f2416e708aaccf6eb85423ed94fd.pdf",
+    "secondary": "리카르도",
+    "status": "official-card-number"
   },
   {
     "id": "0x0580000000050002",
@@ -4710,6 +5156,42 @@
     "status": "official-character-or-product-name"
   },
   {
+    "id": "0x07c0000000210002",
+    "en": "Mii Brawler",
+    "ko": "Mii 격투형",
+    "series": "figure",
+    "number": null,
+    "source": "https://www.namu.moe/w/슈퍼%20스매시브라더스%20얼티밋/스피릿%20목록/스매시브라더스%20시리즈",
+    "secondary": null,
+    "status": "derived-korean-display-label",
+    "product_name_verified": false,
+    "note": "정식 한국어 게임 명칭 또는 국내 유통 표기를 참고한 구분용 표시명. 한국닌텐도 공식 아미보 상품명 전체는 미확인."
+  },
+  {
+    "id": "0x07c0010000220002",
+    "en": "Mii Swordfighter",
+    "ko": "Mii 검술형",
+    "series": "figure",
+    "number": null,
+    "source": "https://www.namu.moe/w/슈퍼%20스매시브라더스%20얼티밋/스피릿%20목록/스매시브라더스%20시리즈",
+    "secondary": null,
+    "status": "derived-korean-display-label",
+    "product_name_verified": false,
+    "note": "정식 한국어 게임 명칭 또는 국내 유통 표기를 참고한 구분용 표시명. 한국닌텐도 공식 아미보 상품명 전체는 미확인."
+  },
+  {
+    "id": "0x07c0020000230002",
+    "en": "Mii Gunner",
+    "ko": "Mii 사격형",
+    "series": "figure",
+    "number": null,
+    "source": "https://www.namu.moe/w/슈퍼%20스매시브라더스%20얼티밋/스피릿%20목록/스매시브라더스%20시리즈",
+    "secondary": null,
+    "status": "derived-korean-display-label",
+    "product_name_verified": false,
+    "note": "정식 한국어 게임 명칭 또는 국내 유통 표기를 참고한 구분용 표시명. 한국닌텐도 공식 아미보 상품명 전체는 미확인."
+  },
+  {
     "id": "0x08000100003e0402",
     "en": "Inkling Girl",
     "ko": "걸",
@@ -4778,6 +5260,114 @@
     "source": "https://www.nintendo.com/kr/switch/av5ja/sideorder/index.html",
     "secondary": null,
     "status": "official-character-or-product-name"
+  },
+  {
+    "id": "0x08050100038e0402",
+    "en": "Octoling Girl",
+    "ko": "옥토링 걸",
+    "series": "figure",
+    "number": null,
+    "source": "https://www.daewonshop.com/product/detail/113124301",
+    "secondary": null,
+    "status": "derived-korean-display-label",
+    "product_name_verified": false,
+    "note": "정식 한국어 게임 명칭 또는 국내 유통 표기를 참고한 구분용 표시명. 한국닌텐도 공식 아미보 상품명 전체는 미확인."
+  },
+  {
+    "id": "0x08050200038f0402",
+    "en": "Octoling Boy",
+    "ko": "옥토링 보이",
+    "series": "figure",
+    "number": null,
+    "source": "https://www.daewonshop.com/product/detail/113124301",
+    "secondary": null,
+    "status": "derived-korean-display-label",
+    "product_name_verified": false,
+    "note": "정식 한국어 게임 명칭 또는 국내 유통 표기를 참고한 구분용 표시명. 한국닌텐도 공식 아미보 상품명 전체는 미확인."
+  },
+  {
+    "id": "0x0805030003900402",
+    "en": "Octoling Octopus",
+    "ko": "옥토링 문어",
+    "series": "figure",
+    "number": null,
+    "source": "https://www.daewonshop.com/product/detail/113124301",
+    "secondary": null,
+    "status": "derived-korean-display-label",
+    "product_name_verified": false,
+    "note": "정식 한국어 게임 명칭 또는 국내 유통 표기를 참고한 구분용 표시명. 한국닌텐도 공식 아미보 상품명 전체는 미확인."
+  },
+  {
+    "id": "0x09c0010102690e02",
+    "en": "Mario - Soccer",
+    "ko": "마리오(축구)",
+    "series": "figure",
+    "number": null,
+    "source": "https://www.inven.co.kr/webzine/news/?news=179817",
+    "secondary": null,
+    "status": "derived-korean-display-label",
+    "product_name_verified": false,
+    "note": "정식 한국어 게임 명칭 또는 국내 유통 표기를 참고한 구분용 표시명. 한국닌텐도 공식 아미보 상품명 전체는 미확인."
+  },
+  {
+    "id": "0x09c00201026a0e02",
+    "en": "Mario - Baseball",
+    "ko": "마리오(야구)",
+    "series": "figure",
+    "number": null,
+    "source": "https://www.inven.co.kr/webzine/news/?news=179817",
+    "secondary": null,
+    "status": "derived-korean-display-label",
+    "product_name_verified": false,
+    "note": "정식 한국어 게임 명칭 또는 국내 유통 표기를 참고한 구분용 표시명. 한국닌텐도 공식 아미보 상품명 전체는 미확인."
+  },
+  {
+    "id": "0x09c00301026b0e02",
+    "en": "Mario - Tennis",
+    "ko": "마리오(테니스)",
+    "series": "figure",
+    "number": null,
+    "source": "https://www.inven.co.kr/webzine/news/?news=179817",
+    "secondary": null,
+    "status": "derived-korean-display-label",
+    "product_name_verified": false,
+    "note": "정식 한국어 게임 명칭 또는 국내 유통 표기를 참고한 구분용 표시명. 한국닌텐도 공식 아미보 상품명 전체는 미확인."
+  },
+  {
+    "id": "0x09c00401026c0e02",
+    "en": "Mario - Golf",
+    "ko": "마리오(골프)",
+    "series": "figure",
+    "number": null,
+    "source": "https://www.inven.co.kr/webzine/news/?news=179817",
+    "secondary": null,
+    "status": "derived-korean-display-label",
+    "product_name_verified": false,
+    "note": "정식 한국어 게임 명칭 또는 국내 유통 표기를 참고한 구분용 표시명. 한국닌텐도 공식 아미보 상품명 전체는 미확인."
+  },
+  {
+    "id": "0x09c00501026d0e02",
+    "en": "Mario - Horse Racing",
+    "ko": "마리오(승마 레이스)",
+    "series": "figure",
+    "number": null,
+    "source": "https://www.inven.co.kr/webzine/news/?news=179817",
+    "secondary": null,
+    "status": "derived-korean-display-label",
+    "product_name_verified": false,
+    "note": "정식 한국어 게임 명칭 또는 국내 유통 표기를 참고한 구분용 표시명. 한국닌텐도 공식 아미보 상품명 전체는 미확인."
+  },
+  {
+    "id": "0x09c10101026e0e02",
+    "en": "Luigi - Soccer",
+    "ko": "루이지(축구)",
+    "series": "figure",
+    "number": null,
+    "source": "https://www.inven.co.kr/webzine/news/?news=179817",
+    "secondary": null,
+    "status": "derived-korean-display-label",
+    "product_name_verified": false,
+    "note": "정식 한국어 게임 명칭 또는 국내 유통 표기를 참고한 구분용 표시명. 한국닌텐도 공식 아미보 상품명 전체는 미확인."
   },
   {
     "id": "0x1906000000240002",
@@ -5090,6 +5680,18 @@
     "status": "official-character-or-product-name"
   },
   {
+    "id": "0x3240010003640002",
+    "en": "Bayonetta - Player 2",
+    "ko": "베요네타(2P)",
+    "series": "figure",
+    "number": null,
+    "source": "https://www.nintendo.com/kr/switch/detail/ae98a/",
+    "secondary": null,
+    "status": "derived-korean-display-label",
+    "product_name_verified": false,
+    "note": "정식 한국어 게임 명칭 또는 국내 유통 표기를 참고한 구분용 표시명. 한국닌텐도 공식 아미보 상품명 전체는 미확인."
+  },
+  {
     "id": "0x3340000000320002",
     "en": "Pac-Man",
     "ko": "팩맨",
@@ -5110,6 +5712,18 @@
     "status": "official-character-or-product-name"
   },
   {
+    "id": "0x3480000002580002",
+    "en": "Mega Man - Gold Edition",
+    "ko": "록맨(골드 에디션)",
+    "series": "figure",
+    "number": null,
+    "source": "https://www.smashbros.com/ko_KR/blog/index.html?pageCount=18",
+    "secondary": null,
+    "status": "derived-korean-display-label",
+    "product_name_verified": false,
+    "note": "정식 한국어 게임 명칭 또는 국내 유통 표기를 참고한 구분용 표시명. 한국닌텐도 공식 아미보 상품명 전체는 미확인."
+  },
+  {
     "id": "0x3480000003791502",
     "en": "Mega Man",
     "ko": "록맨",
@@ -5128,6 +5742,66 @@
     "source": "https://www.nintendo.com/kr/amiibo/game/29",
     "secondary": null,
     "status": "official-character-or-product-name"
+  },
+  {
+    "id": "0x3500010002e10f02",
+    "en": "One-Eyed Rathalos and Rider - Male",
+    "ko": "리오레우스(한쪽 눈)&라이더(남)",
+    "series": "figure",
+    "number": null,
+    "source": "https://mhs.mtwildwood.net/ko/monsters/rathalos/",
+    "secondary": "https://www.playstation.com/ko-kr/games/monster-hunter-stories/",
+    "status": "derived-korean-display-label",
+    "product_name_verified": false,
+    "note": "정식 한국어 게임 명칭 또는 국내 유통 표기를 참고한 구분용 표시명. 한국닌텐도 공식 아미보 상품명 전체는 미확인."
+  },
+  {
+    "id": "0x3500020002e20f02",
+    "en": "One-Eyed Rathalos and Rider - Female",
+    "ko": "리오레우스(한쪽 눈)&라이더(여)",
+    "series": "figure",
+    "number": null,
+    "source": "https://mhs.mtwildwood.net/ko/monsters/rathalos/",
+    "secondary": "https://www.playstation.com/ko-kr/games/monster-hunter-stories/",
+    "status": "derived-korean-display-label",
+    "product_name_verified": false,
+    "note": "정식 한국어 게임 명칭 또는 국내 유통 표기를 참고한 구분용 표시명. 한국닌텐도 공식 아미보 상품명 전체는 미확인."
+  },
+  {
+    "id": "0x3502010002e40f02",
+    "en": "Rathian and Cheval",
+    "ko": "리오레이아&슈벨",
+    "series": "figure",
+    "number": null,
+    "source": "https://mhs.mtwildwood.net/ko/monsters/rathian/",
+    "secondary": "https://mhs.mtwildwood.net/ko/characters/cheval/",
+    "status": "derived-korean-display-label",
+    "product_name_verified": false,
+    "note": "정식 한국어 게임 명칭 또는 국내 유통 표기를 참고한 구분용 표시명. 한국닌텐도 공식 아미보 상품명 전체는 미확인."
+  },
+  {
+    "id": "0x3503010002e50f02",
+    "en": "Barioth and Ayuria",
+    "ko": "벨리오로스&아유리아",
+    "series": "figure",
+    "number": null,
+    "source": "https://mhs.mtwildwood.net/ko/monsters/barioth/",
+    "secondary": "https://mhs.mtwildwood.net/ko/characters/avinia/",
+    "status": "derived-korean-display-label",
+    "product_name_verified": false,
+    "note": "정식 한국어 게임 명칭 또는 국내 유통 표기를 참고한 구분용 표시명. 한국닌텐도 공식 아미보 상품명 전체는 미확인."
+  },
+  {
+    "id": "0x3504010002e60f02",
+    "en": "Qurupeco and Dan",
+    "ko": "쿠르페코&댄 선배",
+    "series": "figure",
+    "number": null,
+    "source": "https://mhs.mtwildwood.net/ko/monsters/qurupeco/",
+    "secondary": "https://mhs.mtwildwood.net/ko/characters/dan/",
+    "status": "derived-korean-display-label",
+    "product_name_verified": false,
+    "note": "정식 한국어 게임 명칭 또는 국내 유통 표기를 참고한 구분용 표시명. 한국닌텐도 공식 아미보 상품명 전체는 미확인."
   },
   {
     "id": "0x3600000002590002",
