@@ -42,6 +42,13 @@ class DirectoryLister
         void BuildView();
         void Search();
         void Classify();
+        int ChooseSeries();
+        void IndexEntries();
+        int Jump(int group) const;
+        char m_indexRoot[WUMIIBO_PATH_BYTES]{};
+        u32 m_indexHints[WUMIIBO_MAX_ENTRIES]{};
+        u64 m_indexIds[WUMIIBO_MAX_ENTRIES]{};
+        size_t m_indexCount=0;
         FavoriteData m_favorites{}, m_scratch{};
         int m_favSlot = -1;
         char m_root[WUMIIBO_PATH_BYTES]{};
@@ -50,7 +57,7 @@ class DirectoryLister
         u64 m_ids[WUMIIBO_MAX_ENTRIES]{};
         size_t m_viewCount = 0;
         bool m_onlyFavorites = false;
-        int m_type = -1, m_series = -1;
+        int m_series = -1;
         Handle m_fshandle;
         FS_Archive m_archive;
         size_t m_readentries = -1;

@@ -77,6 +77,8 @@ void Draw_Unlock(void);
 
 void Draw_DrawCharacter(u32 posX, u32 posY, u32 color, char character);
 u32 Draw_DrawString(u32 posX, u32 posY, u32 color, const char *string);
+void Draw_DrawStringBounded(u32 x,u32 y,u32 color,const char* str,u32 right);
+void Draw_DrawSmallString(u32 x,u32 y,u32 color,const char* str);
 u32 Draw_DrawStringClipped(u32 posX, u32 posY, u32 color, const char *string);
 u32 Draw_DrawString16(u32 posX, u32 posY, u32 color, uint16_t *string);
 u32 Draw_DrawFormattedString(u32 posX, u32 posY, u32 color, const char *fmt, ...);

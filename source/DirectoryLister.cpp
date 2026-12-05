@@ -3,6 +3,7 @@
 #include <algorithm>
 #include <cstdio>
 #include "KoreanSearch.h"
+#include "AmiiboIndex.h"
 #define NO_OF_AMIIBOS_PER_PAGE 10
 extern "C" {
     #include "input.h"
@@ -59,8 +60,6 @@ Result DirectoryLister::PopulateEntries(const char *directory)
 
 namespace {
 constexpr u32 kMagic = 0x3246564b;
-const char* const types[] = {"전체 종류", "피규어", "카드", "털실"};
-const char* const series[] = {"전체 시리즈", "슈퍼 스매시브라더스", "슈퍼 마리오", "Chibi-Robo", "요시 울리 월드", "스플래툰", "동물의 숲", "8-Bit Mario", "Skylanders", "08", "젤다의 전설", "Shovel Knight", "0B", "별의 커비", "포켓몬스터", "마리오 스포츠 슈퍼스타즈", "몬스터헌터", "BoxBoy!", "피크민", "파이어 엠블렘", "메트로이드", "기타", "록맨", "Diablo"};
 const char* const jamo[] = {"ㄱ","ㄲ","ㄴ","ㄷ","ㄸ","ㄹ","ㅁ","ㅂ","ㅃ","ㅅ","ㅆ","ㅇ","ㅈ","ㅉ","ㅊ","ㅋ","ㅌ","ㅍ","ㅎ"};
 constexpr u64 kBadId = ~u64(0);
 void WaitRelease() { while(getKeysPressed() & 0xfff) svcSleepThread(10000000LL); }
@@ -109,7 +108,7 @@ bool DirectoryLister::ReadFavorites(unsigned slot, FavoriteData& d) {
 }
 void DirectoryLister::SetGameRoot(const char* directory) {
     m_root[0]=0; m_favSlot=-1; memset(&m_favorites,0,sizeof(m_favorites));
-    m_onlyFavorites=false; m_query[0]=0; m_type=m_series=-1;
+    m_onlyFavorites=false; m_query[0]=0; m_series=-1;
     if(!directory||strlen(directory)>=sizeof(m_root))return;
     strcpy(m_root,directory);
     if(strcmp(directory,"/wumiibo")==0)return;
@@ -187,33 +186,53 @@ u64 DirectoryLister::EntryId(size_t i) {
     if(id)m_ids[i]=id;
     return m_ids[i];
 }
-void DirectoryLister::BuildView() {
-    m_viewCount=0;
-    if(m_readentries>WUMIIBO_MAX_ENTRIES)return;
-    if(m_onlyFavorites||m_type>=0||m_series>=0){
-        Draw_ClearFramebuffer();Draw_DrawString(5,24,COLOR_WHITE,"분류 확인 중...");Draw_FlushFramebuffer();
-    }
-    for(size_t i=0;i<m_readentries;++i){
-        auto& entry=m_entries[i];
-        if(entry.attributes&FS_ATTRIBUTE_DIRECTORY){m_view[m_viewCount++]=i;continue;}
-        if(!KoreanSearch::Match((const char*)entry.name,m_query))continue;
-        if(m_onlyFavorites||m_type>=0||m_series>=0){
-            // Path hints avoid reading hundreds of BINs just to show favorites.
-            // The actual ID is still verified for candidates.
-            if(m_onlyFavorites&&!IsFavoriteHint(EntryHint(i)))continue;
-            if((m_type>=0||m_series>=0)&&i%16==0){
+void DirectoryLister::IndexEntries(){
+    const bool cached=strcmp(m_indexRoot,m_filename)==0;
+    for(size_t i=1;i<m_readentries;++i){
+        if(m_entries[i].attributes&FS_ATTRIBUTE_DIRECTORY)continue;
+        if(cached){
+            const u32 hint=EntryHint(i);
+            for(size_t j=0;j<m_indexCount;++j)if(m_indexHints[j]==hint){m_ids[i]=m_indexIds[j];break;}
+        }
+        if(!m_ids[i]){
+            if(i%8==1){
                 Draw_ClearFramebuffer();
-                Draw_DrawFormattedString(5,24,COLOR_WHITE,"분류 확인 중: %u/%u",unsigned(i),unsigned(m_readentries));
+                Draw_DrawFormattedString(5,24,COLOR_WHITE,"시리즈 분류 중: %u/%u",unsigned(i),unsigned(m_readentries-1));
                 Draw_FlushFramebuffer();
             }
-            const u64 id=EntryId(i);
-            if(id==kBadId)continue;
-            if(m_onlyFavorites&&!IsFavorite(id))continue;
-            if(m_type>=0&&int((id>>32)&255)!=m_type)continue;
-            if(m_series>=0&&int((id>>8)&255)!=m_series)continue;
+            EntryId(i);
         }
+    }
+    strcpy(m_indexRoot,m_filename);m_indexCount=0;
+    for(size_t i=1;i<m_readentries;++i)if(!(m_entries[i].attributes&FS_ATTRIBUTE_DIRECTORY)&&m_ids[i]&&m_ids[i]!=kBadId){
+        m_indexHints[m_indexCount]=EntryHint(i);m_indexIds[m_indexCount++]=m_ids[i];
+    }
+}
+void DirectoryLister::BuildView(){
+    m_viewCount=0;
+    if(m_readentries>WUMIIBO_MAX_ENTRIES)return;
+    for(size_t i=1;i<m_readentries;++i){
+        auto& e=m_entries[i];
+        if(e.attributes&FS_ATTRIBUTE_DIRECTORY){
+            if(m_series==256&&!m_onlyFavorites)m_view[m_viewCount++]=i;
+            continue;
+        }
+        auto id=m_ids[i];
+        int s=AmiiboIndex::Series(id);
+        if(s>=23)s=256;
+        if(m_onlyFavorites){if(!IsFavorite(id))continue;}
+        else if(m_series>=0&&s!=m_series&&strcmp(m_filename,m_root)==0)continue;
+        char name[sizeof(e.name)];AmiiboIndex::DisplayName((const char*)e.name,name,sizeof(name));
+        if(!KoreanSearch::Match(name,m_query))continue;
         m_view[m_viewCount++]=i;
     }
+}
+int DirectoryLister::Jump(int group) const{
+    for(size_t i=0;i<m_viewCount;++i){
+        auto& e=m_entries[m_view[i]];
+        if(!(e.attributes&FS_ATTRIBUTE_DIRECTORY)&&AmiiboIndex::Group((const char*)e.name)==group)return int(i);
+    }
+    return -1;
 }
 void DirectoryLister::Search(){
     char query[sizeof(m_query)];strcpy(query,m_query);
@@ -247,97 +266,111 @@ void DirectoryLister::Search(){
     }
     WaitRelease();
 }
-void DirectoryLister::Classify(){
-    int type=m_type,ser=m_series,selected=0;WaitRelease();Repeat input;
-    while(true){
-        Draw_ClearFramebuffer();Draw_DrawString(5,3,COLOR_TITLE,"아미보 분류");
-        Draw_DrawString(5,33,COLOR_WHITE,"종류:");
-        Draw_DrawStringClipped(5,53,selected==0?COLOR_TITLE:COLOR_WHITE,types[type+1]);
-        Draw_DrawString(5,85,COLOR_WHITE,"시리즈:");
-        Draw_DrawStringClipped(5,105,selected==1?COLOR_TITLE:COLOR_WHITE,series[ser+1]);
-        Draw_DrawString(5,150,COLOR_WHITE,"상하 항목  좌우 변경");
-        Draw_DrawString(5,222,COLOR_TITLE,"A 적용  X 초기화  B 취소");
-        Draw_FlushFramebuffer();u32 k=input.Wait();
-        if(k&BUTTON_B)break;
-        if(k&BUTTON_A){m_type=type;m_series=ser;break;}
-        if(k&BUTTON_X){type=ser=-1;}
-        if(k&(BUTTON_UP|BUTTON_DOWN))selected=1-selected;
-        if(k&(BUTTON_LEFT|BUTTON_RIGHT)){
-            const int step=(k&BUTTON_RIGHT)?1:-1;
-            if(!selected)type=((type+1+step+4)%4)-1;
-            else ser=((ser+1+step+24)%24)-1;
-        }
+int DirectoryLister::ChooseSeries(){
+    // -2: favorites, -3: cancel. No file rename or new BIN.
+    bool seen[257]{};
+    for(size_t i=1;i<m_readentries;++i){
+        int s=AmiiboIndex::Series(m_ids[i]);if(s>=23)s=256;
+        seen[s]=true;
     }
-    WaitRelease();
+    int folders[25],count=0,cursor=0;
+    folders[count++]=-2;
+    for(int i=0;i<23;++i)if(seen[i])folders[count++]=i;
+    if(seen[256])folders[count++]=256;
+    WaitRelease();Repeat input;
+    for(;;){
+        Draw_ClearFramebuffer();
+        Draw_DrawString(5,3,COLOR_TITLE,"아미보 시리즈 선택");
+        int start=(cursor/10)*10;
+        for(int i=start;i<count&&i<start+10;++i){
+            int y=20+(i-start)*18;
+            if(i==cursor)Draw_DrawCharacter(5,y+3,COLOR_TITLE,'>');
+            Draw_DrawStringClipped(20,y,i==cursor?COLOR_TITLE:COLOR_WHITE,folders[i]==-2?"즐겨찾기":AmiiboIndex::SeriesName(folders[i]));
+        }
+        Draw_DrawString(5,221,COLOR_TITLE,"A 열기  B 취소");
+        Draw_FlushFramebuffer();
+        u32 k=input.Wait();
+        if(k&BUTTON_B)return -3;
+        if(k&BUTTON_A){WaitRelease();return folders[cursor];}
+        int delta=0;if(k&BUTTON_DOWN)++delta;if(k&BUTTON_UP)--delta;
+        if(k&BUTTON_LEFT)delta-=10;if(k&BUTTON_RIGHT)delta+=10;
+        cursor=(cursor+delta)%count;if(cursor<0)cursor+=count;
+    }
 }
-Result DirectoryLister::ListEntries()
-{
+Result DirectoryLister::ListEntries(){
     m_selected=-1;
     if(m_readentries==0||m_readentries>WUMIIBO_MAX_ENTRIES)return -1;
-    BuildView();
-    int cursor=0; WaitRelease(); Repeat input;
-    bool redraw=true, touching=false;
-    int lastY=0, drag=0, velocity=0, momentum=0;
-    unsigned idle=0;
-    while(true){
-        if(redraw){
-            int page=cursor/NO_OF_AMIIBOS_PER_PAGE;
-            Draw_ClearFramebuffer();
-            Draw_DrawFormattedString(5,3,COLOR_TITLE,"아미보 %u/%u%s",unsigned(cursor+1),unsigned(m_viewCount),m_onlyFavorites?" *":"");
-            for(int i=0;i<NO_OF_AMIIBOS_PER_PAGE&&page*NO_OF_AMIIBOS_PER_PAGE+i<(int)m_viewCount;++i){
-                int pos=page*NO_OF_AMIIBOS_PER_PAGE+i;size_t entry=m_view[pos];auto& item=m_entries[entry];
-                if(pos==cursor)Draw_DrawCharacter(5,23+18*i,COLOR_TITLE,'>');
-                if(!(item.attributes&FS_ATTRIBUTE_DIRECTORY)&&IsFavoriteHint(EntryHint(entry)))Draw_DrawCharacter(13,23+18*i,COLOR_TITLE,'*');
-                Draw_DrawStringClipped(20,20+18*i,(item.attributes&FS_ATTRIBUTE_DIRECTORY)?0x9492:COLOR_WHITE,(const char*)item.name);
+    IndexEntries();
+    for(;;){
+        int folder=ChooseSeries();if(folder==-3)return -1;
+        m_onlyFavorites=folder==-2;m_series=m_onlyFavorites?-1:folder;m_query[0]=0;
+        BuildView();
+        int cursor=0,indexPage=0;WaitRelease();Repeat input;
+        bool redraw=true,touching=false;
+        while(true){
+            if(redraw){
+                Draw_ClearFramebuffer();
+                Draw_DrawStringClipped(5,2,COLOR_TITLE,m_onlyFavorites?"즐겨찾기":AmiiboIndex::SeriesName(m_series));
+                const int start=(cursor/NO_OF_AMIIBOS_PER_PAGE)*NO_OF_AMIIBOS_PER_PAGE;
+                for(int i=start;i<(int)m_viewCount&&i<start+NO_OF_AMIIBOS_PER_PAGE;++i){
+                    size_t entry=m_view[i];auto& item=m_entries[entry];int y=20+(i-start)*18;
+                    if(i==cursor)Draw_DrawCharacter(5,y+3,COLOR_TITLE,'>');
+                    if(IsFavorite(m_ids[entry]))Draw_DrawCharacter(13,y+3,COLOR_TITLE,'*');
+                    char name[sizeof(item.name)];
+                    if(item.attributes&FS_ATTRIBUTE_DIRECTORY)strcpy(name,(const char*)item.name);
+                    else AmiiboIndex::DisplayName((const char*)item.name,name,sizeof(name));
+                    Draw_DrawStringBounded(20,y,COLOR_WHITE,name,278);
+                }
+                if(!m_viewCount)Draw_DrawString(5,45,COLOR_WHITE,"검색 결과 없음");
+                Draw_DrawSmallString(283,3,COLOR_TITLE,AmiiboIndex::PageLabel(indexPage));
+                for(int r=0;r<AmiiboIndex::Rows(indexPage);++r){
+                    int g=AmiiboIndex::Key(indexPage,r);
+                    Draw_DrawSmallString(294,20+13*r,Jump(g)>=0?COLOR_TITLE:0x4208,AmiiboIndex::Label(g));
+                }
+                Draw_DrawStringClipped(5,201,COLOR_TITLE,"A 선택 B 뒤로 X 즐겨찾기");
+                Draw_DrawStringClipped(5,221,COLOR_TITLE,"SELECT 검색  Y 검색 초기화");
+                Draw_FlushFramebuffer();redraw=false;
             }
-            Draw_DrawStringClipped(5,201,COLOR_TITLE,"X 즐겨찾기 Y 보기 L 분류");
-            Draw_DrawStringClipped(5,221,COLOR_TITLE,"A 선택 B 취소 SELECT 검색");
-            Draw_FlushFramebuffer();redraw=false;
-        }
-        svcSleepThread(10000000LL);
-        u32 key=input.Poll();
-        // HID shared-memory touch sampling; raw pad buttons remain independent.
-        hidScanInput();touchPosition touch{};hidTouchRead(&touch);
-        bool down=(hidKeysHeld()&KEY_TOUCH)&&touch.py<201;
-        int movement=0;
-        if(down){
-            if(!touching){lastY=touch.py;drag=0;velocity=0;momentum=0;}
-            else{int delta=lastY-int(touch.py);lastY=touch.py;drag+=delta;velocity=(velocity*2+delta*4)/3;movement=drag/18;drag%=18;}
-            touching=true;idle=0;
-        }else{
-            if(touching){momentum=std::max(-60,std::min(60,velocity));touching=false;}
-            if(momentum&&++idle%3==0){drag+=momentum;movement=drag/18;drag%=18;momentum=momentum*3/4;}
-        }
-        if(key)momentum=0;
-        if(key&BUTTON_B)return -1;
-        if(key&BUTTON_SELECT){Search();BuildView();cursor=0;redraw=true;continue;}
-        if(key&BUTTON_L1){Classify();BuildView();cursor=0;redraw=true;continue;}
-        if(key&BUTTON_Y){m_onlyFavorites=!m_onlyFavorites;BuildView();cursor=0;redraw=true;continue;}
-        if(key&BUTTON_X){
-            size_t entry=m_view[cursor];u64 id=EntryId(entry);
-            if(!ToggleFavorite(id,EntryHint(entry)))Alert("즐겨찾기 저장 실패 또는 폴더입니다.");
-            BuildView();cursor=std::min(cursor,int(m_viewCount)-1);redraw=true;continue;
-        }
-        if(key&BUTTON_A){
-            m_selected=m_view[cursor];
-            if(!(m_entries[m_selected].attributes&FS_ATTRIBUTE_DIRECTORY))return m_selected;
-            char previous[WUMIIBO_PATH_BYTES];strcpy(previous,m_filename);
-            if(m_selected==0){
-                if(strcmp(m_filename,m_root)!=0){char* slash=strrchr(m_filename,'/');if(slash&&slash!=m_filename)*slash=0;}
-            }else if(!ConstructFileLocation()){m_selected=-1;continue;}
-            if(R_FAILED(PopulateEntries(m_filename))){
-                if(R_FAILED(PopulateEntries(previous))){m_selected=-1;return -1;}
+            svcSleepThread(10000000LL);u32 key=input.Poll();
+            hidScanInput();touchPosition t{};hidTouchRead(&t);
+            bool held=hidKeysHeld()&KEY_TOUCH;
+            if(held&&!touching&&AmiiboIndex::Header(t.px,t.py)){indexPage=(indexPage+1)%3;redraw=true;}
+            if(held){
+                int g=AmiiboIndex::Hit(indexPage,t.px,t.py),jump=g>=0?Jump(g):-1;
+                if(jump>=0&&jump!=cursor){cursor=jump;redraw=true;}
             }
-            m_selected=-1;BuildView();cursor=0;redraw=true;continue;
+            touching=held;
+            if(key&BUTTON_B){
+                if(strcmp(m_filename,m_root)!=0){
+                    char parent[WUMIIBO_PATH_BYTES];strcpy(parent,m_filename);
+                    char* slash=strrchr(parent,'/');if(slash&&slash!=parent)*slash=0;
+                    if(R_FAILED(PopulateEntries(parent)))return -1;
+                    IndexEntries();BuildView();cursor=0;redraw=true;continue;
+                }
+                break;
+            }
+            if(key&BUTTON_SELECT){Search();BuildView();cursor=0;redraw=true;continue;}
+            if(key&BUTTON_Y){m_query[0]=0;BuildView();cursor=0;redraw=true;continue;}
+            if(!m_viewCount)continue;
+            if(key&BUTTON_X){
+                size_t entry=m_view[cursor];u64 id=EntryId(entry);
+                if(!ToggleFavorite(id,EntryHint(entry)))Alert("즐겨찾기 저장 실패 또는 폴더입니다.");
+                BuildView();cursor=std::max(0,std::min(cursor,int(m_viewCount)-1));redraw=true;continue;
+            }
+            if(key&BUTTON_A){
+                m_selected=m_view[cursor];
+                if(!(m_entries[m_selected].attributes&FS_ATTRIBUTE_DIRECTORY))return m_selected;
+                char previous[WUMIIBO_PATH_BYTES];strcpy(previous,m_filename);
+                if(!ConstructFileLocation()){m_selected=-1;continue;}
+                if(R_FAILED(PopulateEntries(m_filename))&&R_FAILED(PopulateEntries(previous)))return -1;
+                IndexEntries();m_selected=-1;BuildView();cursor=0;redraw=true;continue;
+            }
+            int delta=0;if(key&BUTTON_DOWN)++delta;if(key&BUTTON_UP)--delta;
+            if(key&BUTTON_LEFT)delta-=NO_OF_AMIIBOS_PER_PAGE;if(key&BUTTON_RIGHT)delta+=NO_OF_AMIIBOS_PER_PAGE;
+            if(delta){int n=m_viewCount;cursor=(cursor+delta)%n;if(cursor<0)cursor+=n;redraw=true;}
         }
-        if(key&BUTTON_DOWN)++movement;
-        if(key&BUTTON_UP)--movement;
-        if(key&BUTTON_LEFT)movement-=NO_OF_AMIIBOS_PER_PAGE;
-        if(key&BUTTON_RIGHT)movement+=NO_OF_AMIIBOS_PER_PAGE;
-        if(movement&&m_viewCount){int n=m_viewCount;cursor=(cursor+movement)%n;if(cursor<0)cursor+=n;redraw=true;}
     }
 }
-
 bool DirectoryLister::ConstructFileLocation()
 {
     if(m_selected < 0 || m_selected >= (int)m_readentries) return false;

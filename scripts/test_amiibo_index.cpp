@@ -1,0 +1,15 @@
+#include "../source/AmiiboIndex.h"
+#include <cassert>
+#include <cstring>
+int main(){
+ using namespace AmiiboIndex;
+ assert(Group("쭈니")==8);assert(Group("까미")==0);assert(Group("Mario")==26);
+ assert(Group("apple")==14);assert(Group("1")==40);
+ assert(Hit(0,294,20)==0);assert(Hit(0,294,189)==13);
+ assert(Hit(1,294,20)==14);assert(Hit(2,294,20)==27);assert(Hit(2,294,189)==40);
+ assert(Hit(0,279,20)==-1);assert(Header(300,10));
+ char n[81];DisplayName("쭈니.bin",n,sizeof(n));assert(!strcmp(n,"쭈니"));
+ DisplayName("마리오 [0000000000000002-2].bin",n,sizeof(n));assert(!strcmp(n,"마리오"));
+ DisplayName("링크 [시간의 오카리나].bin",n,sizeof(n));assert(!strcmp(n,"링크 [시간의 오카리나]"));
+ assert(Series(0x0214000100e40502ULL)==5);
+}
