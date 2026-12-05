@@ -3,11 +3,11 @@
 MainMenu::MainMenu(){
     m_selected = 0;
 
-    m_options.push_back("워미보 설치");
+    m_options.push_back("워미보 설치 안내");
     m_options.push_back("게임별 아미보 생성");
     m_options.push_back("워미보 켜기/끄기");
 
-    m_descriptions.push_back("최신 워미보를 설치합니다.");
+    m_descriptions.push_back("한국어판 설치 방법을 안내합니다.");
     m_descriptions.push_back("게임에서 사용할 아미보를 생성합니다.");
     m_descriptions.push_back("워미보 기능을 켜거나 끕니다.");
 }

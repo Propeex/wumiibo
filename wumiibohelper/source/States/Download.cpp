@@ -11,50 +11,15 @@ Download::~Download(){
 }
 
 void Download::OnStateEnter(App *app){
+    (void)app;
     m_textbuf = C2D_TextBufNew(500);
-    std::string s;
-    if(app->IsReboot()){
-        m_fullreboot = true;
-        m_rebootrequired = false;
-        auto havewumiibo = Utils::Misc::CheckWumiibo();
-        if(havewumiibo)
-            s = "설치 완료. B 버튼: 종료\n" \
-            "워미보가 활성화되면\n실물 아미보를 사용할 수 없습니다.\n" \
-            "실물 아미보를 사용하려면\n워미보를 비활성화하세요.";
-        else
-            s = "설치 확인 실패.\n수동으로 설치하세요.\nB 버튼: 종료";
-        SetString(s);
-        return;
-    }
-    if(!app->IsConnected()){
-        m_rebootrequired = false;
-        m_fullreboot = false;
-        s = "인터넷 연결이 없습니다. B 버튼: 돌아가기";
-        SetString(s);
-        return;
-    }
-    s = "최신 버전 다운로드 중...";
-    SetString(s);
-    worker.CreateThread([](Download &download, App *app) -> void {
-        auto& downloadmanager = app->GetDownloadManager();
-        auto& jsonmanager = app->GetJsonManager();
-        std::vector<uint8_t> tmp;
-        downloadmanager.GetUrl("https://api.github.com/repos/hax0kartik/wumiibo/releases/latest", tmp);
-        auto url = jsonmanager.ParseAndGetLatest(tmp);
-        downloadmanager.DownloadTo(url, "/luma/sysmodules", "0004013000004002.cxi");
-        Utils::Misc::EnableGamePatching();
-        std::string s = "다운로드 완료. 재부팅 중...";
-        download.SetString(s);
-        svcSleepThread(2e+9); // 2 secs
-    }, *this, app, 1024 * 1024 * 2); /* 2 MB should be enough */
-    m_rebootrequired = true;
+    m_fullreboot = false;
+    m_rebootrequired = false;
+    SetString("한국어판 개발 중입니다.\n검증된 설치 파일이 배포되기 전까지\n기존 워미보를 덮어쓰지 마세요.\nB 버튼: 돌아가기");
 }
 
 void Download::OnStateExit(App *app){
     (void)app;
-    while(!worker.IsDone()){
-        svcSleepThread(0.05e+9);
-    }
     C2D_TextBufDelete(m_textbuf);
     if(m_fullreboot){
         Utils::Misc::Reboot();

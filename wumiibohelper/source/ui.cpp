@@ -10,7 +10,10 @@ Result ui::Intialize(){
     C3D_Init(C3D_DEFAULT_CMDBUF_SIZE);
     C2D_Init(C2D_DEFAULT_MAX_OBJECTS);
     C2D_Prepare();
-    koreanFont = C2D_FontLoadSystem(CFG_REGION_KOR);
+    if (R_SUCCEEDED(cfguInit())) {
+        koreanFont = C2D_FontLoadSystem(CFG_REGION_KOR);
+        cfguExit();
+    }
     ui::g_RenderTarget.CreateRenderTargets();
     ui::Elements::Icon::GetInstance().Intialize();
     return 0;

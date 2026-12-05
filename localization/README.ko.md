@@ -1,25 +1,24 @@
 # Wumiibo 한국어판 개발 브랜치 (실험용)
+원본: https://github.com/hax0kartik/wumiibo (GPL-3.0). 원본 master 보존.
 
-원본: https://github.com/hax0kartik/wumiibo (GPL-3.0). 원본 master는 수정하지 않습니다.
+## 구현 상태
+- Helper 메뉴 및 게임 내 메뉴 한글화, 한국어 시스템 폰트 및 별도 GNU Unifont 한글 렌더러(완성형 11,172자, 호환 자모).
+- UTF-8 파일명과 UTF-16 FS 경로, 한글 우선 가나다순 정렬, 512개 목록 슬롯(상위 폴더 포함).
+- 게임 제목은 SMDH의 한국어 슬롯을 우선 사용하고 없으면 영문/일문을 표시합니다.
+- 한국닌텐도 카드 번호 및 내부 모델 번호를 대조하여 동물의 숲 아미보 451개 ID에 한국어 이름을 적용했습니다. 원본 New Leaf 목록은 448/479개 매핑되었습니다. 카드 목록 전사 및 실제 튀동숲 인게임 명칭은 추가 실기 검증이 필요합니다.
+- 아직 미대조인 ID는 untranslated-amiibos.json에 기록하고 영어 원문을 유지합니다. 정발되지 않은 게임/캐릭터에 가짜 한국어 이름을 만들지 않습니다.
+- 배포 전 빌드 및 구형 3DS 실기 테스트가 필요합니다. 설치용 바이너리를 검증하지 않았습니다.
 
-## 이번 작업
-- Helper 메뉴 번역 및 한국어 시스템 폰트 선택.
-- 게임 이름은 SMDH 한국어 슬롯(7)의 원문을 우선 사용하며 없는 경우 영문/일문을 표시합니다.
-- 동물의 숲 주민 후보 381개 ID를 원본 아미보 ID와 연계했습니다. 그중 81개는 한국닌텐도의 제1탄 카드 표기 및 ACNHAPI 다국어 이름을 대조해 적용합니다. 나머지는 검수 대기입니다. 정발 튀동숲 실기 이름과의 재대조, 카드별 ID/번호 대조, 특수 NPC 및 다른 시리즈 검수는 미완료입니다.
-- 이름만 변경하고 아미보 ID는 변경하지 않습니다. 기존 SD 데이터가 있어도 매핑을 적용합니다.
-- 게임 내 모듈의 한글 파일명/렌더링이 완료되기 전에는 이 브랜치의 Helper를 설치하지 마세요. 빌드 및 실기 테스트가 필요합니다.
-- Helper의 원본 다운로드 기능은 아직 upstream을 설치하므로 한국어판 배포에 사용하지 마세요.
+## 카드 자료 및 대조 방법
+1. 제1탄: https://assets.ctfassets.net/sjvy5j5nlcjk/1lyhVKS3vuZa3YhvcKWYcp/1b29ed06dcc1d309203656a32787f0e2/76e0f2416e708aaccf6eb85423ed94fd.pdf
+2. 제2탄: https://www.nintendo.com/kr/front_images/amibo/lineup/179/4a30f16b036ab69d09b7c7e2e305ee65.pdf
+3. 제3탄: https://www.nintendo.com/kr/front_images/amibo/lineup/167/0aa9c4c25c372b5d46b47f2a5384680e.pdf
+4. 제4탄: https://www.nintendo.com/kr/front_images/amibo/lineup/168/e9076e992a1a95131f230e5f49cba232.pdf
+5. amiibo+: https://www.nintendo.com/kr/front_images/amibo/lineup/180/494fa6db848889ffc65c21c41162a608.pdf
+6. 산리오: https://www.nintendo.com/kr/front_images/amibo/lineup/221/4a39e2cfd85ffc5042dff36ff477c183.pdf
+7. 피규어: https://www.nintendo.com/kr/amiibo/game/52
+8. ACNHAPI villagers.json: https://github.com/alexislours/ACNHAPI/blob/master/villagers.json (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/; ACNHAPI 기여자, 교차검증용 이름 매핑). 모동숲 자료를 튀동숲 공식 명칭의 단독 근거로 삼지 않습니다.
+9. 내부 모델 번호: 원본 jsons/amiibos.json의 ID. 카드 1~400번은 0x44~0x1d3, amiibo+ 1~50번은 0x2e7~0x318, 산리오 S1~S6은 0x319~0x31e 범위로 대조했습니다. 주요 기준 카드(히죽, 귀오미, 쭈니, 부케 등) 일치 검사 완료. 각 항목은 후속 검수 가능합니다.
 
-## 이름 자료
-- 한국닌텐도 제1탄 공식 카드 표: https://assets.ctfassets.net/sjvy5j5nlcjk/1lyhVKS3vuZa3YhvcKWYcp/1b29ed06dcc1d309203656a32787f0e2/76e0f2416e708aaccf6eb85423ed94fd.pdf
-- ACNHAPI villagers.json: https://github.com/alexislours/ACNHAPI/blob/master/villagers.json (데이터 CC BY 4.0, https://creativecommons.org/licenses/by/4.0/; ACNHAPI 기여자, 이름 매핑으로 재구성). 모여봐요 동물의 숲 자료이므로 튀어나와요 동물의 숲 정발 명칭의 최종 확인 자료로 단독 사용하지 않습니다.
-- 미검증 이름은 임의 번역하지 않고 영어 원문을 유지합니다. 검토 후보는 animal-crossing-review.json에 기록합니다.
-
-## 상태
-개발 중. 정식 배포 파일 없음. 구형 3DS 실기 테스트 미실시.
-
-## 게임 내 모듈 (두 번째 개발 커밋)
-- GNU Unifont 기반 한글 완성형 11,172자 및 호환 자모 렌더러를 추가합니다. 빌드 시 생성되는 비트맵 표(약 350 KiB)의 구형 3DS 메모리 영향은 미검증입니다.
-- UTF-8 파일명을 UTF-16 FS 경로로 변환하며, 목록을 한글 우선 가나다순으로 정렬합니다.
-- 목록 상한을 400에서 512로 확장하고 목록 화면을 11행으로 재배치합니다. 한 폴더 511개 파일까지 지원하는 설계이며 실기 검증이 필요합니다.
-- 빌드 도구 및 실제 하드웨어 테스트가 아직 없으므로 배포하지 않습니다.
+## 설치 안전
+개발용 브랜치입니다. 기존 영문 워미보 설치를 덮어쓰지 마세요. Helper가 upstream을 다운로드하지 않도록 설치 화면은 수동 설치 안내로 제한했습니다. 한국어 빌드 배포 전에는 설치하지 마세요.
