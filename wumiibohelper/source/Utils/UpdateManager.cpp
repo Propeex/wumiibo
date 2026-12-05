@@ -13,6 +13,7 @@
 #include <sys/stat.h>
 #include <algorithm>
 #include <new>
+#include <memory>
 #include <set>
 namespace Utils::Updates {
 namespace {
@@ -125,26 +126,55 @@ bool WriteFile(const std::string& path,const std::string& data){
     return ok;
 }
 bool MakeDirs(){return Dir("/3ds")&&Dir("/3ds/wumiibo")&&Dir(kRoot);}
-bool FileDigest(const std::string& path,std::string& hash,uint64_t& size,const Progress& progress){
-    FILE* f=fopen(path.c_str(),"rb");if(!f)return false;
-    Sha h;unsigned char buf[4096];size=0;if(progress)progress(0);
-    for(;;){size_t n=fread(buf,1,sizeof(buf),f);if(n){h.Add(buf,n);size+=n;if(progress)progress(size);}if(n<sizeof(buf))break;}
-    bool ok=!ferror(f);if(fclose(f)!=0)ok=false;hash=h.Finish();return ok&&ValidHash(hash);
-}
-bool VerifyFile(const std::string& path,uint64_t size,const std::string& hash,const Progress& progress){
+// Large sequential reads reduce SD/FS IPC overhead. Heap allocation avoids
+// enlarging the worker stack. Fall back to 4 KiB if memory is constrained.
+namespace {
+constexpr size_t kIoChunk=64*1024;
+bool ExactSize(const std::string& path,uint64_t size){
     struct stat st{};
-    if(stat(path.c_str(),&st)!=0||st.st_size<0||uint64_t(st.st_size)!=size)return false;
-    std::string actual;uint64_t n=0;return ValidHash(hash)&&FileDigest(path,actual,n,progress)&&n==size&&actual==hash;
+    return stat(path.c_str(),&st)==0&&S_ISREG(st.st_mode)&&st.st_size>=0&&uint64_t(st.st_size)==size;
 }
-bool CopyVerified(const std::string& from,const std::string& to,const std::string& hash,uint64_t size,const Progress& copy,const Progress& verify){
-    if(from==to)return VerifyFile(from,size,hash,verify);
+}
+bool FileDigest(const std::string& path,std::string& hash,uint64_t& size,const Progress& progress,const Cancel& cancel){
+    FILE* f=fopen(path.c_str(),"rb");if(!f)return false;
+    std::unique_ptr<unsigned char[]> heap(new(std::nothrow) unsigned char[kIoChunk]);
+    unsigned char small[4096];auto* buf=heap?heap.get():small;
+    const size_t cap=heap?kIoChunk:sizeof(small);
+    Sha h;size=0;bool ok=true;if(progress)progress(0);
+    for(;;){
+        if(cancel&&cancel()){ok=false;break;}
+        size_t n=fread(buf,1,cap,f);
+        if(n){h.Add(buf,n);size+=n;if(progress)progress(size);}
+        if(n<cap)break;
+    }
+    if(ferror(f))ok=false;if(fclose(f)!=0)ok=false;
+    hash=ok?h.Finish():std::string();return ok&&ValidHash(hash);
+}
+bool VerifyFile(const std::string& path,uint64_t size,const std::string& hash,const Progress& progress,const Cancel& cancel){
+    if(!ExactSize(path,size))return false;
+    std::string actual;uint64_t n=0;return ValidHash(hash)&&FileDigest(path,actual,n,progress,cancel)&&n==size&&actual==hash;
+}
+bool CopyVerified(const std::string& from,const std::string& to,const std::string& hash,uint64_t size,const Progress& copy,const Progress& verify,const Cancel& cancel){
+    if(from==to)return VerifyFile(from,size,hash,verify,cancel);
+    if(!ExactSize(from,size)||!ValidHash(hash)||(cancel&&cancel()))return false;
     FILE* in=fopen(from.c_str(),"rb");if(!in)return false;
     FILE* out=fopen(to.c_str(),"wb");if(!out){fclose(in);return false;}
-    unsigned char buf[4096];bool ok=true;uint64_t total=0;if(copy)copy(0);
-    for(;;){size_t n=fread(buf,1,sizeof(buf),in);if(n){total+=n;if(total>size||fwrite(buf,1,n,out)!=n){ok=false;break;}if(copy)copy(total);}if(n<sizeof(buf))break;}
+    std::unique_ptr<unsigned char[]> heap(new(std::nothrow) unsigned char[kIoChunk]);
+    unsigned char small[4096];auto* buf=heap?heap.get():small;
+    const size_t cap=heap?kIoChunk:sizeof(small);
+    bool ok=true;uint64_t total=0;if(copy)copy(0);
+    for(;;){
+        if(cancel&&cancel()){ok=false;break;}
+        size_t n=fread(buf,1,cap,in);
+        if(n){total+=n;if(total>size||fwrite(buf,1,n,out)!=n){ok=false;break;}if(copy)copy(total);}
+        if(n<cap)break;
+    }
     if(ferror(in))ok=false;if(fclose(in)!=0)ok=false;
     if(fflush(out)!=0)ok=false;if(fclose(out)!=0)ok=false;
-    return ok&&VerifyFile(to,size,hash,verify);
+    heap.reset();
+    // Validate the actual on-disk destination against the expected release
+    // hash. This also verifies the source bytes without a separate read.
+    return ok&&total==size&&VerifyFile(to,size,hash,verify,cancel);
 }
 bool Fetch(const std::string& url,const std::string& path,uint64_t max,const Cancel& cancel,const Progress& progress){
     if(url.rfind("https://raw.githubusercontent.com/Propeex/wumiibo/",0)!=0&&
@@ -227,7 +257,7 @@ std::string UpdateDatabase(const Cancel& cancel,const Status& status){
     FileSpec spec;if(!Spec(d["files"].as<JsonObject>(),"database.json",kDbMax,spec))return "잘못된 업데이트 정보\n기존 데이터 유지";
     const auto temp=std::string(kRoot)+"/db-download.tmp";std::string bytes;uint32_t parsed=0;
     status("데이터베이스 다운로드 및 검증 중");
-    bool ok=Fetch(Asset("database",remote,"database.json"),temp,spec.size,cancel,Phase(status,"DB 다운로드",spec.size))&&VerifyFile(temp,spec.size,spec.hash,Phase(status,"DB 무결성 검증",spec.size))&&ReadFile(temp,bytes,kDbMax)&&ValidateDb(bytes,current,parsed)&&parsed==remote;
+    bool ok=Fetch(Asset("database",remote,"database.json"),temp,spec.size,cancel,Phase(status,"DB 다운로드",spec.size))&&VerifyFile(temp,spec.size,spec.hash,Phase(status,"DB 무결성 검증",spec.size),cancel)&&ReadFile(temp,bytes,kDbMax)&&ValidateDb(bytes,current,parsed)&&parsed==remote;
     remove(temp.c_str());
     if(!ok||(cancel&&cancel()))return "다운로드 또는 검증 실패\n기존 데이터 유지";
     if(!CommitSlot(slot==0?1:0,bytes))return "데이터 저장 실패\n기존 데이터 유지";
@@ -257,18 +287,22 @@ bool PreparePrevious(uint32_t version,const Cancel& cancel,const Status& status)
         if(rename(tmp.c_str(),path.c_str())!=0)return false;
     }
     auto cia=dir+"/"+kFiles[0];
-    if(VerifyFile(cia,spec.size,spec.hash,Phase(status,"저장된 복구 CIA 검증",spec.size)))return true;
+    if(VerifyFile(cia,spec.size,spec.hash,Phase(status,"저장된 복구 CIA 검증",spec.size),cancel))return true;
+    if(cancel&&cancel())return false;
     status("이전 CIA 복구 파일 준비 중");
     auto partial=cia+".part";
-    // Reuse the user's installation CIA only if its published hash matches.
-    bool ok=VerifyFile("/cias/wumiibohelper.cia",spec.size,spec.hash,Phase(status,"기존 설치 CIA 검증",spec.size))&&
-        !(cancel&&cancel())&&CopyVerified("/cias/wumiibohelper.cia",partial,spec.hash,spec.size,
-          Phase(status,"이전 CIA 복구 파일 복사",spec.size),Phase(status,"복사된 복구 CIA 검증",spec.size));
+    // Copy once into a temporary file and verify the persisted bytes against
+    // the published digest. Never touch the user's original installation CIA.
+    bool ok=CopyVerified("/cias/wumiibohelper.cia",partial,spec.hash,spec.size,
+          Phase(status,"이전 CIA 복구 파일 복사",spec.size),Phase(status,"복사된 복구 CIA 검증",spec.size),cancel);
     if(!ok&&!(cancel&&cancel()))ok=Fetch(Asset("program",version,kFiles[0]),partial,spec.size,cancel,
-        Phase(status,"이전 CIA 복구 파일 다운로드",spec.size))&&VerifyFile(partial,spec.size,spec.hash,Phase(status,"다운로드된 복구 CIA 검증",spec.size));
+        Phase(status,"이전 CIA 복구 파일 다운로드",spec.size))&&VerifyFile(partial,spec.size,spec.hash,Phase(status,"다운로드된 복구 CIA 검증",spec.size),cancel);
     if(!ok||(cancel&&cancel())){remove(partial.c_str());return false;}
     if(remove(cia.c_str())!=0&&errno!=ENOENT)return false;
-    return rename(partial.c_str(),cia.c_str())==0&&VerifyFile(cia,spec.size,spec.hash,Phase(status,"복구 CIA 최종 검증",spec.size));
+    // The temporary file was just re-read and verified; rename within the
+    // same directory changes its name, not its contents. Snapshot verifies
+    // the file again before any actual installation or module modification.
+    return rename(partial.c_str(),cia.c_str())==0&&ExactSize(cia,spec.size);
 }
 }
 std::string StageProgram(const Cancel& cancel,const Status& status){
@@ -294,8 +328,8 @@ std::string StageProgram(const Cancel& cancel,const Status& status){
         const auto label=std::string("프로그램 ")+std::to_string(i+1)+"/3";
         status(label+" 준비 중");
         auto path=dir+"/"+kFiles[i];
-        if(!VerifyFile(path,specs[i].size,specs[i].hash,Phase(status,label+" 기존 파일 검증",specs[i].size))){
-            if(!Fetch(Asset("program",v,kFiles[i]),path+".part",specs[i].size,cancel,Phase(status,label+" 다운로드",specs[i].size))||!VerifyFile(path+".part",specs[i].size,specs[i].hash,Phase(status,label+" 무결성 검증",specs[i].size)))return "다운로드 또는 검증 실패\n기존 프로그램 유지";
+        if(!VerifyFile(path,specs[i].size,specs[i].hash,Phase(status,label+" 기존 파일 검증",specs[i].size),cancel)){
+            if(!Fetch(Asset("program",v,kFiles[i]),path+".part",specs[i].size,cancel,Phase(status,label+" 다운로드",specs[i].size))||!VerifyFile(path+".part",specs[i].size,specs[i].hash,Phase(status,label+" 무결성 검증",specs[i].size),cancel))return "다운로드 또는 검증 실패\n기존 프로그램 유지";
             if(remove(path.c_str())!=0&&errno!=ENOENT)return "준비 파일 교체 실패";
             if(rename((path+".part").c_str(),path.c_str())!=0)return "준비 파일 저장 실패";
         }
