@@ -17,16 +17,9 @@ void Initial::OnStateEnter(App *app){
     worker.CreateThread([](Initial& initial, App *app) -> void{
         auto& jsonmanager = app->GetJsonManager();
         auto& titlemanager = app->GetTitleManager();
-        auto& downloadmanager = app->GetDownloadManager();
-
-        std::string str = "인터넷 연결 확인 중";
-        if(app->IsConnected()){
-            str = "연결되었습니다.\n데이터를 받는 중입니다.";
-            initial.SetString(str);
-            downloadmanager.DownloadAmiibosJson();
-            downloadmanager.DownloadGamesIDJson();
-        }
-        str = "데이터 불러오는 중";
+        // Beta: use bundled or user-supplied validated data. Never overwrite local
+        // Korean compatibility files with the upstream English database at startup.
+        std::string str = "데이터 불러오는 중";
         initial.SetString(str);
         jsonmanager.ReadAmiibosJson();
         jsonmanager.ReadGamesIDJson();

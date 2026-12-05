@@ -2,40 +2,49 @@
 #include "ArduinoJson.h"
 #include "../KoreanNames.hpp"
 #include <algorithm>
+#include <cstdio>
+#include <cstring>
+
+// Prefer a valid local cache; fall back to the audited bundled database.
+static uint8_t* ReadDatabase(const char* cached, const char* bundled) {
+    const char* paths[] = {cached, bundled};
+    for (const char* path : paths) {
+        FILE* file = fopen(path, "rb");
+        if (!file) continue;
+        if (fseek(file, 0, SEEK_END) != 0) { fclose(file); continue; }
+        long size = ftell(file);
+        if (size <= 0 || size > 2 * 1024 * 1024 || fseek(file, 0, SEEK_SET) != 0) {
+            fclose(file); continue;
+        }
+        uint8_t* data = new uint8_t[size + 1]();
+        const size_t n = fread(data, 1, size, file);
+        fclose(file);
+        if (n == static_cast<size_t>(size)) {
+            DynamicJsonDocument check(1024 * 1024);
+            if (!deserializeJson(check, (const char*)data, n) && check.is<JsonObject>()) {
+                FILE* log = fopen("/3ds/wumiibo/database-scan.txt", "a");
+                if (log) { fprintf(log, "%s: %ld bytes\n", path, size); fclose(log); }
+                return data;
+            }
+        }
+        delete[] data;
+    }
+    return nullptr;
+}
 
 void Utils::JsonManager::ReadGamesIDJson(){
-    if(m_gamesidjsondata) return;
-    FILE *file = fopen("/3ds/wumiibo/gameids.json", "rb");
-    if(!file) /* fallback to romfs jsons */
-        file = fopen("romfs:/gameids.json", "rb");
-    int size = 0;
-    fseek(file, 0, SEEK_END);
-    size = ftell(file);
-    fseek(file, 0, 0);
-    m_gamesidjsondata = new uint8_t[size + 1]();
-    fread(m_gamesidjsondata, 1, size, file);
-    fclose(file);
+    if (!m_gamesidjsondata) m_gamesidjsondata = ReadDatabase("/3ds/wumiibo/gameids.json", "romfs:/gameids.json");
 }
 
 void Utils::JsonManager::ReadAmiibosJson(){
-    if(m_amiibosjsondata) return;
-    FILE *file = fopen("/3ds/wumiibo/amiibos.json", "rb");
-    if(!file) /* fallback to romfs jsons */
-        file = fopen("romfs:/amiibos.json", "rb");
-    int size = 0;
-    fseek(file, 0, SEEK_END);
-    size = ftell(file);
-    fseek(file, 0, 0);
-    m_amiibosjsondata = new uint8_t[size + 1]();
-    fread(m_amiibosjsondata, 1, size, file);
-    fclose(file);
+    if (!m_amiibosjsondata) m_amiibosjsondata = ReadDatabase("/3ds/wumiibo/amiibos.json", "romfs:/amiibos.json");
 }
 
 void Utils::JsonManager::PopulateAmiiboMap(const uint64_t *tids, size_t count){
     DynamicJsonDocument doc1(1 * 1024 * 1024);
     DynamicJsonDocument doc2(1 * 1024 * 1024);
-    deserializeJson(doc1, m_gamesidjsondata);
-    deserializeJson(doc2, m_amiibosjsondata);
+    if (!m_gamesidjsondata || !m_amiibosjsondata) return;
+    if (deserializeJson(doc1, m_gamesidjsondata) || deserializeJson(doc2, m_amiibosjsondata)) return;
 
     // Preserve verified Korean aliases even when an older cached list is loaded.
     struct KoreanAlias { const char* game; const char* id; };
@@ -58,7 +67,11 @@ void Utils::JsonManager::PopulateAmiiboMap(const uint64_t *tids, size_t count){
     for (JsonPair x : object){
         JsonArray y = x.value().as<JsonArray>();
         for(JsonVariant ids : y){
-            uint64_t id = strtoll(ids.as<char*>(), NULL, 16);
+            const char* rawId = ids.as<const char*>();
+            if (!rawId || strlen(rawId) != 18 || strncmp(rawId, "0x", 2) != 0) continue;
+            char* tail = nullptr;
+            uint64_t id = strtoull(rawId, &tail, 16);
+            if (!tail || *tail) continue;
             for(int i = 0; i < (int)count; i++){
                 if(tids[i] == id){
                     JsonArray amiibos = doc2[x.key().c_str()];
@@ -80,7 +93,7 @@ void Utils::JsonManager::PopulateAmiiboMap(const uint64_t *tids, size_t count){
                         const bool bk = !b.first.empty() && (unsigned char)b.first[0] >= 0x80;
                         return ak != bk ? ak : a.first < b.first;
                     });
-                    m_amiibomap[id] = vec;
+                    if (!vec.empty()) m_amiibomap[id] = std::move(vec);
                     break;
                 }
             }

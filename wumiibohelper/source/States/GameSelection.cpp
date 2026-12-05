@@ -14,6 +14,7 @@ GameSelection::~GameSelection(){
 void GameSelection::OnStateEnter(App *app){
     m_selected = 0;
     m_page = 0;
+    m_broken = false;
     m_textbuf = C2D_TextBufNew(2000);
 
     auto descs = app->GetTitleManager().GetTitleDescription();
@@ -57,7 +58,8 @@ void GameSelection::OnStateExit(App *app){
     m_amiibostexts.clear();
     m_amiibostexts.shrink_to_fit();
     /* Incase of menu, nothing happens */
-    app->SetTitle(app->GetJsonManager().GetCompatibleTitles()[m_selected]);
+    if (!m_broken && m_selected >= 0 && static_cast<size_t>(m_selected) < app->GetJsonManager().GetCompatibleTitlesCount())
+        app->SetTitle(app->GetJsonManager().GetCompatibleTitles()[m_selected]);
     C2D_TextBufDelete(m_textbuf);
 }
 

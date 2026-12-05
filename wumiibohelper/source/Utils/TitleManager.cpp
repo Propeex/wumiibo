@@ -1,23 +1,48 @@
 #include "TitleManager.hpp"
 #include "smdh.hpp"
+#include <cstdio>
+#include <sys/stat.h>
+#include <algorithm>
 void Utils::TitleManager::PopulateTitleList(){
-    u32 readcount = 0;
-    u64 gamecardid = 0;
+    delete[] m_titles;
+    m_titles = nullptr;
+    m_count = 0;
+    m_gamecardid = 0;
+    u32 count = 0, readcount = 0;
+    Result sdCount = AM_GetTitleCount(MEDIATYPE_SD, &count);
+    Result sdList = -1;
+    std::vector<u64> ids;
+    if (R_SUCCEEDED(sdCount) && count) {
+        ids.resize(count);
+        sdList = AM_GetTitleList(&readcount, MEDIATYPE_SD, count, ids.data());
+        if (R_SUCCEEDED(sdList) && readcount <= count) ids.resize(readcount);
+        else ids.clear();
+    }
     FS_CardType type;
-    Result ret = AM_GetTitleCount(MEDIATYPE_SD, &m_count);
-    if(ret != 0) return;
-    m_titles = new u64[m_count + 1];
-    ret = AM_GetTitleList(&readcount, MEDIATYPE_SD, m_count, m_titles);
-    if(ret != 0) return;
-    if(R_SUCCEEDED(FSUSER_GetCardType(&type))){
-        if(type == CARD_CTR && R_SUCCEEDED(AM_GetTitleList(nullptr, MEDIATYPE_GAME_CARD, 1, &gamecardid))){
-            readcount++;
-            m_titles[m_count] = gamecardid;
-            m_gamecardid = gamecardid;
+    Result cardType = FSUSER_GetCardType(&type);
+    Result cardList = -1;
+    if (R_SUCCEEDED(cardType) && type == CARD_CTR) {
+        u32 actual = 0;
+        u64 card = 0;
+        cardList = AM_GetTitleList(&actual, MEDIATYPE_GAME_CARD, 1, &card);
+        if (R_SUCCEEDED(cardList) && actual == 1 && card) {
+            m_gamecardid = card;
+            if (std::find(ids.begin(), ids.end(), card) == ids.end()) ids.push_back(card);
         }
     }
-    m_count = readcount;
-    return;
+    m_count = ids.size();
+    m_titles = new u64[m_count + 1]();
+    std::copy(ids.begin(), ids.end(), m_titles);
+    mkdir("/3ds/wumiibo", 0777);
+    FILE* log = fopen("/3ds/wumiibo/title-scan.txt", "w");
+    if (log) {
+        fprintf(log, "SD count=%08lX list=%08lX count=%lu read=%lu; card type=%08lX list=%08lX\n",
+            (unsigned long)sdCount, (unsigned long)sdList, (unsigned long)count, (unsigned long)readcount,
+            (unsigned long)cardType, (unsigned long)cardList);
+        for (auto id : ids) if ((id >> 32) == 0x00040000)
+            fprintf(log, "BASE %016llX\n", (unsigned long long)id);
+        fclose(log);
+    }
 }
 
 FS_Path fs_make_path_binary(const void* data, u32 size) {
@@ -35,45 +60,68 @@ void u16tou8(std::string &buf, const u16 *input, size_t bufsize) {
     delete[] data;
 }
 
-void Utils::TitleManager::PopulateIcons(uint64_t *titles, uint32_t count)
-{
-    static const u32 filepath[5] = {0x00000000, 0x00000000, 0x00000002, 0x6E6F6369, 0x00000000};
-    Handle filehandle;
-    SMDH smdh;
-    std::vector<uint8_t> data;
-    std::string descstr;
-    for(uint32_t i = 0; i < count; i++)
-    {
-        data.clear();
-        data.shrink_to_fit();
-        descstr.clear();
-        descstr.shrink_to_fit();
-        u32 mediatype = titles[i] == m_gamecardid ? MEDIATYPE_GAME_CARD : MEDIATYPE_SD;
-        u32 archivepath[4] = {(u32) (titles[i] & 0xFFFFFFFF), (u32) ((titles[i] >> 32) & 0xFFFFFFFF), mediatype, 0x00000000};
-        if(R_SUCCEEDED(FSUSER_OpenFileDirectly(&filehandle, ARCHIVE_SAVEDATA_AND_CONTENT, 
-            fs_make_path_binary(archivepath, sizeof(archivepath)), fs_make_path_binary(filepath, sizeof(filepath)), FS_OPEN_READ, 0))) 
-        {
-            u32 bytesRead = 0;
-            if(R_SUCCEEDED(FSFILE_Read(filehandle, &bytesRead, 0, &smdh, sizeof(SMDH))) && bytesRead == sizeof(SMDH)) 
-            {
-                if(smdh.magic[0] == 'S' && smdh.magic[1] == 'M' && smdh.magic[2] == 'D' && smdh.magic[3] == 'H')
-                {
-                    // SMDH language slot 7 is Korean. Use publisher-supplied Korean title, not a translation.
-                    const u16* title = smdh.titles[7].shortdescription;
-                    if (!title[0]) title = smdh.titles[1].shortdescription;
-                    if (!title[0]) title = smdh.titles[0].shortdescription;
-                    u16 terminated[0x41] = {};
-                    memcpy(terminated, title, 0x40 * sizeof(u16));
-                    u16tou8(descstr, terminated, 0x100);
-                    for(int i = 0; i < 0x480; i++)
-                        data.push_back(smdh.smallicon[i]);
-                    m_smdhvector.push_back(data);
-                    m_descvector.push_back(descstr);
-                }
-            }
-            FSFILE_Close(filehandle);
+static std::string FallbackTitle(u64 id) {
+    switch (id) {
+        case 0x0004000000086500ULL: return "튀어나와요 동물의 숲";
+        case 0x0004000000199000ULL: return "튀어나와요 동물의 숲 amiibo+";
+        case 0x0004000000188E00ULL: return "파이어 엠블렘 if";
+        case 0x00040000001D7500ULL: return "털실 커비 이야기 플러스";
+        default: {
+            char text[32];
+            snprintf(text, sizeof(text), "ID: %016llX", (unsigned long long)id);
+            return text;
         }
     }
+}
+
+void Utils::TitleManager::PopulateIcons(uint64_t *titles, uint32_t count)
+{
+    static const u32 filepath[5] = {0, 0, 2, 0x6E6F6369, 0};
+    m_smdhvector.clear();
+    m_descvector.clear();
+    FILE* log = fopen("/3ds/wumiibo/title-scan.txt", "a");
+    for (uint32_t i = 0; i < count; ++i) {
+        SMDH smdh = {};
+        std::vector<uint8_t> data(0x480, 0);
+        // Keep exactly one description/icon per compatible ID, including read failures.
+        // Otherwise the upstream implementation silently drops games and shifts indices.
+        std::string descstr = FallbackTitle(titles[i]);
+        u32 media = titles[i] == m_gamecardid ? MEDIATYPE_GAME_CARD : MEDIATYPE_SD;
+        u32 archivepath[4] = {(u32)titles[i], (u32)(titles[i] >> 32), media, 0};
+        Handle filehandle = 0;
+        Result ret = FSUSER_OpenFileDirectly(&filehandle, ARCHIVE_SAVEDATA_AND_CONTENT,
+            fs_make_path_binary(archivepath, sizeof(archivepath)),
+            fs_make_path_binary(filepath, sizeof(filepath)), FS_OPEN_READ, 0);
+        Result read = -1;
+        u32 bytesRead = 0;
+        bool valid = false;
+        if (R_SUCCEEDED(ret)) {
+            read = FSFILE_Read(filehandle, &bytesRead, 0, &smdh, sizeof(SMDH));
+            FSFILE_Close(filehandle);
+            valid = R_SUCCEEDED(read) && bytesRead == sizeof(SMDH) && memcmp(smdh.magic, "SMDH", 4) == 0;
+            if (valid) {
+                const u16* name = smdh.titles[7].shortdescription;
+                if (!name[0]) name = smdh.titles[1].shortdescription;
+                if (!name[0]) name = smdh.titles[0].shortdescription;
+                u16 terminated[0x41] = {};
+                memcpy(terminated, name, 0x40 * sizeof(u16));
+                std::string decoded;
+                u16tou8(decoded, terminated, 0x100);
+                if (!decoded.empty()) descstr = decoded;
+                std::copy(smdh.smallicon, smdh.smallicon + 0x480, data.begin());
+            }
+        }
+        if (!valid) {
+            // A visible checker tile for titles whose SMDH icon is unavailable.
+            for (size_t j=0; j<data.size(); j+=2) { data[j]=0xEF; data[j+1]=0x7B; }
+        }
+        m_smdhvector.push_back(std::move(data));
+        m_descvector.push_back(descstr);
+        if (log) fprintf(log, "MATCH %016llX media=%lu open=%08lX read=%08lX bytes=%lu smdh=%d\n",
+            (unsigned long long)titles[i], (unsigned long)media, (unsigned long)ret,
+            (unsigned long)read, (unsigned long)bytesRead, valid ? 1 : 0);
+    }
+    if (log) fclose(log);
 }
 
 void Utils::TitleManager::ConvertIconsToC2DImage(std::vector<C2D_Image> &images, std::vector<C3D_Tex*> &texs){

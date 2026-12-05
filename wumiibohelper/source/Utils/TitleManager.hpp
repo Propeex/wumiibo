@@ -17,9 +17,9 @@ namespace Utils{
             void ConvertIconsToC2DImage(std::vector<C2D_Image> &images, std::vector<C3D_Tex*> &texs);
 
         private:
-            uint64_t *m_titles;
-            uint32_t m_count;
-            uint64_t m_gamecardid;
+            uint64_t *m_titles = nullptr;
+            uint32_t m_count = 0;
+            uint64_t m_gamecardid = 0;
             std::vector<std::vector<uint8_t>> m_smdhvector;
             std::vector<std::string> m_descvector;
     };
