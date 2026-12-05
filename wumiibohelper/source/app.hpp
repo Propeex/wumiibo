@@ -6,6 +6,7 @@
 #include "States/GameSelection.hpp"
 #include "States/AmiiboSelection.hpp"
 #include "States/Toggle.hpp"
+#include "States/RegistryCheck.hpp"
 #include "Utils/TitleManager.hpp"
 #include "Utils/JsonManager.hpp"
 #include "Utils/DownloadManager.hpp"
@@ -41,6 +42,7 @@ class App{
         GameSelection m_gameselection;
         AmiiboSelection m_amiiboselection;
         Toggle m_toggle;
+        RegistryCheck m_registrycheck;
         ui::State *m_currstate = nullptr;
         Utils::TitleManager m_titlemanager;
         Utils::JsonManager m_jsonmanager;

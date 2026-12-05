@@ -22,6 +22,7 @@ class GameSelection : public ui::State{
 
         /* UI */
         C2D_TextBuf m_textbuf;
+        C2D_Text m_checkHelp;
         std::vector<C2D_Image> m_images;
         std::vector<C3D_Tex*> m_texs;
         std::vector<C2D_Text> m_descriptiontexts;

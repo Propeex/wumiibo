@@ -36,6 +36,8 @@ void GameSelection::OnStateEnter(App *app){
         C2D_TextOptimize(&m_amiibostexts[i]);
     }
 
+    ui::ParseText(&m_checkHelp, m_textbuf, "A: 목록  X: 아미보 파일 검사  B: 뒤로");
+    C2D_TextOptimize(&m_checkHelp);
     if(descs.size() <= 0){
         m_descriptiontexts.resize(1);
         m_amiibostexts.resize(1);
@@ -80,6 +82,8 @@ std::optional<ui::States> GameSelection::HandleEvent(){
     if(kDown & KEY_B)
         return ui::States::MainMenu;
 
+    if((kDown & KEY_X) && !m_broken)
+        return ui::States::RegistryCheck;
     if((kDown & KEY_A) && !m_broken)
         return ui::States::AmiiboSelection;
 
@@ -108,6 +112,7 @@ void GameSelection::RenderLoop(){
     C2D_SceneBegin(bottom);
     C2D_TargetClear(bottom, C2D_Color32(0xEC, 0xF0, 0xF1, 0xFF));
     ui::Elements::DrawBars(ui::Screen::Bottom);
+    if (!m_broken) C2D_DrawText(&m_checkHelp, C2D_AlignCenter, 160, 220, 1.0f, 0.4f, 0.4f);
     float x = 13.0f, y = 15.0f;
     for(int i = 0; i < NO_OF_ICONS_PER_PAGE && (m_page * NO_OF_ICONS_PER_PAGE) + i < (int)m_images.size(); i++){
         if(x + m_images[(m_page * NO_OF_ICONS_PER_PAGE) + i].subtex->width > 320.0f){

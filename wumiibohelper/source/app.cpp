@@ -61,6 +61,9 @@ void App::ChangeState(auto newstate){
         case ui::AmiiboSelection:
             m_currstate = &m_amiiboselection;
             break;
+        case ui::RegistryCheck:
+            m_currstate = &m_registrycheck;
+            break;
         case ui::ToggleState:
             m_currstate = &m_toggle;
             break;

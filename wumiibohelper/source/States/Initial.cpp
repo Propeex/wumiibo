@@ -11,7 +11,7 @@ Initial::~Initial(){
 
 void Initial::OnStateEnter(App *app){
     m_textbuf = C2D_TextBufNew(1000);
-    m_renderedMessage.clear();
+    m_progress.Begin();
     std::string str = "초기화 중";
     SetString(str);
     m_broken = false;
@@ -35,14 +35,19 @@ void Initial::OnStateEnter(App *app){
         initial.SetString(str);
         if (initial.m_cancel.load()) return;
         titlemanager.PopulateIcons(filteredtitles, filteredtitlescount);
+        size_t all = 0, completed = 0;
+        for (size_t i = 0; i < filteredtitlescount; ++i)
+            all += Utils::CountRegistryItems(jsonmanager.GetAmiibosForTitles(filteredtitles[i]));
         for (size_t idx = 0; idx < filteredtitlescount; ++idx) {
             if (initial.m_cancel.load()) break;
             auto tid = filteredtitles[idx];
             const auto& name = titlemanager.GetTitleDescription()[idx];
-            initial.SetString("아미보 자동 등록 중\n" + name + "\n" + std::to_string(idx + 1) + "/" + std::to_string(filteredtitlescount));
+            initial.m_progress.SetGame(name, idx+1, filteredtitlescount, completed, all);
             const auto result = Utils::RegisterGameAmiibos("/wumiibo", tid, jsonmanager.GetAmiibosForTitles(tid),
-                [&initial] { return initial.m_cancel.load(); });
+                [&initial] { return initial.m_cancel.load(); },
+                [&initial](Utils::RegistryPhase phase, const Utils::RegistryResult& r) { initial.m_progress.Publish(phase, r); });
             app->SetRegistration(tid, result);
+            completed += std::min(result.required, result.existing + result.created + result.failed);
         }
     }, *this, app);
     if (!started) {
@@ -78,23 +83,9 @@ void Initial::RenderLoop(){
     C2D_SceneBegin(bottom);
     C2D_TargetClear(bottom, C2D_Color32(0xEC, 0xF0, 0xF1, 0xFF));
     ui::Elements::DrawBars(ui::Screen::Bottom);
-    LightLock_Lock(&m_lock);
-    if (m_renderedMessage != m_message) {
-        C2D_TextBufClear(m_textbuf);
-        m_renderedMessage = m_message;
-        ui::ParseText(&m_text, m_textbuf, m_renderedMessage.c_str());
-        C2D_TextOptimize(&m_text);
-    }
-    float height = 0, width = 0;
-    C2D_TextGetDimensions(&m_text, 0.5f, 0.5f, &width, &height);
-    auto y = (ui::Dimensions::GetHeight() - height) / 2;
-    C2D_DrawText(&m_text, C2D_AlignCenter, 160.0f, y, 1.0f, 0.5f, 0.5f);
-    LightLock_Unlock(&m_lock);
+    m_progress.Render(m_textbuf, m_text);
 }
 
 void Initial::SetString(const std::string &str){
-    LightLock_Lock(&m_lock);
-    m_message = str;
-    // Only the render thread parses GPU text.
-    LightLock_Unlock(&m_lock);
+    m_progress.Message(str);
 }

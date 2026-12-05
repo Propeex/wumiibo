@@ -16,7 +16,7 @@ namespace ui
     {
         Initial, MainMenu,
         Download, GameSelection, ToggleState,
-        AmiiboSelection
+        AmiiboSelection, RegistryCheck
     };
 
     namespace Dimensions

@@ -5,6 +5,7 @@
 #include <cstdio>
 #include "../ui.hpp"
 #include "../workerthread.hpp"
+#include "RegistryProgressView.hpp"
 #include "../Utils/DownloadManager.hpp"
 class Initial : public ui::State{
     public:
@@ -19,7 +20,7 @@ class Initial : public ui::State{
         void SetBroken(bool broken) { m_broken = broken; };
 
     private:
-        std::string m_message, m_renderedMessage;
+        RegistryProgressView m_progress;
         LightLock m_lock;
         bool m_broken = false;
     std::atomic<bool> m_cancel{false};
