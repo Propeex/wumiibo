@@ -58,7 +58,9 @@ bool Extract(FILE* cia,const Entry& e,const std::string& temp,const Cancel& canc
     if(!cia||!e.offset||(cancel&&cancel())||fseek(cia,static_cast<long>(e.offset),SEEK_SET)!=0)return false;
     std::string bytes;bytes.resize(e.size);
     if(fread(bytes.data(),1,bytes.size(),cia)!=bytes.size()||Digest(bytes)!=e.hash)return false;
-    return WriteFile(temp,bytes)&&VerifyFile(temp,e.size,e.hash,{},cancel);
+    // Image data is optional; verify source bytes once and require a
+    // successful complete write, rather than re-reading every texture.
+    return WriteFile(temp,bytes);
 }
 }
 bool Sync(const Updates::Cancel& cancel,const Updates::Status& status,bool online){
@@ -111,7 +113,15 @@ bool Sync(const Updates::Cancel& cancel,const Updates::Status& status,bool onlin
     // Same expected catalogue and all names present: no individual file
     // operations or receipt rewriting. Count alone cannot detect swaps;
     // comparing names from the SAME readdir pass costs no extra SD calls.
-    if(ReadFile(Complete,localMark,128)&&localMark==expected&&AllPresent(rows,present))return true;
+    const bool knownComplete=ReadFile(Complete,localMark,128)&&localMark==expected;
+    // v1 is the original, unchanged resource set. Existing names are
+    // sufficient even if an earlier interrupted pass lost its receipts.
+    const bool original=expected==marker&&marker=="273458f9e65bf09c5e8c71b07c72d0695d74326528e178776d87dac809526254"&&
+        !([&]{struct stat st{};return stat(Remote,&st)==0;}());
+    if((knownComplete||original)&&AllPresent(rows,present)){
+        if(!knownComplete)Save(Complete,expected);
+        return true;
+    }
     auto receipts=LoadReceipts();
     FILE* cia=nullptr;
     bool triedCia=false,changed=false,networkFailed=false;
@@ -124,7 +134,7 @@ bool Sync(const Updates::Cancel& cancel,const Updates::Status& status,bool onlin
         const bool exists=present.count(e.name)!=0;
         // Receipts are written only after successful content verification.
         // Trust the previously verified hash while the filename remains.
-        if(exists&&found!=receipts.end()&&found->second.hash==e.hash){++done;continue;}
+        if(exists&&(original||(found!=receipts.end()&&found->second.hash==e.hash))){++done;continue;}
         bool ok=exists&&Info(target,e.size,stamp)&&VerifyFile(target,e.size,e.hash,{},cancel);
         if(!ok){
             if(status)status("아미보 이미지 확인 "+std::to_string(done+1)+"/"+std::to_string(rows.size())+"\n추출 "+std::to_string(extracted)+" / 다운로드 "+std::to_string(downloaded));

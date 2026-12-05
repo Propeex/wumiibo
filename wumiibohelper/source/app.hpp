@@ -19,6 +19,8 @@ class App{
     public:
         void Intialize(bool recovery=false);
         bool IsRecovery() const{return m_recovery;}
+        bool IsImageUpdate() const{return m_imageUpdate;}
+        void SetImageUpdate(bool value){m_imageUpdate=value;}
         bool IsDatabaseUpdate() const{return m_databaseUpdate;}
         void SetDatabaseUpdate(bool value){m_databaseUpdate=value;}
         void RunLoop();
@@ -50,7 +52,7 @@ class App{
 
         std::map<uint64_t, Utils::RegistryResult> m_registry;
         uint64_t m_currenttitle = 0;
-        bool m_recovery=false,m_databaseUpdate=false;
+        bool m_recovery=false,m_databaseUpdate=false,m_imageUpdate=false;
         bool m_connected = false;
         bool m_reboot = false;
 };

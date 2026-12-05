@@ -8,11 +8,13 @@ MainMenu::MainMenu(){
     m_options.push_back("게임별 아미보 목록");
     m_options.push_back("워미보 켜기/끄기");
     m_options.push_back("데이터베이스 업데이트");
+    m_options.push_back("이미지 관리 (선택)");
 
     m_descriptions.push_back("GitHub에서 프로그램 업데이트를 확인합니다.");
     m_descriptions.push_back("자동 등록한 게임과 아미보를 확인합니다.");
     m_descriptions.push_back("워미보 기능을 켜거나 끕니다.");
     m_descriptions.push_back("한국어 이름과 호환 게임 DB를 갱신합니다.");
+    m_descriptions.push_back("필요할 때만 누락 이미지를 준비합니다.");
 }
 
 MainMenu::~MainMenu() {}
@@ -60,6 +62,7 @@ std::optional<ui::States> MainMenu::HandleEvent(){
     if(kDown & KEY_A){
         switch(m_selected){
             case 0:
+                m_app->SetImageUpdate(false);
                 m_app->SetDatabaseUpdate(false);
                 return ui::States::Download;
                 break;
@@ -70,7 +73,12 @@ std::optional<ui::States> MainMenu::HandleEvent(){
                 return ui::States::ToggleState;
                 break;
             case 3:
+                m_app->SetImageUpdate(false);
                 m_app->SetDatabaseUpdate(true);
+                return ui::States::Download;
+            case 4:
+                m_app->SetDatabaseUpdate(false);
+                m_app->SetImageUpdate(true);
                 return ui::States::Download;
         }
     }

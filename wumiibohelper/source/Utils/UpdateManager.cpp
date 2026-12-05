@@ -1,5 +1,4 @@
 #include "UpdateManager.hpp"
-#include "ImageCache.hpp"
 #include "ProgramTransaction.hpp"
 #include "UpdateEta.hpp"
 #include <3ds.h>
@@ -314,10 +313,7 @@ std::string UpdateDatabase(const Cancel& cancel,const Status& status){
     DynamicJsonDocument current(2*1024*1024);uint32_t local=0;int slot=-1;
     if(!LoadDb(current,local,slot))return "기존 데이터 확인 실패";
     if(remote==0)return "아직 배포된 DB 업데이트가 없습니다."; 
-    if(remote<=local){
-        const bool images=Images::Sync(cancel,status,true);
-        return images?"현재 데이터베이스가 최신입니다.":"DB 최신 / 이미지 일부 준비 실패";
-    }
+    if(remote<=local)return "현재 데이터베이스가 최신입니다.";
     if(!d["min_app"].is<uint32_t>()||d["min_app"].as<uint32_t>()>kAppVersion)return "프로그램 업데이트가 먼저 필요합니다.";
     FileSpec spec;if(!Spec(d["files"].as<JsonObject>(),"database.json",kDbMax,spec))return "잘못된 업데이트 정보\n기존 데이터 유지";
     const auto temp=std::string(kRoot)+"/db-download.tmp";std::string bytes;uint32_t parsed=0;
@@ -326,8 +322,7 @@ std::string UpdateDatabase(const Cancel& cancel,const Status& status){
     remove(temp.c_str());
     if(!ok||(cancel&&cancel()))return "다운로드 또는 검증 실패\n기존 데이터 유지";
     if(!CommitSlot(slot==0?1:0,bytes))return "데이터 저장 실패\n기존 데이터 유지";
-    const bool images=Images::Sync(cancel,status,true);
-    return images?"데이터베이스 업데이트 완료\n앱을 종료하고 다시 실행하세요.":"DB 업데이트 완료\n이미지 일부 준비 실패\n다시 확인하면 복구됩니다.";
+    return "데이터베이스 업데이트 완료\n앱을 종료하고 다시 실행하세요.";
 }
 bool HasPendingProgram(){std::string s;return ReadFile(std::string(kRoot)+"/pending",s,32)&&!s.empty();}
 bool HasRollback(){struct stat st{};return stat((std::string(kRoot)+"/rollback.json").c_str(),&st)==0;}
@@ -398,17 +393,13 @@ std::string StageProgram(const Cancel& cancel,const Status& status){
     status("GitHub 프로그램 버전 확인 중");
     if(!ChannelManifest("program",text,d,v,cancel))return "업데이트 확인 실패\n기존 버전 유지";
     if(v==0)return "아직 배포된 프로그램 업데이트가 없습니다.";
-    if(v<=kAppVersion){
-        const bool images=Images::Sync(cancel,status,true);
-        return images?"현재 프로그램이 최신입니다.":"프로그램 최신 / 이미지 일부 준비 실패";
-    }
+    if(v<=kAppVersion)return "현재 프로그램이 최신입니다.";
     if(v>65535||!d["min_recovery"].is<uint32_t>()||d["min_recovery"].as<uint32_t>()>kAppVersion)return "복구 프로그램을 먼저 갱신해야 합니다.";
     FileSpec specs[3];for(int i=0;i<3;++i)if(!Spec(d["files"].as<JsonObject>(),kFiles[i],kMax[i],specs[i]))return "잘못된 업데이트 정보";
     u64 installedId=kTitle;AM_TitleInfo installed{};
     if(R_FAILED(AM_GetTitleInfo(MEDIATYPE_SD,1,&installedId,&installed))||
        installed.titleID!=kTitle||installed.version!=kAppVersion)
         return "현재 설치 버전 확인 실패\n기존 프로그램 유지";
-    const bool images=Images::Sync(cancel,status,true);
     if(cancel&&cancel())return "업데이트 취소";
     std::string error;
     if(!PreparePrevious(installed.version,cancel,status,error)){
@@ -447,7 +438,7 @@ std::string StageProgram(const Cancel& cancel,const Status& status){
     if(cancel&&cancel())return "업데이트 취소";
     if(!WriteFile(dir+"/manifest.json",text)||!VerifyFile(dir+"/manifest.json",text.size(),Digest(text))||
        !WriteFile(pending,std::to_string(v)))return "준비 정보 저장 실패";
-    return images?"다운로드 및 검증 완료\nA: 설치 시작  B: 취소\n기존 프로그램은 변경하지 않았습니다.":"다운로드 및 검증 완료\n이미지 일부 미준비\nA: 설치 시작  B: 취소";
+    return "다운로드 및 검증 완료\nA: 설치 시작  B: 취소\n기존 프로그램은 변경하지 않았습니다.";
 }
 }
 
@@ -644,9 +635,27 @@ bool CandidateMatches(const BackupInfo& b){
 }
 
 }
+namespace {
+bool SupersededJournal(const BackupInfo& b){
+    if(envIsHomebrew()||kAppVersion<=b.next)return false;
+    uint32_t installed=0;
+    if(!CurrentVersion(installed)||installed!=kAppVersion)return false;
+    // This patch leaves the v144/v145 module byte-identical (CI enforces).
+    if(Exists(Active)==Exists(Disabled))return false;
+    return VerifyFile(Exists(Active)?Active:Disabled,144384,
+        "fc5b9bb4ec0736dab7e2df03835492e05c17f194e272a3ecad76ab9c2bd0ee1a");
+}
+bool ArchiveSuperseded(){
+    const auto saved=Journal+".superseded";
+    if(Exists(saved))return false; // preserve existing archived records
+    if(!Remove(Pending)||!Remove(CiaAttempted))return false;
+    return rename(Journal.c_str(),saved.c_str())==0;
+}
+}
 bool NeedsRecoveryScreen(){
     if(!HasRollback())return envIsHomebrew()&&HasPendingProgram();
     BackupInfo b;bool valid=LoadJournal(b);
+    if(valid&&SupersededJournal(b)&&ArchiveSuperseded())return false;
     const bool candidate=valid&&kAppVersion==b.next&&CandidateMatches(b);
     return DecideBoot(true,valid,candidate,candidate,envIsHomebrew())==BootDecision::Recover;
 }
