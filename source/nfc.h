@@ -4,6 +4,7 @@
 #include "AmiiboFile.h"
 #include "TagState.h"
 #include "Configuration.h"
+#include "ScanLifecycle.h"
 extern "C"
 {
     #include "input.h"
@@ -13,12 +14,20 @@ extern "C"
 class NFC
 {
     public:
+        NFC(){LightLock_Init(&m_tagLock);}
         void ReadConfiguration();
+        void LockTag(){LightLock_Lock(&m_tagLock);}
+        void UnlockTag(){LightLock_Unlock(&m_tagLock);}
+        void EndScan(int state);
+        void BeginScan();
+        void NotifyTag();
+        void MarkSelected(const char* path);
+        const char* GetActivePath() const{return m_activePath;}
+        bool Presented() const{return m_scan.Presented();}
         void CreateHidThread();
         void FreeUpThreads();
         static void StartMenu();
         static void FinishMenu();
-        static void DrawMenu(NFC *nfc);
         static void DisplayError(const char *str);
         DirectoryLister *GetDirectory(){
             return &m_directory;
@@ -67,6 +76,18 @@ class NFC
         TagState m_state;
         Handle m_taginrange;
         Handle m_tagoutofrange;
-        u64 m_lastcommandtime;
+        u64 m_lastcommandtime=0;
+        LightLock m_tagLock;
+        ScanLifecycle m_scan;
+        char m_activePath[WUMIIBO_PATH_BYTES]{};
         Configuration m_config;
+};
+// Keep tag data, event transitions and the active write path consistent.
+class NfcTagGuard {
+public:
+    explicit NfcTagGuard(NFC& nfc):nfc(nfc){nfc.LockTag();}
+    ~NfcTagGuard(){nfc.UnlockTag();}
+    NfcTagGuard(const NfcTagGuard&)=delete;
+private:
+    NFC& nfc;
 };

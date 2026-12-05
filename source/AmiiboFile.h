@@ -23,7 +23,8 @@ class AmiiboFile
             return m_parsed > 0;
         }
         void Reset(){
-            m_parsed = 0; // Is Enough
+            m_parsed = 0;
+            m_haschanged = 0;
         }
 
         bool HasChanged() {

@@ -66,29 +66,25 @@ void IPC::Debug(u32 *cmdbuf, char *str)
 
 void IPC::HandleCommands(NFC* nfc)
 {
+    NfcTagGuard lock(*nfc);
     u32 *cmdbuf = getThreadCommandBuffer();
     u16 cmdid = cmdbuf[0] >> 16;
     Debug(cmdbuf, "Recieved");
     
-    if(cmdid != 0xF && cmdid != 0xD && m_hasCalled0xC)
-    {
-        logPrintf("Updating last Update time\n");
-        nfc->UpdateLastCommandTime(osGetTime()); 
-    }
-    
-    else if(cmdid == 0xF || cmdid == 0xD)
-    {
-        if(nfc->GetAmiibo()->HasParsed() && (nfc->GetTagState() == TagStates::Scanning || nfc->GetTagState() == TagStates::ScanningStopped))
-        {
-            nfc->UpdateSignal(1);
-            svcSignalEvent(*nfc->GetInRangeEvent());
-        }
+    if(cmdid!=0xF&&cmdid!=0xD)nfc->UpdateLastCommandTime(osGetTime());
+    // A stopped scan must never respond with the previously loaded identity.
+    const bool tagCommand=(cmdid==7||cmdid==9||cmdid==0x10||cmdid==0x11||
+        (cmdid>=0x13&&cmdid<=0x1B)||(cmdid>=0x401&&cmdid<=0x407));
+    if(tagCommand&&!nfc->GetAmiibo()->HasParsed()){
+        cmdbuf[0]=IPC_MakeHeader(cmdid,1,0);
+        cmdbuf[1]=0xC8C1760A;
+        return;
     }
     switch(cmdid)
     {
         case 1: // Initalize
         {
-            nfc->SetTagState(TagStates::ScanningStopped);
+            nfc->EndScan(TagStates::ScanningStopped);
             cmdbuf[0] = IPC_MakeHeader(cmdid, 1, 0);
             cmdbuf[1] = 0;
             break;
@@ -96,7 +92,7 @@ void IPC::HandleCommands(NFC* nfc)
 
         case 2: // Finalize
         {
-            nfc->SetTagState(TagStates::Uninitialized);
+            nfc->EndScan(TagStates::Uninitialized);
             cmdbuf[0] = IPC_MakeHeader(cmdid, 1, 0);
             cmdbuf[1] = 0;
             break;
@@ -111,6 +107,7 @@ void IPC::HandleCommands(NFC* nfc)
 
         case 4: // StopCommunication
         {
+            nfc->EndScan(TagStates::ScanningStopped);
             cmdbuf[1] = 0;
             cmdbuf[0] = IPC_MakeHeader(cmdid, 1, 0);
             break;
@@ -119,7 +116,7 @@ void IPC::HandleCommands(NFC* nfc)
         case 5: // StartTagScanning
         {
             cmdbuf[1] = 0;
-            nfc->SetTagState(TagStates::Scanning);
+            nfc->BeginScan();
             cmdbuf[0] = IPC_MakeHeader(cmdid, 1, 0);
             break;
         }
@@ -144,7 +141,7 @@ void IPC::HandleCommands(NFC* nfc)
 
         case 8: // ResetTagState
         {
-            nfc->SetTagState(TagStates::OutOfRange);
+            nfc->EndScan(TagStates::OutOfRange);
             cmdbuf[0] = IPC_MakeHeader(cmdid, 1, 0);
             cmdbuf[1] = 0;
             break;
@@ -152,11 +149,11 @@ void IPC::HandleCommands(NFC* nfc)
 
         case 9: // UpdateStoredAmiiboData
         {
-            char *str = nfc->GetDirectory()->GetSelectedFileLocation();
+            const char *str = nfc->GetActivePath();
             nfc->GetAmiibo()->SaveDecryptedFile();
             Result ret = nfc->GetAmiibo()->WriteDecryptedFile(str);
             cmdbuf[0] = IPC_MakeHeader(cmdid, 1, 0);
-            cmdbuf[1] = 0;
+            cmdbuf[1] = ret;
             break;
         }
 
@@ -171,7 +168,6 @@ void IPC::HandleCommands(NFC* nfc)
 
         case 0xC: // GetTagOutOfRange
         {   
-            m_hasCalled0xC = 1; 
             cmdbuf[0] = IPC_MakeHeader(cmdid, 1, 2);
             cmdbuf[1] = 0;
             cmdbuf[2] = 0;
@@ -183,19 +179,8 @@ void IPC::HandleCommands(NFC* nfc)
         {
             cmdbuf[0] = IPC_MakeHeader(cmdid, 2, 0);
             cmdbuf[1] = 0;
+            nfc->NotifyTag();
             cmdbuf[2] = nfc->GetTagState(false);
-            if(nfc->GetTagState() == TagStates::Scanning && nfc->GetAmiibo()->HasParsed())
-            {
-                nfc->SetTagState(TagStates::InRange);
-                svcSignalEvent(*nfc->GetInRangeEvent());
-            }
-
-            if(nfc->GetAmiibo()->HasChanged())
-            {
-                svcClearEvent(*nfc->GetOutOfRangeEvent());
-                svcSignalEvent(*nfc->GetInRangeEvent());
-            }
-
             break;
         }
 
@@ -261,12 +246,15 @@ void IPC::HandleCommands(NFC* nfc)
             plaindata->appDataConfig.titleid = bswap_64(info.programId);
             plaindata->appDataConfig.appid = bswap_32(appid);
             plaindata->flag |= 0x20u;
+            if(size>sizeof(plaindata->AppData)){
+                cmdbuf[0]=IPC_MakeHeader(cmdid,1,0);cmdbuf[1]=0xC8C1760A;break;
+            }
             memcpy(&plaindata->AppData[0], (void*)bufptr, size);
-            char *str = nfc->GetDirectory()->GetSelectedFileLocation();
+            const char *str = nfc->GetActivePath();
             nfc->GetAmiibo()->SaveDecryptedFile();
             Result ret = nfc->GetAmiibo()->WriteDecryptedFile(str);
             cmdbuf[0] = IPC_MakeHeader(cmdid, 1, 0);
-            cmdbuf[1] = 0;
+            cmdbuf[1] = ret;
             break;
         }
 
@@ -290,10 +278,13 @@ void IPC::HandleCommands(NFC* nfc)
         case 0x16: // WriteAppData
         {
             Amiibo_PlainData *plaindata = nfc->GetAmiibo()->GetPlainData();
+            if(cmdbuf[1]>sizeof(plaindata->AppData)){
+                cmdbuf[0]=IPC_MakeHeader(cmdid,1,0);cmdbuf[1]=0xC8C1760A;break;
+            }
             memcpy(&plaindata->AppData[0], (void*)cmdbuf[11], cmdbuf[1]);
             cmdbuf[0] = IPC_MakeHeader(cmdid, 1, 0);
             cmdbuf[1] = 0;
-            char *str = nfc->GetDirectory()->GetSelectedFileLocation();
+            const char *str = nfc->GetActivePath();
             nfc->GetAmiibo()->SaveDecryptedFile();
             Result ret = nfc->GetAmiibo()->WriteDecryptedFile(str);
             break;
@@ -381,7 +372,7 @@ void IPC::HandleCommands(NFC* nfc)
             plaindata->flag = 0;
             cmdbuf[0] = IPC_MakeHeader(cmdid, 1, 0);
             cmdbuf[1] = 0;
-            char *str = nfc->GetDirectory()->GetSelectedFileLocation();
+            const char *str = nfc->GetActivePath();
             nfc->GetAmiibo()->SaveDecryptedFile();
             Result ret = nfc->GetAmiibo()->WriteDecryptedFile(str);
             break;
@@ -433,7 +424,7 @@ void IPC::HandleCommands(NFC* nfc)
             plaindata->flag &= 0xDFu;
             cmdbuf[0] = IPC_MakeHeader(cmdid, 1, 0);
             cmdbuf[1] = 0;
-            char *str = nfc->GetDirectory()->GetSelectedFileLocation();
+            const char *str = nfc->GetActivePath();
             nfc->GetAmiibo()->SaveDecryptedFile();
             Result ret = nfc->GetAmiibo()->WriteDecryptedFile(str);
             break;

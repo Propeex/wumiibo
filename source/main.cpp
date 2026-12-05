@@ -167,6 +167,10 @@ int main() {
                     reply_target = 0;
                     continue;
                 }
+                {
+                    NfcTagGuard lock(nfc);
+                    nfc.EndScan(TagStates::Uninitialized);
+                }
                 svcCloseHandle(hndList[request_index]);
                 hndList[request_index] = hndList[nmbActiveHandles-1];
                 nmbActiveHandles--;

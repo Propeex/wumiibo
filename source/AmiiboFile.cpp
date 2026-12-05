@@ -31,11 +31,12 @@ Result AmiiboFile::WriteDecryptedFile(const char *name)
    if(!MakeUtf8Path(name, pathStorage, path)) return -1;
    Result ret = FSUSER_OpenFileDirectly(&fshandle, ARCHIVE_SDMC, fsMakePath(PATH_EMPTY, NULL), path, FS_OPEN_WRITE | FS_OPEN_CREATE, 0);
    if(ret) return ret;
-   ret = FSFILE_Write(fshandle, NULL, 0, m_decrypteddata, 540, 0);
-   if(ret) return ret;
-   ret = FSFILE_Close(fshandle);
-   if(ret) return ret;
-   return 0;
+   u32 written=0;
+   ret = FSFILE_Write(fshandle,&written,0,m_decrypteddata,540,FS_WRITE_FLUSH);
+   Result close=FSFILE_Close(fshandle);
+   if(R_FAILED(ret))return ret;
+   if(R_FAILED(close))return close;
+   return written==540?0:-1;
 }
 
 void AmiiboFile::GenerateRandomUID()
@@ -54,6 +55,9 @@ int AmiiboFile::ParseDecryptedFile()
    if(m_decrypteddata[0x02] != 0xF || m_decrypteddata[0x3] != 0xE0)
       return -2;
 
+   m_plaindata = {};
+   m_identityblock = {};
+   m_taginfo = {};
    memcpy((u8*)&m_identityblock, (u8*)&m_decrypteddata[0x1DC], 8);
   
    // Next 6 lines just bswap a u32

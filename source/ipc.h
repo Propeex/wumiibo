@@ -10,5 +10,5 @@ class IPC
     protected:
         void Debug(u32 *cmdbuf, char *str);
     private:
-        uint8_t m_hasCalled0xC;
+        
 };
