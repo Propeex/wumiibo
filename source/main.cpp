@@ -78,11 +78,13 @@ extern "C"
     void __libc_fini_array(void);
 
     void initSystem(void (*retAddr)(void)) {
-        __libc_init_array();
+        // Initialize newlib TLS, synchronization and heap before C++ constructors.
+        // Modern libstdc++ constructors can call getenv/__getreent.
         __sync_init();
         __system_initSyscalls();
         __system_allocateHeaps();
         __appInit();
+        __libc_init_array();
     }
 
     void __ctru_exit(int rc) {
