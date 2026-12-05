@@ -193,3 +193,10 @@
 - 0.8.2→0.8.3 테스트 릴리스는 아직 0개이며 채널 version 0 유지. 기존 정확한 v130/v131 artifact를 변경하거나 재빌드하지 않는다. 현재 GitHub 연결에는 릴리스 생성/바이너리 첨부 기능이 없어 수동 게시 필요. 다음 개발 작업은 별도 버전 132로 진행.
 - SeriesCatalog.h: 게임 루트별 .kr-series-v1, 타이틀 ID/고정 크기 UTF-8 파일명/ID/체크섬 검증. CIA 최초 등록/기존 캐시 마이그레이션/수동 복구에서 생성, 기존 유효 캐시 재사용, DB 신규 등록 때는 추가된 항목만 반영. 게임 중 CXI는 목록 파일만 청크 단위로 읽고 분류용 BIN 대량 읽기를 제거. 최대 511개 루트 파일을 기록하며 초과/외부 변경/하위 폴더/미등록 파일 및 손상/부재 목록은 기타 파일에서 탐색 가능. 외부 변경은 명시 검사/복구 전까지 자동 추적하지 않음. 즐겨찾기 토글 시에는 선택한 파일만 다시 읽음. 기존 BIN/UID/NFC 코드 변경 없음.
 - 호스트 등록 테스트에 인덱스 형식/체크섬/손상 재생성 및 빠른 재실행 검사 추가. 구형 기기 메모리/목차 렌더링 및 실제 시리즈 탐색은 미검증. 목차 깨짐은 사진 확인 후 별도 수정.
+
+
+## 2026-12-06 — 업데이트 테스트 자동 배포 성공
+- 사용자가 PAT의 Workflows 권한을 수정한 후 [게시 CI 47554369232](https://github.com/Propeex/wumiibo/actions/runs/47554369232) 성공. 두 원본 artifact SHA256 및 manifest 검증, 3개 prerelease 생성, 10개 release asset 재다운로드 및 원본 byte 비교, 채널 활성화 push까지 전부 완료. 원인은 Workflows 권한 부족으로 추정되며 권한 수정 후 성공 확인.
+- [program-v130](https://github.com/Propeex/wumiibo/releases/tag/program-v130), [program-v131](https://github.com/Propeex/wumiibo/releases/tag/program-v131), [database-v3](https://github.com/Propeex/wumiibo/releases/tag/database-v3). 채널 활성 커밋 d02bd0a3635833f250c185d29f285cf4057a7142, program 131 / DB 3. 공개 asset 크기/해시와 채널 manifest 일치. 실기 미검증 시험 배포이며 안정 릴리스 아님.
+- 실기 순서: 기존 SD 백업 후 v130 CIA/CXI를 수동 설치하고 재부팅, DB 2→3 확인/재실행 확인, 프로그램 업데이트 A 다운로드 및 검증→A 설치→B 종료→본체 재부팅→v0.8.3-beta 및 정상 실행 확인. 오류 시 메시지 기록, 기존 백업 보존, 전원 차단 강제 시험 금지. 롤백 성공은 아직 미확인. 기존 DB v3가 이미 설치된 기기는 DB 신규 업데이트 시험을 별도로 구분.
+- 0.8.4 분류 인덱스 커밋 57b2c3189ecdb3562461841fe20815d8f4617c90의 [CI 47553952928](https://github.com/Propeex/wumiibo/actions/runs/47553952928) 전 단계 성공. v132는 별도 개발 후보로 보존하고 업데이트 채널을 132로 올리지 않음. 게임 내 한글 목차 및 실제 인덱스 성능은 실기 미확인. 원본 master 변경 없음.
