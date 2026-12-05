@@ -74,7 +74,7 @@ void IPC::HandleCommands(NFC* nfc)
     if(cmdid!=0xF&&cmdid!=0xD)nfc->UpdateLastCommandTime(osGetTime());
     // A stopped scan must never respond with the previously loaded identity.
     const bool tagCommand=(cmdid==7||cmdid==9||cmdid==0x10||cmdid==0x11||
-        (cmdid>=0x13&&cmdid<=0x1B)||(cmdid>=0x401&&cmdid<=0x407));
+        (cmdid>=0x13&&cmdid<=0x18)||cmdid==0x1A||cmdid==0x1B||(cmdid>=0x401&&cmdid<=0x407));
     if(tagCommand&&!nfc->GetAmiibo()->HasParsed()){
         cmdbuf[0]=IPC_MakeHeader(cmdid,1,0);
         cmdbuf[1]=0xC8C1760A;
@@ -123,7 +123,7 @@ void IPC::HandleCommands(NFC* nfc)
 
         case 6: // StopTagScanning
         {
-            nfc->SetTagState(TagStates::ScanningStopped);
+            nfc->EndScan(TagStates::ScanningStopped);
             cmdbuf[1] = 0;
             cmdbuf[0] = IPC_MakeHeader(cmdid, 1, 0);
             break;
@@ -141,7 +141,11 @@ void IPC::HandleCommands(NFC* nfc)
 
         case 8: // ResetTagState
         {
-            nfc->EndScan(TagStates::OutOfRange);
+            // Preserve the mounted bytes for any final write in this scan.
+            // The presented selection is consumed on the next start/stop.
+            nfc->SetTagState(TagStates::OutOfRange);
+            svcClearEvent(*nfc->GetInRangeEvent());
+            svcSignalEvent(*nfc->GetOutOfRangeEvent());
             cmdbuf[0] = IPC_MakeHeader(cmdid, 1, 0);
             cmdbuf[1] = 0;
             break;

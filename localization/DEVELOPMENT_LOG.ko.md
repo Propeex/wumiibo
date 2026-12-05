@@ -125,3 +125,7 @@
 ## 베타8 개발 — NFC 세션 수명 및 커맨드 간소화
 - ScanLifecycle: 사용자가 선택한 태그는 한 번만 알림, 다음 스캔/Stop/Finalize/Reset/IPC 세션 종료에서 이전 태그 제거. 기존 4초 비활성 OutOfRange 신호는 한 번만 전달하고 명시적 세션 종료까지 쓰기 데이터 보존. 구형 event thread가 게임의 in-range event를 직접 소비하는 무한 wait 제거. 정상 API 흐름과 쓰기 지속성은 실기 검증 필요. 3dbrew NFC:GetTagState 및 ResetTagScanState 참조(Reset은 원래 코드 OutOfRange 동작을 유지하며 선택을 해제, 게임별 차이 검증 필요).
 - LightLock으로 NFC IPC/태그 선택/이벤트 처리 보호. 파일 탐색 경로와 실제 선택한 BIN 쓰기 경로 분리. 유효한 태그 없이 데이터/쓰기 IPC 호출 시 에러, appdata 길이 체크, 새 태그 파싱 시 이전 구조 초기화. 직접 아미보 목록 진입, 기존 중지/UID 변경 메뉴 제거. 호출 단축키 유지. 호스트 selection lifecycle 테스트 추가; CIA/CXI 통합 배포 전 CI 및 실기 필요.
+
+## 베타8 개발 — ETA 수정 및 NFC 종료 경계 보완
+- StopTagScanning에서도 반드시 EndScan 호출. ResetTagScanState는 기존 OutOfRange 의미 유지하되 현재 세션 최종 쓰기용 데이터 보존, 다음 Start/Stop에서 이전 선택 소비. 초기화 구조 요청 0x19는 태그 guard에서 제외. 실기별 호출 순서 확인 필요.
+- RegistrationEta: 렌더링 프레임의 경과 시간으로 처리 속도를 계속 재계산하던 방식 제거, 완료 개수 증가 시점의 측정값만 EWMA로 평활화. 표시 시에는 해당 표본으로부터 경과를 차감, 작업이 실제 완료되기 전 0초 표시 안 함. 표본 3개 이상 후 표시. 실제 쓰기 속도 변화 시 ETA가 다시 증가할 수 있으며 정확한 시간 보장하지 않음. 호스트 ETA 테스트 추가.

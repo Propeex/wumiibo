@@ -17,6 +17,8 @@ jobs:
       run: python3 scripts/check_localization.py
     - name: Test automatic registration (host)
       run: g++ -std=c++17 -Wall -Wextra -Werror scripts/test_registry.cpp wumiibohelper/source/Utils/AutoRegister.cpp -o /tmp/test_registry && /tmp/test_registry
+    - name: Test registration ETA (host)
+      run: g++ -std=c++17 -Wall -Wextra -Werror scripts/test_eta.cpp -o /tmp/test_eta && /tmp/test_eta
     - name: Test NFC selection lifecycle (host)
       run: g++ -std=c++17 -Wall -Wextra -Werror scripts/test_scan_lifecycle.cpp -o /tmp/test_scan && /tmp/test_scan
     - name: Test Korean initial search (host)
