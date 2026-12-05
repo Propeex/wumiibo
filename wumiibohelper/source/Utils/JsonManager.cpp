@@ -37,6 +37,17 @@ void Utils::JsonManager::PopulateAmiiboMap(const uint64_t *tids, size_t count){
     deserializeJson(doc1, m_gamesidjsondata);
     deserializeJson(doc2, m_amiibosjsondata);
 
+    // Original Korean New Leaf (CTR-P-EGDK) was missing upstream.
+    // Keep the alias even when a cached or upstream gameids.json is loaded.
+    JsonArray newLeaf = doc1["animal-crossing-new-leaf"].as<JsonArray>();
+    if (!newLeaf.isNull()) {
+        bool found = false;
+        for (JsonVariant entry : newLeaf) {
+            const char* titleId = entry.as<const char*>();
+            if (titleId && strtoull(titleId, nullptr, 16) == 0x0004000000086500ULL) found = true;
+        }
+        if (!found) newLeaf.add("0x0004000000086500");
+    }
     JsonObject object = doc1.as<JsonObject>();
     for (JsonPair x : object){
         JsonArray y = x.value().as<JsonArray>();
