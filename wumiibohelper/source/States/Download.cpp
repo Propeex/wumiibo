@@ -2,7 +2,7 @@
 #include "../app.hpp"
 #include "../Utils/UpdateManager.hpp"
 void Download::OnStateEnter(App* app){
-    m_recovery=app->Is복구 실행기();m_database=app->IsDatabaseUpdate();
+    m_recovery=app->IsRecovery();m_database=app->IsDatabaseUpdate();
     m_running=m_attempted=false;m_cancel.store(false);m_rendered.clear();
     m_buf=C2D_TextBufNew(1500);
     if(m_recovery){
