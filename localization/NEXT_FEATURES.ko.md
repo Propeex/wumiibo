@@ -55,3 +55,6 @@
 - 프로그램 업데이트: 본 앱의 TLS 다운로드/해시 검증/staging, 독립 Recovery CIA(0004000000DF1200)를 통해 이전 CIA/활성 또는 비활성 CXI/선택적 3DSX 백업, journal, AM 설치, 실패 복원 시도. exact backup 필요: SD:/cias/wumiibohelper.cia 및 SD:/cias/program-manifest.json을 남긴다. Recovery 앱 설치 경로 SD:/cias/wumiiborecovery.cia. 복구 경로 SD:/3ds/wumiibo/update/rollback/ 및 rollback.json. CXI 활성 파일 SD:/luma/sysmodules/0004013000004002.cxi, 비활성 wumiibo.cxi. SD:/3ds/wumiibohelper/wumiibohelper.3dsx는 선택적 복구용, 없으면 설치하지 않음.
 - GitHub 채널 updates/program.json, updates/database.json은 0(게시된 버전 없음). 버전별 release asset과 CI 생성 manifest를 실기 검증 후 게시한다. 미검증 자동 설치 대상으로 게시하지 않음. TLS/AM/전원차단 및 실제 업데이트 성공/복원은 아직 실기 검증되지 않음. 정전 및 AM 다운그레이드 실패에는 수동 FBI 백업 설치 필요. 프로그램과 DB 업데이트는 독립.
 - 기존 데이터와 UI 검증 기록을 보존하고, 실제 CI/실기 확인과 미확인 기능을 구별한다.
+
+## 베타7 최종 CI
+- 47545015686 전체 성공, artifact 15943262280. 중간 실기 테스트 없이 통합 설치 1회 검증. 상세 설치와 체크리스트 PROJECT.ko.md, 릴리스/복구 UPDATES.ko.md. 프로그램/DB 채널은 실기 전 미게시; 실제 업데이트 성공 및 롤백은 추후 릴리스 검증 필요. CI 성공과 실기를 구분한다.
