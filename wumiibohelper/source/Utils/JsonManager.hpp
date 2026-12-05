@@ -15,9 +15,12 @@ namespace Utils{
             auto GetCompatibleTitlesCount() { return m_amiibomap.size(); };
             auto GetNumberofCompatibleAmiibos(uint64_t tid) { return m_amiibomap[tid].size(); };
             auto& GetAmiibosForTitles(uint64_t tid) { return m_amiibomap[tid]; };
+            const auto& GetKoreanTitles() const {return m_titles;}
+            uint32_t GetDatabaseVersion() const {return m_dbversion;}
             std::string ParseAndGetLatest(const std::vector<uint8_t> &data);
         private:
-            uint8_t *m_gamesidjsondata = nullptr, *m_amiibosjsondata = nullptr;
+            std::map<uint64_t,std::string> m_titles;
+            uint32_t m_dbversion=0;
             std::map<uint64_t, std::vector<std::pair<std::string, std::string>>> m_amiibomap;
             uint64_t *m_compatibletids = nullptr;
     };

@@ -1,6 +1,7 @@
 #pragma once
 #include <vector>
 #include <string>
+#include <map>
 #include <3ds.h>
 #include <citro3d.h>
 #include <citro2d.h>
@@ -12,7 +13,7 @@ namespace Utils{
             void PopulateTitleList();
             uint64_t *GetTitleList(){ return m_titles; };
             auto GetSize(){ return m_count; };
-            void PopulateIcons(uint64_t *titles, uint32_t count);
+            void PopulateIcons(uint64_t *titles, uint32_t count, const std::map<uint64_t,std::string>& koreanTitles);
             auto& GetTitleDescription(){ return m_descvector; };
             void ConvertIconsToC2DImage(std::vector<C2D_Image> &images, std::vector<C3D_Tex*> &texs);
 

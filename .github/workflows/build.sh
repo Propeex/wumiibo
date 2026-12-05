@@ -36,6 +36,8 @@ sha256sum /build_dir/0004013000004002/0004013000004002.cxi > /build_dir/debug-sy
 
 
 #Build helper
+python3 scripts/generate_database.py
+cp /etc/ssl/certs/ca-certificates.crt wumiibohelper/romfs/ca-bundle.crt
 cd wumiibohelper
 make clean && make -j
 mv wumiibohelper.3dsx ../0004013000004002/wumiibohelper.3dsx

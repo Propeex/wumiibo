@@ -1,0 +1,244 @@
+#include "UpdateManager.hpp"
+#include <3ds.h>
+#include <curl/curl.h>
+#include <mbedtls/sha256.h>
+#include <mbedtls/version.h>
+#include <cstdio>
+#include <cstdlib>
+#include <cstring>
+#include <cerrno>
+#include <malloc.h>
+#include <sys/stat.h>
+#include <algorithm>
+#include <set>
+namespace Utils::Updates {
+namespace {
+struct Sha {
+    mbedtls_sha256_context ctx;
+    bool ok;
+    Sha(){mbedtls_sha256_init(&ctx);
+#if MBEDTLS_VERSION_MAJOR >= 3
+        ok=mbedtls_sha256_starts(&ctx,0)==0;
+#else
+        ok=mbedtls_sha256_starts_ret(&ctx,0)==0;
+#endif
+    }
+    ~Sha(){mbedtls_sha256_free(&ctx);}
+    void Add(const void* p,size_t n){
+#if MBEDTLS_VERSION_MAJOR >= 3
+        ok=ok&&mbedtls_sha256_update(&ctx,static_cast<const unsigned char*>(p),n)==0;
+#else
+        ok=ok&&mbedtls_sha256_update_ret(&ctx,static_cast<const unsigned char*>(p),n)==0;
+#endif
+    }
+    std::string Finish(){
+        unsigned char h[32]{};
+#if MBEDTLS_VERSION_MAJOR >= 3
+        ok=ok&&mbedtls_sha256_finish(&ctx,h)==0;
+#else
+        ok=ok&&mbedtls_sha256_finish_ret(&ctx,h)==0;
+#endif
+        if(!ok)return {};
+        char out[65]{};for(int i=0;i<32;++i)snprintf(out+i*2,3,"%02x",h[i]);
+        return out;
+    }
+};
+bool Dir(const std::string& p){if(mkdir(p.c_str(),0777)==0)return true;struct stat st{};return stat(p.c_str(),&st)==0&&S_ISDIR(st.st_mode);}
+bool Id(const char* s,size_t n,bool prefix){
+    if(!s||strlen(s)!=n)return false;
+    size_t i=0;if(prefix){if(s[0]!='0'||s[1]!='x')return false;i=2;}
+    for(;i<n;++i)if(!strchr("0123456789abcdefABCDEF",s[i]))return false;
+    return true;
+}
+bool Name(const char* s){return s&&*s&&strlen(s)<=160;}
+std::string Slot(int slot){return std::string(kRoot)+"/db-"+std::to_string(slot)+".slot";}
+bool ReadSlot(int i,std::string& data){
+    std::string envelope;
+    if(!ReadFile(Slot(i),envelope,kDbMax+65)||envelope.size()<66||envelope[64]!='\n')return false;
+    auto hash=envelope.substr(0,64);data=envelope.substr(65);
+    return ValidHash(hash)&&Digest(data)==hash;
+}
+struct Socket {
+    void* buf=nullptr;bool net=false,curl=false;
+    Socket(){
+        buf=memalign(0x1000,0x100000);
+        if(buf&&R_SUCCEEDED(socInit(static_cast<u32*>(buf),0x100000))){
+            net=true;curl=curl_global_init(CURL_GLOBAL_DEFAULT)==CURLE_OK;
+        }
+    }
+    ~Socket(){if(curl)curl_global_cleanup();if(net)socExit();free(buf);}
+};
+struct Sink {FILE* f;uint64_t max,written=0;const Cancel* cancel;};
+size_t WriteNet(char* p,size_t a,size_t b,void* arg){
+    auto& s=*static_cast<Sink*>(arg);
+    if(a&&b>SIZE_MAX/a)return 0;size_t n=a*b;
+    if((s.cancel&&*s.cancel&&(*s.cancel)())||n>s.max-s.written)return 0;
+    size_t w=fwrite(p,1,n,s.f);s.written+=w;return w;
+}
+int Transfer(void* arg,curl_off_t,curl_off_t,curl_off_t,curl_off_t){
+    auto* c=static_cast<const Cancel*>(arg);return c&&*c&&(*c)()?1:0;
+}
+}
+std::string Digest(const std::string& data){Sha s;s.Add(data.data(),data.size());return s.Finish();}
+bool ValidHash(const std::string& h){return h.size()==64&&h.find_first_not_of("0123456789abcdef")==std::string::npos;}
+bool ReadFile(const std::string& path,std::string& data,size_t max){
+    FILE* f=fopen(path.c_str(),"rb");if(!f)return false;
+    bool ok=fseek(f,0,SEEK_END)==0;long n=ok?ftell(f):-1;
+    ok=ok&&n>=0&&uint64_t(n)<=max&&fseek(f,0,SEEK_SET)==0;
+    if(ok){data.resize(n);ok=fread(data.data(),1,data.size(),f)==data.size();}
+    if(fclose(f)!=0)ok=false;if(!ok)data.clear();return ok;
+}
+bool WriteFile(const std::string& path,const std::string& data){
+    FILE* f=fopen(path.c_str(),"wb");if(!f)return false;
+    bool ok=fwrite(data.data(),1,data.size(),f)==data.size();
+    if(fflush(f)!=0)ok=false;if(fclose(f)!=0)ok=false;
+    return ok;
+}
+bool MakeDirs(){return Dir("/3ds")&&Dir("/3ds/wumiibo")&&Dir(kRoot);}
+bool FileDigest(const std::string& path,std::string& hash,uint64_t& size){
+    FILE* f=fopen(path.c_str(),"rb");if(!f)return false;
+    Sha h;unsigned char buf[4096];size=0;
+    for(;;){size_t n=fread(buf,1,sizeof(buf),f);if(n){h.Add(buf,n);size+=n;}if(n<sizeof(buf))break;}
+    bool ok=!ferror(f);if(fclose(f)!=0)ok=false;hash=h.Finish();return ok&&ValidHash(hash);
+}
+bool VerifyFile(const std::string& path,uint64_t size,const std::string& hash){
+    std::string actual;uint64_t n=0;return ValidHash(hash)&&FileDigest(path,actual,n)&&n==size&&actual==hash;
+}
+bool CopyVerified(const std::string& from,const std::string& to,const std::string& hash,uint64_t size){
+    if(from==to)return VerifyFile(from,size,hash);
+    FILE* in=fopen(from.c_str(),"rb");if(!in)return false;
+    FILE* out=fopen(to.c_str(),"wb");if(!out){fclose(in);return false;}
+    unsigned char buf[4096];bool ok=true;uint64_t total=0;
+    for(;;){size_t n=fread(buf,1,sizeof(buf),in);if(n){total+=n;if(total>size||fwrite(buf,1,n,out)!=n){ok=false;break;}}if(n<sizeof(buf))break;}
+    if(ferror(in)||fclose(in)!=0)ok=false;
+    if(fflush(out)!=0)ok=false;if(fclose(out)!=0)ok=false;
+    return ok&&VerifyFile(to,size,hash);
+}
+bool Fetch(const std::string& url,const std::string& path,uint64_t max,const Cancel& cancel){
+    if(url.rfind("https://raw.githubusercontent.com/Propeex/wumiibo/",0)!=0&&
+       url.rfind("https://github.com/Propeex/wumiibo/releases/download/",0)!=0)return false;
+    Socket socket;if(!socket.curl)return false;
+    FILE* f=fopen(path.c_str(),"wb");if(!f)return false;
+    CURL* c=curl_easy_init();if(!c){fclose(f);return false;}
+    Sink sink{f,max,0,&cancel};
+    curl_easy_setopt(c,CURLOPT_URL,url.c_str());curl_easy_setopt(c,CURLOPT_USERAGENT,"Wumiibo-KR/0.7");
+    curl_easy_setopt(c,CURLOPT_SSL_VERIFYPEER,1L);curl_easy_setopt(c,CURLOPT_SSL_VERIFYHOST,2L);
+    curl_easy_setopt(c,CURLOPT_CAINFO,"romfs:/ca-bundle.crt");
+    curl_easy_setopt(c,CURLOPT_PROTOCOLS,(long)CURLPROTO_HTTPS);
+    curl_easy_setopt(c,CURLOPT_REDIR_PROTOCOLS,(long)CURLPROTO_HTTPS);
+    curl_easy_setopt(c,CURLOPT_FOLLOWLOCATION,1L);curl_easy_setopt(c,CURLOPT_MAXREDIRS,4L);
+    curl_easy_setopt(c,CURLOPT_FAILONERROR,1L);
+    curl_easy_setopt(c,CURLOPT_CONNECTTIMEOUT,15L);curl_easy_setopt(c,CURLOPT_TIMEOUT,300L);
+    curl_easy_setopt(c,CURLOPT_LOW_SPEED_LIMIT,64L);curl_easy_setopt(c,CURLOPT_LOW_SPEED_TIME,25L);
+    curl_easy_setopt(c,CURLOPT_WRITEFUNCTION,WriteNet);curl_easy_setopt(c,CURLOPT_WRITEDATA,&sink);
+    curl_easy_setopt(c,CURLOPT_XFERINFOFUNCTION,Transfer);curl_easy_setopt(c,CURLOPT_XFERINFODATA,&cancel);
+    curl_easy_setopt(c,CURLOPT_NOPROGRESS,0L);
+    const auto r=curl_easy_perform(c);long code=0;curl_easy_getinfo(c,CURLINFO_RESPONSE_CODE,&code);
+    curl_easy_cleanup(c);
+    bool ok=r==CURLE_OK&&code==200&&sink.written>0;
+    if(fflush(f)!=0)ok=false;if(fclose(f)!=0)ok=false;
+    if(!ok)remove(path.c_str());return ok;
+}
+bool ValidateDb(const std::string& data,DynamicJsonDocument& doc,uint32_t& version){
+    if(data.empty()||data.size()>kDbMax)return false;
+    doc.clear();
+    if(deserializeJson(doc,data.c_str(),data.size())||!doc.is<JsonObject>()||doc["schema"].as<int>()!=1||!doc["version"].is<uint32_t>())return false;
+    version=doc["version"].as<uint32_t>();if(!version)return false;
+    auto games=doc["gameids"].as<JsonObject>();auto amiibos=doc["amiibos"].as<JsonObject>();
+    auto names=doc["names"].as<JsonObject>();auto titles=doc["titles"].as<JsonObject>();
+    if(games.isNull()||amiibos.isNull()||names.isNull()||titles.isNull()||games.size()==0||games.size()>256||amiibos.size()!=games.size())return false;
+    std::set<uint64_t> seenTitles,seenAmiibos;
+    for(JsonPair p:games){
+        auto rows=p.value().as<JsonArray>();auto entries=amiibos[p.key().c_str()].as<JsonArray>();
+        if(rows.isNull()||rows.size()==0||entries.isNull()||entries.size()==0||entries.size()>8192)return false;
+        for(JsonVariant x:rows){const char* id=x.as<const char*>();if(!Id(id,18,true))return false;uint64_t num=strtoull(id,nullptr,16);if((num>>32)!=0x00040000||!seenTitles.insert(num).second)return false;}
+        std::set<uint64_t> local;
+        for(JsonVariant x:entries){auto row=x.as<JsonArray>();const char* id=row[1].as<const char*>();if(row.size()!=2||!Name(row[0].as<const char*>())||!Id(id,18,true))return false;uint64_t n=strtoull(id,nullptr,16);if(!n||!local.insert(n).second)return false;seenAmiibos.insert(n);}
+    }
+    for(JsonPair p:names)if(!Id(p.key().c_str(),18,true)||!Name(p.value().as<const char*>())||!seenAmiibos.count(strtoull(p.key().c_str(),nullptr,16)))return false;
+    for(JsonPair p:titles)if(!Id(p.key().c_str(),16,false)||!Name(p.value().as<const char*>())||!seenTitles.count(strtoull(p.key().c_str(),nullptr,16)))return false;
+    return true;
+}
+bool LoadDb(DynamicJsonDocument& doc,uint32_t& version,int& slot){
+    std::string selected,data;uint32_t best=0,v=0;slot=-1;
+    if(ReadFile("romfs:/database.json",data,kDbMax)&&ValidateDb(data,doc,v)){selected=data;best=v;}
+    for(int i=0;i<2;++i)if(ReadSlot(i,data)&&ValidateDb(data,doc,v)&&v>best){best=v;selected=data;slot=i;}
+    if(!best)return false;
+    version=best;return ValidateDb(selected,doc,v);
+}
+namespace {
+std::string Channel(const char* kind){return std::string("https://raw.githubusercontent.com/Propeex/wumiibo/korean-localization/updates/")+kind+".json";}
+std::string Asset(const char* kind,uint32_t v,const char* name){return std::string("https://github.com/Propeex/wumiibo/releases/download/")+kind+"-v"+std::to_string(v)+"/"+name;}
+struct FileSpec {std::string hash;uint64_t size=0;};
+bool Spec(JsonObject files,const char* name,uint64_t max,FileSpec& f){
+    auto obj=files[name].as<JsonObject>();if(obj.isNull()||!obj["size"].is<uint64_t>())return false;
+    f.size=obj["size"].as<uint64_t>();f.hash=obj["sha256"]|"";return f.size>0&&f.size<=max&&ValidHash(f.hash);
+}
+bool Manifest(const std::string& text,const char* kind,DynamicJsonDocument& d,uint32_t& v){
+    if(deserializeJson(d,text.c_str(),text.size())||!d.is<JsonObject>()||d["schema"].as<int>()!=1||std::string(d["kind"]|"")!=kind||!d["version"].is<uint32_t>())return false;
+    v=d["version"].as<uint32_t>();return true;
+}
+bool ChannelManifest(const char* kind,std::string& text,DynamicJsonDocument& d,uint32_t& v,const Cancel& cancel){
+    if(!MakeDirs())return false;
+    const auto p=std::string(kRoot)+"/channel.tmp";
+    bool ok=Fetch(Channel(kind),p,65536,cancel)&&ReadFile(p,text,65536)&&Manifest(text,kind,d,v);
+    remove(p.c_str());return ok;
+}
+bool CommitSlot(int slot,const std::string& data){
+    auto path=Slot(slot),tmp=path+".tmp";const auto hash=Digest(data);
+    if(!ValidHash(hash)||!WriteFile(tmp,hash+"\n"+data))return false;
+    if(!VerifyFile(tmp,data.size()+65,Digest(hash+"\n"+data))){remove(tmp.c_str());return false;}
+    // Inactive slot only. The currently selected slot remains untouched.
+    if(remove(path.c_str())!=0&&errno!=ENOENT){remove(tmp.c_str());return false;}
+    if(rename(tmp.c_str(),path.c_str())!=0){remove(tmp.c_str());return false;}
+    return true;
+}
+std::string ProgramDir(uint32_t version){return std::string(kRoot)+"/program-"+std::to_string(version);}
+const char* const kFiles[]={"wumiibohelper.cia","0004013000004002.cxi","wumiibohelper.3dsx"};
+const uint64_t kMax[] = {64*1024*1024ULL,4*1024*1024ULL,64*1024*1024ULL};
+}
+std::string UpdateDatabase(const Cancel& cancel,const Status& status){
+    DynamicJsonDocument d(65536);uint32_t remote=0;std::string text;
+    status("GitHub 데이터베이스 버전 확인 중");
+    if(!ChannelManifest("database",text,d,remote,cancel))return "업데이트 확인 실패\n기존 데이터 유지";
+    DynamicJsonDocument current(2*1024*1024);uint32_t local=0;int slot=-1;
+    if(!LoadDb(current,local,slot))return "기존 데이터 확인 실패";
+    if(remote<=local)return "현재 데이터베이스가 최신입니다.";
+    if(d["min_app"].as<uint32_t>()>kAppVersion)return "프로그램 업데이트가 먼저 필요합니다.";
+    FileSpec spec;if(!Spec(d["files"].as<JsonObject>(),"database.json",kDbMax,spec))return "잘못된 업데이트 정보\n기존 데이터 유지";
+    const auto temp=std::string(kRoot)+"/db-download.tmp";std::string bytes;uint32_t parsed=0;
+    status("데이터베이스 다운로드 및 검증 중");
+    bool ok=Fetch(Asset("database",remote,"database.json"),temp,spec.size,cancel)&&VerifyFile(temp,spec.size,spec.hash)&&ReadFile(temp,bytes,kDbMax)&&ValidateDb(bytes,current,parsed)&&parsed==remote;
+    remove(temp.c_str());
+    if(!ok||(cancel&&cancel()))return "다운로드 또는 검증 실패\n기존 데이터 유지";
+    if(!CommitSlot(slot==0?1:0,bytes))return "데이터 저장 실패\n기존 데이터 유지";
+    return "데이터베이스 업데이트 완료\n앱을 종료하고 다시 실행하세요.";
+}
+bool HasPendingProgram(){std::string s;return ReadFile(std::string(kRoot)+"/pending",s,32)&&!s.empty();}
+bool HasRollback(){struct stat st{};return stat((std::string(kRoot)+"/rollback.json").c_str(),&st)==0;}
+std::string StageProgram(const Cancel& cancel,const Status& status){
+    if(HasRollback())return "복구 작업이 남아 있습니다.\nRecovery 앱을 실행하세요.";
+    DynamicJsonDocument d(65536);uint32_t v=0;std::string text;
+    status("GitHub 프로그램 버전 확인 중");
+    if(!ChannelManifest("program",text,d,v,cancel))return "업데이트 확인 실패\n기존 버전 유지";
+    if(v<=kAppVersion)return "현재 프로그램이 최신입니다.";
+    if(v>65535||d["min_recovery"].as<uint32_t>()>kAppVersion)return "복구 프로그램을 먼저 갱신해야 합니다.";
+    FileSpec specs[3];for(int i=0;i<3;++i)if(!Spec(d["files"].as<JsonObject>(),kFiles[i],kMax[i],specs[i]))return "잘못된 업데이트 정보";
+    auto dir=ProgramDir(v);
+    if(!Dir(dir))return "업데이트 폴더 생성 실패";
+    auto pending=std::string(kRoot)+"/pending";
+    if(remove(pending.c_str())!=0&&errno!=ENOENT)return "기존 준비 정보 정리 실패";
+    for(int i=0;i<3;++i){
+        status("프로그램 파일 다운로드 "+std::to_string(i+1)+"/3");
+        auto path=dir+"/"+kFiles[i];
+        if(!VerifyFile(path,specs[i].size,specs[i].hash)){
+            if(!Fetch(Asset("program",v,kFiles[i]),path+".part",specs[i].size,cancel)||!VerifyFile(path+".part",specs[i].size,specs[i].hash))return "다운로드 또는 검증 실패\n기존 프로그램 유지";
+            if(remove(path.c_str())!=0&&errno!=ENOENT)return "준비 파일 교체 실패";
+            if(rename((path+".part").c_str(),path.c_str())!=0)return "준비 파일 저장 실패";
+        }
+    }
+    if(cancel&&cancel())return "업데이트 취소";
+    if(!WriteFile(dir+"/manifest.json",text)||!WriteFile(pending,std::to_string(v)))return "준비 정보 저장 실패";
+    return "다운로드 및 검증 완료\n앱 종료 후 Recovery에서 설치하세요.";
+}
+}

@@ -34,7 +34,7 @@ void Initial::OnStateEnter(App *app){
         str = "찾은 게임: " + std::to_string(filteredtitlescount);
         initial.SetString(str);
         if (initial.m_cancel.load()) return;
-        titlemanager.PopulateIcons(filteredtitles, filteredtitlescount);
+        titlemanager.PopulateIcons(filteredtitles, filteredtitlescount, jsonmanager.GetKoreanTitles());
         size_t all = 0, completed = 0;
         for (size_t i = 0; i < filteredtitlescount; ++i)
             all += Utils::CountRegistryItems(jsonmanager.GetAmiibosForTitles(filteredtitles[i]));

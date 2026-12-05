@@ -74,7 +74,7 @@ static std::string FallbackTitle(u64 id) {
     }
 }
 
-void Utils::TitleManager::PopulateIcons(uint64_t *titles, uint32_t count)
+void Utils::TitleManager::PopulateIcons(uint64_t *titles, uint32_t count, const std::map<uint64_t,std::string>& koreanTitles)
 {
     static const u32 filepath[5] = {0, 0, 2, 0x6E6F6369, 0};
     m_smdhvector.clear();
@@ -111,6 +111,8 @@ void Utils::TitleManager::PopulateIcons(uint64_t *titles, uint32_t count)
                 std::copy(smdh.smallicon, smdh.smallicon + 0x480, data.begin());
             }
         }
+        auto translated=koreanTitles.find(titles[i]);
+        if(translated!=koreanTitles.end())descstr=translated->second;
         if (!valid) {
             // A visible checker tile for titles whose SMDH icon is unavailable.
             for (size_t j=0; j<data.size(); j+=2) { data[j]=0xEF; data[j+1]=0x7B; }
