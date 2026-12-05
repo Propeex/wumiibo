@@ -8,10 +8,12 @@ int main(){
     std::ifstream in("wumiibohelper/romfs/database.json");
     std::string data((std::istreambuf_iterator<char>(in)),{});
     DynamicJsonDocument d(2*1024*1024);uint32_t version=0;
-    assert(ValidateDb(data,d,version)&&version>=1);
+    assert(ValidateDb(data,d,version)&&version==4);
     assert(d["gameids"]["animal-crossing-new-leaf"].is<JsonArray>());
-    assert(d["amiibos"]["animal-crossing-new-leaf"].size()==479);
-    assert(d["names"].size()>=581);
+    assert(d["amiibos"]["animal-crossing-new-leaf"].size()>=506&&d["amiibos"]["animal-crossing-new-leaf"].size()<=511);
+    assert(d["amiibos"]["mario-sports-superstars"].size()==90);
+    assert(d["titles"].size()==160);
+    assert(d["names"].size()>=700);
     auto invalid=[&](auto change){assert(ValidateDb(data,d,version));change(d);std::string s;serializeJson(d,s);assert(!ValidateDb(s,d,version));};
     invalid([](auto& d){d["schema"]=99;});
     invalid([](auto& d){d["gameids"]["animal-crossing-new-leaf"].add("0x0004000000086500");});

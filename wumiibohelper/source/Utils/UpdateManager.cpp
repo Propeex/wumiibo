@@ -255,11 +255,15 @@ bool Fetch(const std::string& url,const std::string& path,uint64_t max,const Can
     return fail(detail+"\n수신 "+std::to_string(sink.written/1024)+" KB"+(keep?"\n다시 실행하면 이어받기":""));
 }
 bool LoadDb(DynamicJsonDocument& doc,uint32_t& version,int& slot){
-    std::string selected,data;uint32_t best=0,v=0;slot=-1;
-    if(ReadFile("romfs:/database.json",data,kDbMax)&&ValidateDb(data,doc,v)){selected=data;best=v;}
-    for(int i=0;i<2;++i)if(ReadSlot(i,data)&&ValidateDb(data,doc,v)&&v>best){best=v;selected=data;slot=i;}
+    std::string selected,data;uint32_t best=0,v=0;slot=-1;bool selectedInDoc=false;
+    if(ReadFile("romfs:/database.json",data,kDbMax)&&ValidateDb(data,doc,v)){selected=data;best=v;selectedInDoc=true;}
+    for(int i=0;i<2;++i){
+        if(!ReadSlot(i,data))continue;
+        selectedInDoc=false;
+        if(ValidateDb(data,doc,v)&&v>best){best=v;selected=data;slot=i;selectedInDoc=true;}
+    }
     if(!best)return false;
-    version=best;return ValidateDb(selected,doc,v);
+    version=best;return selectedInDoc||ValidateDb(selected,doc,v);
 }
 namespace {
 std::string Channel(const char* kind){return std::string("https://raw.githubusercontent.com/Propeex/wumiibo/korean-localization/updates/")+kind+".json";}
@@ -637,7 +641,7 @@ bool CandidateMatches(const BackupInfo& b){
 }
 namespace {
 bool SupersededJournal(const BackupInfo& b){
-    if(envIsHomebrew()||kAppVersion<=b.next)return false;
+    if(kAppVersion!=146||envIsHomebrew()||kAppVersion<=b.next)return false;
     uint32_t installed=0;
     if(!CurrentVersion(installed)||installed!=kAppVersion)return false;
     // This patch leaves the v144/v145 module byte-identical (CI enforces).

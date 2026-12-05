@@ -1,4 +1,4 @@
-name: Publish isolated image maintenance 0.9.2
+name: Publish reviewed candidate 0.9.3
 on:
   workflow_dispatch:
 permissions:
@@ -23,8 +23,4 @@ jobs:
         EXPECTED_HEAD: ${{ github.sha }}
       run: bash scripts/publish_lightweight_test.sh
 
-# Build environment path fix: publish only the exact current verified CI run.
-
-# v145 program-only update; independent image and database channels unchanged.
-
-# Only a passing exact build with the unchanged module may publish v146.
+# Manual dispatch only: do not publish until candidate review is complete.
