@@ -96,11 +96,33 @@ Progress Phase(const Status& status,const std::string& label,uint64_t total){
         status(msg);
     };
 }
-struct Sink {FILE* f;uint64_t max,written=0;const Cancel* cancel;const Progress* progress;};
+struct Sink {FILE* f;uint64_t max,written=0;const Cancel* cancel;const Progress* progress;uint64_t start=0;long response=0;bool rangeOk=false;};
+size_t HeaderNet(char* p,size_t a,size_t b,void* arg){
+    auto& s=*static_cast<Sink*>(arg);
+    if(a&&b>SIZE_MAX/a)return 0;
+    const size_t n=a*b;
+    std::string line(p,n);
+    if(line.rfind("HTTP/",0)==0){
+        auto space=line.find(' ');
+        s.response=space==std::string::npos?0:strtol(line.c_str()+space+1,nullptr,10);
+        s.rangeOk=false;
+    }else if(s.start&&line.size()>=14){
+        std::string prefix=line.substr(0,14);
+        for(auto& ch:prefix)if(ch>='A'&&ch<='Z')ch+=32;
+        if(prefix=="content-range:"){
+            unsigned long long first=0,last=0,total=0;
+            s.rangeOk=sscanf(line.c_str()+14," bytes %llu-%llu/%llu",&first,&last,&total)==3&&
+                first==s.start&&total==s.max&&last==total-1&&first<=last;
+        }
+    }
+    return n;
+}
 size_t WriteNet(char* p,size_t a,size_t b,void* arg){
     auto& s=*static_cast<Sink*>(arg);
     if(a&&b>SIZE_MAX/a)return 0;size_t n=a*b;
     if((s.cancel&&*s.cancel&&(*s.cancel)())||n>s.max-s.written)return 0;
+    if(s.start&&(s.response!=206||!s.rangeOk))return 0;
+    if(!s.start&&s.response!=200)return 0;
     size_t w=fwrite(p,1,n,s.f);s.written+=w;return w;
 }
 int Transfer(void* arg,curl_off_t,curl_off_t,curl_off_t,curl_off_t){
@@ -176,16 +198,21 @@ bool CopyVerified(const std::string& from,const std::string& to,const std::strin
     // hash. This also verifies the source bytes without a separate read.
     return ok&&total==size&&VerifyFile(to,size,hash,verify,cancel);
 }
-bool Fetch(const std::string& url,const std::string& path,uint64_t max,const Cancel& cancel,const Progress& progress,std::string* error){
+bool Fetch(const std::string& url,const std::string& path,uint64_t max,const Cancel& cancel,const Progress& progress,std::string* error,bool resume){
     if(error)error->clear();
     auto fail=[&](const std::string& msg){if(error)*error=msg;return false;};
     if(url.rfind("https://raw.githubusercontent.com/Propeex/wumiibo/",0)!=0&&
        url.rfind("https://github.com/Propeex/wumiibo/releases/download/",0)!=0)return fail("허용되지 않은 URL");
+    resume=resume&&max>0&&url.rfind("https://github.com/Propeex/wumiibo/releases/download/",0)==0;
+    uint64_t offset=0;
+    struct stat st{};
+    if(resume&&stat(path.c_str(),&st)==0&&S_ISREG(st.st_mode)&&st.st_size>0&&uint64_t(st.st_size)<max)
+        offset=uint64_t(st.st_size);
     Socket socket;if(!socket.curl)return fail("네트워크 초기화 실패");
-    FILE* f=fopen(path.c_str(),"wb");if(!f)return fail("SD 파일 생성 실패 ("+std::to_string(errno)+")");
-    CURL* c=curl_easy_init();if(!c){fclose(f);remove(path.c_str());return fail("다운로드 초기화 실패");}
-    Sink sink{f,max,0,&cancel,&progress};
-    if(progress)progress(0);
+    FILE* f=fopen(path.c_str(),offset?"ab":"wb");if(!f)return fail("SD 파일 생성 실패 ("+std::to_string(errno)+")");
+    CURL* c=curl_easy_init();if(!c){fclose(f);return fail("다운로드 초기화 실패");}
+    Sink sink{f,max,offset,&cancel,&progress,offset};
+    if(progress)progress(offset);
     curl_easy_setopt(c,CURLOPT_URL,url.c_str());curl_easy_setopt(c,CURLOPT_USERAGENT,"Wumiibo-KR/0.8");
     const bool release = url.rfind("https://github.com/Propeex/wumiibo/releases/download/",0)==0;
     bool tls = curl_easy_setopt(c,CURLOPT_SSL_VERIFYPEER,1L)==CURLE_OK &&
@@ -199,24 +226,32 @@ bool Fetch(const std::string& url,const std::string& path,uint64_t max,const Can
     curl_easy_setopt(c,CURLOPT_FAILONERROR,1L);
     curl_easy_setopt(c,CURLOPT_CONNECTTIMEOUT,15L);curl_easy_setopt(c,CURLOPT_TIMEOUT,max>4*1024*1024ULL?1800L:300L);
     curl_easy_setopt(c,CURLOPT_LOW_SPEED_LIMIT,64L);curl_easy_setopt(c,CURLOPT_LOW_SPEED_TIME,25L);
+    curl_easy_setopt(c,CURLOPT_HEADERFUNCTION,HeaderNet);curl_easy_setopt(c,CURLOPT_HEADERDATA,&sink);
+    if(offset)curl_easy_setopt(c,CURLOPT_RESUME_FROM_LARGE,static_cast<curl_off_t>(offset));
     curl_easy_setopt(c,CURLOPT_WRITEFUNCTION,WriteNet);curl_easy_setopt(c,CURLOPT_WRITEDATA,&sink);
     curl_easy_setopt(c,CURLOPT_XFERINFOFUNCTION,Transfer);curl_easy_setopt(c,CURLOPT_XFERINFODATA,&sink);
     curl_easy_setopt(c,CURLOPT_NOPROGRESS,0L);
     const auto r=curl_easy_perform(c);long code=0;curl_easy_getinfo(c,CURLINFO_RESPONSE_CODE,&code);
     curl_easy_cleanup(c);
-    bool ok=r==CURLE_OK&&code==200&&sink.written>0;
+    bool ok=r==CURLE_OK&&(offset?code==206&&sink.rangeOk:code==200)&&sink.written>0&&(!resume||sink.written==max);
     if(ok&&progress)progress(sink.written);
     bool sdError=ferror(f)!=0;
     if(fflush(f)!=0)sdError=true;if(fclose(f)!=0)sdError=true;
     ok=ok&&!sdError;
     if(ok)return true;
-    remove(path.c_str());
-    if(cancel&&cancel())return fail("사용자 취소");
+    const bool accepted=offset?code==206&&sink.rangeOk:code==200;
+    // Only a valid response prefix is retained; never append a 200 response
+    // to a partial file. The final complete file must still match SHA256.
+    const bool keep=resume&&!sdError&&sink.written>0&&sink.written<max&&
+        ((accepted&&(r==CURLE_OPERATION_TIMEDOUT||r==CURLE_PARTIAL_FILE||r==CURLE_RECV_ERROR||r==CURLE_ABORTED_BY_CALLBACK||r==CURLE_OK))||
+         (offset&&sink.written==offset&&code==0));
+    if(!keep)remove(path.c_str());
+    if(cancel&&cancel())return fail(keep?"사용자 취소 (이어받기 저장)":"사용자 취소");
     if(sdError)return fail("SD 파일 쓰기 실패");
     std::string detail="CURL "+std::to_string(static_cast<int>(r))+" / HTTP "+std::to_string(code);
     if(r==CURLE_OPERATION_TIMEDOUT)detail="다운로드 시간 초과\n"+detail;
     else if(r==CURLE_WRITE_ERROR)detail="파일 쓰기 또는 용량 제한 오류\n"+detail;
-    return fail(detail+"\n수신 "+std::to_string(sink.written/1024)+" KB");
+    return fail(detail+"\n수신 "+std::to_string(sink.written/1024)+" KB"+(keep?"\n다시 실행하면 이어받기":""));
 }
 bool LoadDb(DynamicJsonDocument& doc,uint32_t& version,int& slot){
     std::string selected,data;uint32_t best=0,v=0;slot=-1;
@@ -232,6 +267,20 @@ struct FileSpec {std::string hash;uint64_t size=0;};
 bool Spec(JsonObject files,const char* name,uint64_t max,FileSpec& f){
     auto obj=files[name].as<JsonObject>();if(obj.isNull()||!obj["size"].is<uint64_t>())return false;
     f.size=obj["size"].as<uint64_t>();f.hash=obj["sha256"]|"";return f.size>0&&f.size<=max&&ValidHash(f.hash);
+}
+// A version-specific partial file is never installed or trusted until its
+// exact published size and digest are independently checked from SD.
+bool FetchAsset(const std::string& url,const std::string& path,const FileSpec& spec,const Cancel& cancel,
+                const Status& status,const std::string& label,std::string& error){
+    if(ExactSize(path,spec.size)){
+        if(VerifyFile(path,spec.size,spec.hash,Phase(status,label+" 검증",spec.size),cancel))return true;
+        if(cancel&&cancel()){error="사용자 취소";return false;}
+        remove(path.c_str());
+    }
+    if(!Fetch(url,path,spec.size,cancel,Phase(status,label+" 다운로드",spec.size),&error,true))return false;
+    if(VerifyFile(path,spec.size,spec.hash,Phase(status,label+" 검증",spec.size),cancel))return true;
+    if(cancel&&cancel()){error="사용자 취소";return false;}
+    remove(path.c_str());error="크기/SHA256 불일치";return false;
 }
 bool Manifest(const std::string& text,const char* kind,DynamicJsonDocument& d,uint32_t& v){
     if(deserializeJson(d,text.c_str(),text.size())||!d.is<JsonObject>()||d["schema"].as<int>()!=1||std::string(d["kind"]|"")!=kind||!d["version"].is<uint32_t>())return false;
@@ -305,24 +354,24 @@ bool PreparePrevious(uint32_t version,const Cancel& cancel,const Status& status,
     if(cancel&&cancel())return fail("사용자 취소");
     status("이전 CIA 복구 파일 준비 중");
     auto partial=cia+".part";
-    // Copy once into a temporary file and verify the persisted bytes against
-    // the published digest. Never touch the user's original installation CIA.
-    bool ok=CopyVerified("/cias/wumiibohelper.cia",partial,spec.hash,spec.size,
+    // Do not truncate any resumable download while checking a local CIA.
+    const auto localTemp=cia+".local";
+    bool ok=CopyVerified("/cias/wumiibohelper.cia",localTemp,spec.hash,spec.size,
           Phase(status,"이전 CIA 복구 파일 복사",spec.size),Phase(status,"복사된 복구 CIA 검증",spec.size),cancel);
+    if(ok){
+        if(remove(partial.c_str())!=0&&errno!=ENOENT)ok=false;
+        if(ok&&rename(localTemp.c_str(),partial.c_str())!=0)ok=false;
+    }
+    remove(localTemp.c_str());
     const std::string local="/cias/wumiibohelper.cia";
     const std::string localReason=ExactSize(local,spec.size)?"로컬 CIA 복사/검증 실패":"로컬 CIA 없음 또는 크기 불일치";
     if(!ok&&!(cancel&&cancel())){
         std::string netError;
-        ok=Fetch(Asset("program",version,kFiles[0]),partial,spec.size,cancel,
-            Phase(status,"이전 CIA 복구 파일 다운로드",spec.size),&netError);
+        ok=FetchAsset(Asset("program",version,kFiles[0]),partial,spec,cancel,status,"이전 CIA 복구 파일",netError);
         if(!ok)error=localReason+"\n"+netError;
-        else if(!VerifyFile(partial,spec.size,spec.hash,Phase(status,"다운로드된 복구 CIA 검증",spec.size),cancel)){
-            ok=false;error=localReason+"\n다운로드 CIA 크기/SHA256 불일치";
-        }
     }
     if(!ok||(cancel&&cancel())){
-        remove(partial.c_str());
-        if(cancel&&cancel())return fail("사용자 취소");
+        if(cancel&&cancel())return fail("사용자 취소 (준비 파일 유지)");
         return false;
     }
     if(remove(cia.c_str())!=0&&errno!=ENOENT)return fail("복구 CIA 교체 실패");
@@ -355,20 +404,16 @@ std::string StageProgram(const Cancel& cancel,const Status& status){
     }
     auto dir=ProgramDir(v);
     if(!Dir(dir))return "업데이트 폴더 생성 실패";
-    for(int i=0;i<3;++i){
-        const auto label=std::string("프로그램 ")+std::to_string(i+1)+"/3";
+    // The installed title and active CXI are the only transaction targets.
+    // The optional recovery 3DSX is published but never replaced here.
+    for(int i=0;i<2;++i){
+        const auto label=std::string("프로그램 ")+std::to_string(i+1)+"/2";
         status(label+" 준비 중");
         auto path=dir+"/"+kFiles[i];
         if(!VerifyFile(path,specs[i].size,specs[i].hash,Phase(status,label+" 기존 파일 검증",specs[i].size),cancel)){
-            if(!Fetch(Asset("program",v,kFiles[i]),path+".part",specs[i].size,cancel,Phase(status,label+" 다운로드",specs[i].size),&error)){
+            if(!FetchAsset(Asset("program",v,kFiles[i]),path+".part",specs[i],cancel,status,label,error)){
                 WriteFile(std::string(kRoot)+"/last-error.txt",label+"\n"+error+"\n");
-                return label+" 다운로드 실패\n"+error+"\n기존 프로그램 유지";
-            }
-            if(!VerifyFile(path+".part",specs[i].size,specs[i].hash,Phase(status,label+" 무결성 검증",specs[i].size),cancel)){
-                remove((path+".part").c_str());
-                error=cancel&&cancel()?"사용자 취소":"크기/SHA256 불일치";
-                WriteFile(std::string(kRoot)+"/last-error.txt",label+"\n"+error+"\n");
-                return label+" 검증 실패\n"+error+"\n기존 프로그램 유지";
+                return label+" 준비 실패\n"+error+"\n기존 프로그램 유지";
             }
             if(remove(path.c_str())!=0&&errno!=ENOENT)return "준비 파일 교체 실패";
             if(rename((path+".part").c_str(),path.c_str())!=0)return "준비 파일 저장 실패";
@@ -453,7 +498,7 @@ bool Staged(uint32_t& v,FileSpec (&specs)[3],const Status& status){
     auto n=strtoul(data.c_str(),nullptr,10);if(!n||n>65535)return false;v=n;
     auto dir=ProgramDir(v);
     if(!ReadProgramManifest(dir+"/manifest.json",v,specs))return false;
-    for(int i=0;i<3;++i)if(!VerifyFile(dir+"/"+kFiles[i],specs[i].size,specs[i].hash,Phase(status,"설치 준비 파일 "+std::to_string(i+1)+"/3 검증",specs[i].size)))return false;
+    for(int i=0;i<2;++i)if(!VerifyFile(dir+"/"+kFiles[i],specs[i].size,specs[i].hash,Phase(status,"설치 준비 파일 "+std::to_string(i+1)+"/2 검증",specs[i].size)))return false;
     return CiaInfo(dir+"/"+kFiles[0],v);
 }
 struct BackupInfo{
