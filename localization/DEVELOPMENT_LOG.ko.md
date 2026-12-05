@@ -98,3 +98,6 @@
 - MainMenu 프로그램/DB 업데이트 분리, 명시 A로 다운로드 시작/B 취소, 메인 스레드 렌더링. 0.7.0 복구 CIA(Title ID 0004000000DF1200, 기존 주 앱 0004000000DF1100과 별개) 생성. 프로그램 설치는 복구 앱의 실제 실행 Title ID 확인 후에만 진행.
 - 현재 설치 CIA의 버전/TitleID/manifest 해시 일치한 패키지 필수. 초기에는 SD:/cias/wumiibohelper.cia 및 program-manifest.json 유지, 이후 설치 버전별 staging에 보존. 활성/비활성 CXI 및 선택적 기존 3DSX 백업. 검증 백업+체크섬 journal 작성 후 교체/AM 설치. 오류 시 기존 파일/버전 복구 시도, 실패 시 journal/백업 유지. 전원 차단/AM 다운그레이드 실패 또는 설치 앱 자체 실행 불가 시 수동 FBI 복구 필요; 완전 롤백 보장 아님. 아직 CI/실기 전.
 - CI candidate manifests 생성. GitHub 채널 version 0 유지(미검증 빌드 자동 배포하지 않음). 프로그램/DB 각각 versioned release 관리. 복구 CIA 최초 설치 필요. Native applet 언어/네트워크/TLS/AM 권한 실기 검증 필수.
+
+## 통합 개발 — 검증 보완
+- 47544254549는 소스 컴파일 전 GNU Unifont 외부 서버 연결 timeout으로 실패. 폰트 다운로드 재시도 및 CI cache 추가. DB 검증 C++ 코드를 분리하고 실제 bundle/불량 schema/중복 TitleID/잘못된 ID/잘린 JSON 호스트 테스트 추가. TLS 옵션 실패 시 연결하지 않고 채널 redirect 비허용, 호환 버전 필수. CIA 설치 시도 마커를 기록해 이전 버전 복구에서도 정확한 이전 CIA 재설치 시도(AM 실패 가능성은 남음).

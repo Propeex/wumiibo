@@ -14,8 +14,16 @@ if TARGET.exists() and len(sys.argv) == 1:
 if len(sys.argv) > 1:
     raw = pathlib.Path(sys.argv[1]).read_bytes()
 else:
-    with urllib.request.urlopen(URL, timeout=60) as response:
-        raw = response.read()
+    import time
+    for attempt in range(3):
+        try:
+            with urllib.request.urlopen(URL, timeout=35) as response:
+                raw = response.read()
+            break
+        except (OSError, urllib.error.URLError):
+            if attempt == 2:
+                raise
+            time.sleep(2 ** attempt)
 if raw[:2] == b"\x1f\x8b":
     raw = gzip.decompress(raw)
 glyphs = {}

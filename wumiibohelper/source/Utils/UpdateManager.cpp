@@ -45,13 +45,6 @@ struct Sha {
     }
 };
 bool Dir(const std::string& p){if(mkdir(p.c_str(),0777)==0)return true;struct stat st{};return stat(p.c_str(),&st)==0&&S_ISDIR(st.st_mode);}
-bool Id(const char* s,size_t n,bool prefix){
-    if(!s||strlen(s)!=n)return false;
-    size_t i=0;if(prefix){if(s[0]!='0'||s[1]!='x')return false;i=2;}
-    for(;i<n;++i)if(!strchr("0123456789abcdefABCDEF",s[i]))return false;
-    return true;
-}
-bool Name(const char* s){return s&&*s&&strlen(s)<=160;}
 std::string Slot(int slot){return std::string(kRoot)+"/db-"+std::to_string(slot)+".slot";}
 bool ReadSlot(int i,std::string& data){
     std::string envelope;
@@ -123,11 +116,15 @@ bool Fetch(const std::string& url,const std::string& path,uint64_t max,const Can
     CURL* c=curl_easy_init();if(!c){fclose(f);return false;}
     Sink sink{f,max,0,&cancel};
     curl_easy_setopt(c,CURLOPT_URL,url.c_str());curl_easy_setopt(c,CURLOPT_USERAGENT,"Wumiibo-KR/0.7");
-    curl_easy_setopt(c,CURLOPT_SSL_VERIFYPEER,1L);curl_easy_setopt(c,CURLOPT_SSL_VERIFYHOST,2L);
-    curl_easy_setopt(c,CURLOPT_CAINFO,"romfs:/ca-bundle.crt");
-    curl_easy_setopt(c,CURLOPT_PROTOCOLS,(long)CURLPROTO_HTTPS);
-    curl_easy_setopt(c,CURLOPT_REDIR_PROTOCOLS,(long)CURLPROTO_HTTPS);
-    curl_easy_setopt(c,CURLOPT_FOLLOWLOCATION,1L);curl_easy_setopt(c,CURLOPT_MAXREDIRS,4L);
+    const bool release = url.rfind("https://github.com/Propeex/wumiibo/releases/download/",0)==0;
+    bool tls = curl_easy_setopt(c,CURLOPT_SSL_VERIFYPEER,1L)==CURLE_OK &&
+        curl_easy_setopt(c,CURLOPT_SSL_VERIFYHOST,2L)==CURLE_OK &&
+        curl_easy_setopt(c,CURLOPT_CAINFO,"romfs:/ca-bundle.crt")==CURLE_OK &&
+        curl_easy_setopt(c,CURLOPT_PROTOCOLS,(long)CURLPROTO_HTTPS)==CURLE_OK &&
+        curl_easy_setopt(c,CURLOPT_REDIR_PROTOCOLS,(long)CURLPROTO_HTTPS)==CURLE_OK &&
+        curl_easy_setopt(c,CURLOPT_FOLLOWLOCATION,release?1L:0L)==CURLE_OK &&
+        curl_easy_setopt(c,CURLOPT_MAXREDIRS,4L)==CURLE_OK;
+    if(!tls){curl_easy_cleanup(c);fclose(f);remove(path.c_str());return false;}
     curl_easy_setopt(c,CURLOPT_FAILONERROR,1L);
     curl_easy_setopt(c,CURLOPT_CONNECTTIMEOUT,15L);curl_easy_setopt(c,CURLOPT_TIMEOUT,300L);
     curl_easy_setopt(c,CURLOPT_LOW_SPEED_LIMIT,64L);curl_easy_setopt(c,CURLOPT_LOW_SPEED_TIME,25L);
@@ -139,26 +136,6 @@ bool Fetch(const std::string& url,const std::string& path,uint64_t max,const Can
     bool ok=r==CURLE_OK&&code==200&&sink.written>0;
     if(fflush(f)!=0)ok=false;if(fclose(f)!=0)ok=false;
     if(!ok)remove(path.c_str());return ok;
-}
-bool ValidateDb(const std::string& data,DynamicJsonDocument& doc,uint32_t& version){
-    if(data.empty()||data.size()>kDbMax)return false;
-    doc.clear();
-    if(deserializeJson(doc,data.c_str(),data.size())||!doc.is<JsonObject>()||doc["schema"].as<int>()!=1||!doc["version"].is<uint32_t>())return false;
-    version=doc["version"].as<uint32_t>();if(!version)return false;
-    auto games=doc["gameids"].as<JsonObject>();auto amiibos=doc["amiibos"].as<JsonObject>();
-    auto names=doc["names"].as<JsonObject>();auto titles=doc["titles"].as<JsonObject>();
-    if(games.isNull()||amiibos.isNull()||names.isNull()||titles.isNull()||games.size()==0||games.size()>256||amiibos.size()!=games.size())return false;
-    std::set<uint64_t> seenTitles,seenAmiibos;
-    for(JsonPair p:games){
-        auto rows=p.value().as<JsonArray>();auto entries=amiibos[p.key().c_str()].as<JsonArray>();
-        if(rows.isNull()||rows.size()==0||entries.isNull()||entries.size()==0||entries.size()>8192)return false;
-        for(JsonVariant x:rows){const char* id=x.as<const char*>();if(!Id(id,18,true))return false;uint64_t num=strtoull(id,nullptr,16);if((num>>32)!=0x00040000||!seenTitles.insert(num).second)return false;}
-        std::set<uint64_t> local;
-        for(JsonVariant x:entries){auto row=x.as<JsonArray>();const char* id=row[1].as<const char*>();if(row.size()!=2||!Name(row[0].as<const char*>())||!Id(id,18,true))return false;uint64_t n=strtoull(id,nullptr,16);if(!n||!local.insert(n).second)return false;seenAmiibos.insert(n);}
-    }
-    for(JsonPair p:names)if(!Id(p.key().c_str(),18,true)||!Name(p.value().as<const char*>())||!seenAmiibos.count(strtoull(p.key().c_str(),nullptr,16)))return false;
-    for(JsonPair p:titles)if(!Id(p.key().c_str(),16,false)||!Name(p.value().as<const char*>())||!seenTitles.count(strtoull(p.key().c_str(),nullptr,16)))return false;
-    return true;
 }
 bool LoadDb(DynamicJsonDocument& doc,uint32_t& version,int& slot){
     std::string selected,data;uint32_t best=0,v=0;slot=-1;
@@ -205,7 +182,7 @@ std::string UpdateDatabase(const Cancel& cancel,const Status& status){
     DynamicJsonDocument current(2*1024*1024);uint32_t local=0;int slot=-1;
     if(!LoadDb(current,local,slot))return "기존 데이터 확인 실패";
     if(remote<=local)return "현재 데이터베이스가 최신입니다.";
-    if(d["min_app"].as<uint32_t>()>kAppVersion)return "프로그램 업데이트가 먼저 필요합니다.";
+    if(!d["min_app"].is<uint32_t>()||d["min_app"].as<uint32_t>()>kAppVersion)return "프로그램 업데이트가 먼저 필요합니다.";
     FileSpec spec;if(!Spec(d["files"].as<JsonObject>(),"database.json",kDbMax,spec))return "잘못된 업데이트 정보\n기존 데이터 유지";
     const auto temp=std::string(kRoot)+"/db-download.tmp";std::string bytes;uint32_t parsed=0;
     status("데이터베이스 다운로드 및 검증 중");
@@ -223,7 +200,7 @@ std::string StageProgram(const Cancel& cancel,const Status& status){
     status("GitHub 프로그램 버전 확인 중");
     if(!ChannelManifest("program",text,d,v,cancel))return "업데이트 확인 실패\n기존 버전 유지";
     if(v<=kAppVersion)return "현재 프로그램이 최신입니다.";
-    if(v>65535||d["min_recovery"].as<uint32_t>()>kAppVersion)return "복구 프로그램을 먼저 갱신해야 합니다.";
+    if(v>65535||!d["min_recovery"].is<uint32_t>()||d["min_recovery"].as<uint32_t>()>kAppVersion)return "복구 프로그램을 먼저 갱신해야 합니다.";
     FileSpec specs[3];for(int i=0;i<3;++i)if(!Spec(d["files"].as<JsonObject>(),kFiles[i],kMax[i],specs[i]))return "잘못된 업데이트 정보";
     auto dir=ProgramDir(v);
     if(!Dir(dir))return "업데이트 폴더 생성 실패";
@@ -250,6 +227,7 @@ const std::string Root=kRoot;
 const std::string Journal=Root+"/rollback.json";
 const std::string Backup=Root+"/rollback";
 const std::string Pending=Root+"/pending";
+const std::string CiaAttempted=Root+"/cia-attempted";
 const std::string Active="/luma/sysmodules/0004013000004002.cxi";
 const std::string Disabled="/luma/sysmodules/wumiibo.cxi";
 const std::string Homebrew="/3ds/wumiibohelper/wumiibohelper.3dsx";
@@ -295,7 +273,7 @@ bool InstallCia(const std::string& path,uint32_t v,const Status& status){
 bool ReadProgramManifest(const std::string& manifest,uint32_t v,FileSpec (&specs)[3]){
     std::string text;DynamicJsonDocument d(65536);uint32_t parsed=0;
     if(!ReadFile(manifest,text,65536)||!Manifest(text,"program",d,parsed)||parsed!=v)return false;
-    if(d["min_recovery"].as<uint32_t>()>kAppVersion)return false;
+    if(!d["min_recovery"].is<uint32_t>()||d["min_recovery"].as<uint32_t>()>kAppVersion)return false;
     for(int i=0;i<3;++i)if(!Spec(d["files"].as<JsonObject>(),kFiles[i],kMax[i],specs[i]))return false;
     return true;
 }
@@ -338,7 +316,7 @@ bool SaveJournal(const BackupInfo& b){
     return ValidHash(hash)&&WriteNewFile(Journal,hash+"\n"+bytes);
 }
 bool Snapshot(BackupInfo& b,const Status& status){
-    if(HasRollback())return false;
+    if(HasRollback()||!Remove(CiaAttempted))return false;
     bool active=Exists(Active),disabled=Exists(Disabled);
     if(active==disabled)return false; // ambiguous/missing module: do not modify it
     b.enabled=active;b.homebrew=Exists(Homebrew);
@@ -383,10 +361,10 @@ bool Rollback(const BackupInfo& b,const Status& status){
     uint32_t version=0;
     // AM installation failure is normally non-destructive. If the prior
     // installed version is still present, do not reinstall it unnecessarily.
-    if(!CurrentVersion(version)||version!=b.old)ok=InstallCia(Backup+"/"+kFiles[0],b.old,status)&&ok;
+    if(Exists(CiaAttempted)||!CurrentVersion(version)||version!=b.old)ok=InstallCia(Backup+"/"+kFiles[0],b.old,status)&&ok;
     if(!ok)return false;
     CleanLocal(module);if(b.homebrew)CleanLocal(Homebrew);
-    return Remove(Pending)&&Remove(Journal);
+    return Remove(Pending)&&Remove(Journal)&&Remove(CiaAttempted);
 }
 bool IsRecoveryProcess(){
     u32 pid=0;FS_ProgramInfo info{};
@@ -408,12 +386,13 @@ std::string ApplyProgram(const Status& status){
     status("모듈 업데이트 중");
     bool ok=Replace(dir+"/"+kFiles[1],module,specs[1]);
     if(b.homebrew&&ok)ok=Replace(dir+"/"+kFiles[2],Homebrew,specs[2]);
+    if(ok)ok=WriteNewFile(CiaAttempted,"1");
     if(ok)ok=InstallCia(dir+"/"+kFiles[0],b.next,status);
     if(ok){
         // Only remove the recovery journal after all three components verify.
         ok=VerifyFile(module,specs[1].size,specs[1].hash)&&(!b.homebrew||VerifyFile(Homebrew,specs[2].size,specs[2].hash));
         if(ok&&Remove(Pending)&&Remove(Journal)){
-            CleanLocal(module);if(b.homebrew)CleanLocal(Homebrew);
+            Remove(CiaAttempted);CleanLocal(module);if(b.homebrew)CleanLocal(Homebrew);
             return "프로그램 업데이트 완료\n본체를 재시작하세요.";
         }
     }
