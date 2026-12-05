@@ -1,5 +1,235 @@
 [
   {
+    "id": "0x0000000000000002",
+    "en": "Mario",
+    "ko": "마리오",
+    "series": "figure",
+    "number": null,
+    "source": "https://www.smashbros.com/ko_KR/blog/index.html?pageCount=18",
+    "secondary": null,
+    "status": "official-character-or-product-name"
+  },
+  {
+    "id": "0x0000000000340102",
+    "en": "Mario",
+    "ko": "마리오",
+    "series": "figure",
+    "number": null,
+    "source": "https://www.smashbros.com/ko_KR/blog/index.html?pageCount=18",
+    "secondary": null,
+    "status": "official-character-or-product-name"
+  },
+  {
+    "id": "0x00000000003c0102",
+    "en": "Mario - Gold Edition",
+    "ko": "마리오 - 골드 에디션",
+    "series": "figure",
+    "number": null,
+    "source": "https://www.nintendo.com/kr/amiibo/lineup/199",
+    "secondary": null,
+    "status": "official-character-or-product-name"
+  },
+  {
+    "id": "0x0000010000190002",
+    "en": "Dr. Mario",
+    "ko": "닥터마리오",
+    "series": "figure",
+    "number": null,
+    "source": "https://www.smashbros.com/ko_KR/blog/index.html?pageCount=18",
+    "secondary": null,
+    "status": "official-character-or-product-name"
+  },
+  {
+    "id": "0x00010000000c0002",
+    "en": "Luigi",
+    "ko": "루이지",
+    "series": "figure",
+    "number": null,
+    "source": "https://www.smashbros.com/ko_KR/blog/index.html?pageCount=18",
+    "secondary": null,
+    "status": "official-character-or-product-name"
+  },
+  {
+    "id": "0x0001000000350102",
+    "en": "Luigi",
+    "ko": "루이지",
+    "series": "figure",
+    "number": null,
+    "source": "https://www.smashbros.com/ko_KR/blog/index.html?pageCount=18",
+    "secondary": null,
+    "status": "official-character-or-product-name"
+  },
+  {
+    "id": "0x0002000000010002",
+    "en": "Peach",
+    "ko": "피치공주",
+    "series": "figure",
+    "number": null,
+    "source": "https://www.smashbros.com/ko_KR/blog/index.html?pageCount=18",
+    "secondary": null,
+    "status": "official-character-or-product-name"
+  },
+  {
+    "id": "0x0002000000360102",
+    "en": "Peach",
+    "ko": "피치공주",
+    "series": "figure",
+    "number": null,
+    "source": "https://www.smashbros.com/ko_KR/blog/index.html?pageCount=18",
+    "secondary": null,
+    "status": "official-character-or-product-name"
+  },
+  {
+    "id": "0x0003000000020002",
+    "en": "Yoshi",
+    "ko": "요시",
+    "series": "figure",
+    "number": null,
+    "source": "https://www.smashbros.com/ko_KR/blog/index.html?pageCount=18",
+    "secondary": null,
+    "status": "official-character-or-product-name"
+  },
+  {
+    "id": "0x0003000000370102",
+    "en": "Yoshi",
+    "ko": "요시",
+    "series": "figure",
+    "number": null,
+    "source": "https://www.smashbros.com/ko_KR/blog/index.html?pageCount=18",
+    "secondary": null,
+    "status": "official-character-or-product-name"
+  },
+  {
+    "id": "0x0003010200410302",
+    "en": "Green Yarn Yoshi",
+    "ko": "털실 요시 초록",
+    "series": "figure",
+    "number": null,
+    "source": "https://www.nintendo.com/kr/amiibo/game/14",
+    "secondary": null,
+    "status": "official-character-or-product-name"
+  },
+  {
+    "id": "0x0003010200420302",
+    "en": "Pink Yarn Yoshi",
+    "ko": "털실 요시 핑크",
+    "series": "figure",
+    "number": null,
+    "source": "https://www.nintendo.com/kr/amiibo/game/72",
+    "secondary": null,
+    "status": "official-character-or-product-name"
+  },
+  {
+    "id": "0x0004000002620102",
+    "en": "Rosalina",
+    "ko": "로젤리나",
+    "series": "figure",
+    "number": null,
+    "source": "https://www.nintendo.com/kr/amiibo/game/16",
+    "secondary": null,
+    "status": "official-character-or-product-name"
+  },
+  {
+    "id": "0x0005000000140002",
+    "en": "Bowser",
+    "ko": "쿠파",
+    "series": "figure",
+    "number": null,
+    "source": "https://www.smashbros.com/ko_KR/blog/index.html?pageCount=18",
+    "secondary": null,
+    "status": "official-character-or-product-name"
+  },
+  {
+    "id": "0x0005000000390102",
+    "en": "Bowser",
+    "ko": "쿠파",
+    "series": "figure",
+    "number": null,
+    "source": "https://www.smashbros.com/ko_KR/blog/index.html?pageCount=18",
+    "secondary": null,
+    "status": "official-character-or-product-name"
+  },
+  {
+    "id": "0x0006000000150002",
+    "en": "Bowser Jr.",
+    "ko": "쿠파주니어",
+    "series": "figure",
+    "number": null,
+    "source": "https://www.smashbros.com/ko_KR/blog/index.html?pageCount=18",
+    "secondary": null,
+    "status": "official-character-or-product-name"
+  },
+  {
+    "id": "0x00070000001a0002",
+    "en": "Wario",
+    "ko": "와리오",
+    "series": "figure",
+    "number": null,
+    "source": "https://www.smashbros.com/ko_KR/blog/index.html?pageCount=18",
+    "secondary": null,
+    "status": "official-character-or-product-name"
+  },
+  {
+    "id": "0x0007000002630102",
+    "en": "Wario",
+    "ko": "와리오",
+    "series": "figure",
+    "number": null,
+    "source": "https://www.smashbros.com/ko_KR/blog/index.html?pageCount=18",
+    "secondary": null,
+    "status": "official-character-or-product-name"
+  },
+  {
+    "id": "0x0008000000030002",
+    "en": "Donkey Kong",
+    "ko": "동키콩",
+    "series": "figure",
+    "number": null,
+    "source": "https://www.smashbros.com/ko_KR/blog/index.html?pageCount=18",
+    "secondary": null,
+    "status": "official-character-or-product-name"
+  },
+  {
+    "id": "0x0008000002640102",
+    "en": "Donkey Kong",
+    "ko": "동키콩",
+    "series": "figure",
+    "number": null,
+    "source": "https://www.smashbros.com/ko_KR/blog/index.html?pageCount=18",
+    "secondary": null,
+    "status": "official-character-or-product-name"
+  },
+  {
+    "id": "0x00090000000d0002",
+    "en": "Diddy Kong",
+    "ko": "디디콩",
+    "series": "figure",
+    "number": null,
+    "source": "https://www.smashbros.com/ko_KR/blog/index.html?pageCount=18",
+    "secondary": null,
+    "status": "official-character-or-product-name"
+  },
+  {
+    "id": "0x0009000002650102",
+    "en": "Diddy Kong",
+    "ko": "디디콩",
+    "series": "figure",
+    "number": null,
+    "source": "https://www.smashbros.com/ko_KR/blog/index.html?pageCount=18",
+    "secondary": null,
+    "status": "official-character-or-product-name"
+  },
+  {
+    "id": "0x000a000000380102",
+    "en": "Toad",
+    "ko": "키노피오",
+    "series": "figure",
+    "number": null,
+    "source": "https://www.nintendo.com/kr/amiibo/lineup/282",
+    "secondary": null,
+    "status": "official-character-or-product-name"
+  },
+  {
     "id": "0x0013000002660102",
     "en": "Daisy",
     "ko": "데이지",
@@ -18,6 +248,56 @@
     "secondary": null
   },
   {
+    "id": "0x0014000002670102",
+    "en": "Waluigi",
+    "ko": "와루이지",
+    "series": "figure",
+    "number": null,
+    "source": "https://www.nintendo.com/kr/amiibo/game/55",
+    "secondary": null,
+    "status": "official-character-or-product-name"
+  },
+  {
+    "id": "0x0015000003670102",
+    "en": "Goomba",
+    "ko": "굼바",
+    "series": "figure",
+    "number": null,
+    "source": "https://www.nintendo.com/kr/switch/a9qda/character/index.html",
+    "secondary": null,
+    "status": "official-character-or-product-name"
+  },
+  {
+    "id": "0x0017000002680102",
+    "en": "Boo",
+    "ko": "부끄부끄",
+    "series": "figure",
+    "number": null,
+    "source": "https://www.nintendo.com/kr/amiibo/lineup/207",
+    "secondary": null,
+    "status": "official-character-or-product-name"
+  },
+  {
+    "id": "0x0023000003680102",
+    "en": "Koopa Troopa",
+    "ko": "엉금엉금",
+    "series": "figure",
+    "number": null,
+    "source": "https://www.nintendo.com/kr/switch/a9qda/character/index.html",
+    "secondary": null,
+    "status": "official-character-or-product-name"
+  },
+  {
+    "id": "0x00800102035d0302",
+    "en": "Poochy",
+    "ko": "털실 포치",
+    "series": "figure",
+    "number": null,
+    "source": "https://www.nintendo.com/kr/amiibo/game/29",
+    "secondary": null,
+    "status": "official-character-or-product-name"
+  },
+  {
     "id": "0x0100000000040002",
     "en": "Link",
     "ko": "링크",
@@ -27,13 +307,44 @@
     "secondary": null
   },
   {
-    "id": "0x01000000034e0902",
-    "en": "Link - Skyward Sword",
-    "ko": "링크(스카이워드 소드)",
+    "id": "0x01000000034b0902",
+    "en": "Link - Ocarina of Time",
+    "ko": "링크 [시간의 오카리나]",
     "series": "figure",
     "number": null,
-    "source": "Nintendo Korea official amiibo lineup / character names",
-    "secondary": null
+    "source": "https://www.nintendo.com/kr/amiibo/game/61",
+    "secondary": null,
+    "status": "official-character-or-product-name"
+  },
+  {
+    "id": "0x01000000034c0902",
+    "en": "Link - Majora's Mask",
+    "ko": "링크 [무쥬라의 가면]",
+    "series": "figure",
+    "number": null,
+    "source": "https://www.nintendo.com/kr/amiibo/game/61",
+    "secondary": null,
+    "status": "official-character-or-product-name"
+  },
+  {
+    "id": "0x01000000034d0902",
+    "en": "Link - Twilight Princess",
+    "ko": "링크 [황혼의 공주]",
+    "series": "figure",
+    "number": null,
+    "source": "https://www.nintendo.com/kr/amiibo/game/61",
+    "secondary": null,
+    "status": "official-character-or-product-name"
+  },
+  {
+    "id": "0x01000000034e0902",
+    "en": "Link - Skyward Sword",
+    "ko": "링크 [스카이워드 소드]",
+    "series": "figure",
+    "number": null,
+    "source": "https://www.nintendo.com/kr/amiibo/lineup/97",
+    "secondary": null,
+    "status": "official-name-recheck"
   },
   {
     "id": "0x0100000003530902",
@@ -54,6 +365,46 @@
     "secondary": null
   },
   {
+    "id": "0x01000000037c0002",
+    "en": "Young Link",
+    "ko": "소년 링크",
+    "series": "figure",
+    "number": null,
+    "source": "https://www.smashbros.com/ko_KR/blog/index.html?pageCount=18",
+    "secondary": null,
+    "status": "official-character-or-product-name"
+  },
+  {
+    "id": "0x0100000003990902",
+    "en": "Link - Link's Awakening",
+    "ko": "링크 [꿈꾸는 섬]",
+    "series": "figure",
+    "number": null,
+    "source": "https://www.nintendo.com/kr/amiibo/lineup/313",
+    "secondary": null,
+    "status": "official-character-or-product-name"
+  },
+  {
+    "id": "0x0100010000160002",
+    "en": "Toon Link",
+    "ko": "툰링크",
+    "series": "figure",
+    "number": null,
+    "source": "https://www.smashbros.com/ko_KR/blog/index.html?pageCount=18",
+    "secondary": null,
+    "status": "official-character-or-product-name"
+  },
+  {
+    "id": "0x0100010003500902",
+    "en": "Toon Link - The Wind Waker",
+    "ko": "툰링크 [바람의 지휘봉]",
+    "series": "figure",
+    "number": null,
+    "source": "https://www.nintendo.com/kr/amiibo/game/61",
+    "secondary": null,
+    "status": "official-character-or-product-name"
+  },
+  {
     "id": "0x01010000000e0002",
     "en": "Zelda",
     "ko": "젤다",
@@ -68,8 +419,29 @@
     "ko": "젤다",
     "series": "figure",
     "number": null,
-    "source": "Nintendo Korea official amiibo lineup / character names",
-    "secondary": null
+    "source": "https://www.nintendo.com/kr/amiibo/game/61",
+    "secondary": null,
+    "status": "official-name-recheck"
+  },
+  {
+    "id": "0x0101010000170002",
+    "en": "Sheik",
+    "ko": "시크",
+    "series": "figure",
+    "number": null,
+    "source": "https://www.smashbros.com/ko_KR/blog/index.html?pageCount=18",
+    "secondary": null,
+    "status": "official-character-or-product-name"
+  },
+  {
+    "id": "0x01020100001b0002",
+    "en": "Ganondorf",
+    "ko": "가논돌프",
+    "series": "figure",
+    "number": null,
+    "source": "https://www.smashbros.com/ko_KR/blog/index.html?pageCount=18",
+    "secondary": null,
+    "status": "official-character-or-product-name"
   },
   {
     "id": "0x0140000003550902",
@@ -137,11 +509,12 @@
   {
     "id": "0x0182000002400502",
     "en": "K.K. Slider",
-    "ko": "T.K.",
+    "ko": "K.K.",
     "series": "figure",
     "number": null,
-    "source": "Nintendo Korea figure/character names",
-    "secondary": null
+    "source": "https://www.nintendo.com/kr/news/article/5Bk0eXKkMvl3TJebNYvdQM",
+    "secondary": null,
+    "status": "official-name-recheck"
   },
   {
     "id": "0x0182010100460502",
@@ -506,10 +879,10 @@
   {
     "id": "0x01a20001017d0502",
     "en": "Gulliver",
-    "ko": "조니",
+    "ko": "죠니",
     "series": "4",
     "number": 314,
-    "source": "Nintendo Korea card list",
+    "source": "https://www.nintendo.com/kr/front_images/amibo/lineup/168/e9076e992a1a95131f230e5f49cba232.pdf",
     "secondary": null
   },
   {
@@ -4165,5 +4538,615 @@
     "number": 24,
     "source": "Nintendo Korea card list",
     "secondary": "리카르도"
+  },
+  {
+    "id": "0x0580000000050002",
+    "en": "Fox",
+    "ko": "폭스",
+    "series": "figure",
+    "number": null,
+    "source": "https://www.smashbros.com/ko_KR/blog/index.html?pageCount=18",
+    "secondary": null,
+    "status": "official-character-or-product-name"
+  },
+  {
+    "id": "0x05810000001c0002",
+    "en": "Falco",
+    "ko": "팔코",
+    "series": "figure",
+    "number": null,
+    "source": "https://www.smashbros.com/ko_KR/blog/index.html?pageCount=18",
+    "secondary": null,
+    "status": "official-character-or-product-name"
+  },
+  {
+    "id": "0x05c0000000060002",
+    "en": "Samus",
+    "ko": "사무스",
+    "series": "figure",
+    "number": null,
+    "source": "https://www.smashbros.com/ko_KR/blog/index.html?pageCount=18",
+    "secondary": null,
+    "status": "official-character-or-product-name"
+  },
+  {
+    "id": "0x05c0000003651302",
+    "en": "Samus Aran",
+    "ko": "사무스",
+    "series": "figure",
+    "number": null,
+    "source": "https://www.nintendo.com/kr/amiibo/game/61",
+    "secondary": null,
+    "status": "official-character-name"
+  },
+  {
+    "id": "0x05c00100001d0002",
+    "en": "Zero Suit Samus",
+    "ko": "제로 슈트 사무스",
+    "series": "figure",
+    "number": null,
+    "source": "https://www.smashbros.com/ko_KR/blog/index.html?pageCount=18",
+    "secondary": null,
+    "status": "official-character-or-product-name"
+  },
+  {
+    "id": "0x05c1000003661302",
+    "en": "Metroid",
+    "ko": "메트로이드",
+    "series": "figure",
+    "number": null,
+    "source": "https://www.nintendo.com/kr/amiibo/game/24",
+    "secondary": null,
+    "status": "official-character-or-product-name"
+  },
+  {
+    "id": "0x05c3000003800002",
+    "en": "Samus",
+    "ko": "사무스",
+    "series": "figure",
+    "number": null,
+    "source": "https://www.smashbros.com/ko_KR/blog/index.html?pageCount=18",
+    "secondary": null,
+    "status": "official-character-or-product-name"
+  },
+  {
+    "id": "0x0600000000120002",
+    "en": "Captain Falcon",
+    "ko": "캡틴 팔콘",
+    "series": "figure",
+    "number": null,
+    "source": "https://www.smashbros.com/ko_KR/blog/index.html?pageCount=18",
+    "secondary": null,
+    "status": "official-character-or-product-name"
+  },
+  {
+    "id": "0x06400100001e0002",
+    "en": "Olimar",
+    "ko": "피크민&올리마",
+    "series": "figure",
+    "number": null,
+    "source": "https://www.smashbros.com/ko_KR/blog/index.html?pageCount=18",
+    "secondary": null,
+    "status": "official-character-or-product-name"
+  },
+  {
+    "id": "0x06420000035f1102",
+    "en": "Pikmin",
+    "ko": "피크민",
+    "series": "figure",
+    "number": null,
+    "source": "https://www.nintendo.com/kr/amiibo/game/51",
+    "secondary": null,
+    "status": "official-character-or-product-name"
+  },
+  {
+    "id": "0x06c00000000f0002",
+    "en": "Little Mac",
+    "ko": "리틀맥",
+    "series": "figure",
+    "number": null,
+    "source": "https://www.smashbros.com/ko_KR/blog/index.html?pageCount=18",
+    "secondary": null,
+    "status": "official-character-or-product-name"
+  },
+  {
+    "id": "0x0700000000070002",
+    "en": "Wii Fit Trainer",
+    "ko": "Wii Fit 트레이너",
+    "series": "figure",
+    "number": null,
+    "source": "https://www.smashbros.com/ko_KR/blog/index.html?pageCount=18",
+    "secondary": null,
+    "status": "official-character-or-product-name"
+  },
+  {
+    "id": "0x0740000000100002",
+    "en": "Pit",
+    "ko": "피트",
+    "series": "figure",
+    "number": null,
+    "source": "https://www.smashbros.com/ko_KR/blog/index.html?pageCount=18",
+    "secondary": null,
+    "status": "official-character-or-product-name"
+  },
+  {
+    "id": "0x0741000000200002",
+    "en": "Dark Pit",
+    "ko": "블랙피트",
+    "series": "figure",
+    "number": null,
+    "source": "https://www.smashbros.com/ko_KR/blog/index.html?pageCount=18",
+    "secondary": null,
+    "status": "official-character-or-product-name"
+  },
+  {
+    "id": "0x07420000001f0002",
+    "en": "Palutena",
+    "ko": "파르테나",
+    "series": "figure",
+    "number": null,
+    "source": "https://www.smashbros.com/ko_KR/blog/index.html?pageCount=18",
+    "secondary": null,
+    "status": "official-character-or-product-name"
+  },
+  {
+    "id": "0x07800000002d0002",
+    "en": "Mr. Game & Watch",
+    "ko": "Mr. 게임&워치",
+    "series": "figure",
+    "number": null,
+    "source": "https://www.smashbros.com/ko_KR/blog/index.html?pageCount=18",
+    "secondary": null,
+    "status": "official-character-or-product-name"
+  },
+  {
+    "id": "0x07820000002f0002",
+    "en": "Duck Hunt",
+    "ko": "덕헌트",
+    "series": "figure",
+    "number": null,
+    "source": "https://www.smashbros.com/ko_KR/blog/index.html?pageCount=18",
+    "secondary": null,
+    "status": "official-character-or-product-name"
+  },
+  {
+    "id": "0x08000100003e0402",
+    "en": "Inkling Girl",
+    "ko": "걸",
+    "series": "figure",
+    "number": null,
+    "source": "https://www.nintendo.com/kr/amiibo/game/71",
+    "secondary": null,
+    "status": "official-character-or-product-name"
+  },
+  {
+    "id": "0x0800010003820002",
+    "en": "Inkling",
+    "ko": "잉클링",
+    "series": "figure",
+    "number": null,
+    "source": "https://www.smashbros.com/ko_KR/blog/index.html?pageCount=18",
+    "secondary": null,
+    "status": "official-character-or-product-name"
+  },
+  {
+    "id": "0x08000200003f0402",
+    "en": "Inkling Boy",
+    "ko": "보이",
+    "series": "figure",
+    "number": null,
+    "source": "https://www.nintendo.com/kr/amiibo/game/71",
+    "secondary": null,
+    "status": "official-character-or-product-name"
+  },
+  {
+    "id": "0x0800030000400402",
+    "en": "Inkling Squid",
+    "ko": "오징어",
+    "series": "figure",
+    "number": null,
+    "source": "https://www.nintendo.com/kr/amiibo/game/71",
+    "secondary": null,
+    "status": "official-character-or-product-name"
+  },
+  {
+    "id": "0x08010000025d0402",
+    "en": "Callie",
+    "ko": "아오리",
+    "series": "figure",
+    "number": null,
+    "source": "https://www.nintendo.com/kr/character/splatoon/character/",
+    "secondary": null,
+    "status": "official-character-or-product-name"
+  },
+  {
+    "id": "0x08020000025e0402",
+    "en": "Marie",
+    "ko": "호타루",
+    "series": "figure",
+    "number": null,
+    "source": "https://www.nintendo.com/kr/character/splatoon/character/",
+    "secondary": null,
+    "status": "official-character-or-product-name"
+  },
+  {
+    "id": "0x0803000003760402",
+    "en": "Pearl",
+    "ko": "히메",
+    "series": "figure",
+    "number": null,
+    "source": "https://www.nintendo.com/kr/switch/av5ja/sideorder/index.html",
+    "secondary": null,
+    "status": "official-character-or-product-name"
+  },
+  {
+    "id": "0x1906000000240002",
+    "en": "Charizard",
+    "ko": "리자몽",
+    "series": "figure",
+    "number": null,
+    "source": "https://www.smashbros.com/ko_KR/blog/index.html?pageCount=18",
+    "secondary": null,
+    "status": "official-character-or-product-name"
+  },
+  {
+    "id": "0x1919000000090002",
+    "en": "Pikachu",
+    "ko": "피카츄",
+    "series": "figure",
+    "number": null,
+    "source": "https://www.smashbros.com/ko_KR/blog/index.html?pageCount=18",
+    "secondary": null,
+    "status": "official-character-or-product-name"
+  },
+  {
+    "id": "0x1927000000260002",
+    "en": "Jigglypuff",
+    "ko": "푸린",
+    "series": "figure",
+    "number": null,
+    "source": "https://www.smashbros.com/ko_KR/blog/index.html?pageCount=18",
+    "secondary": null,
+    "status": "official-character-or-product-name"
+  },
+  {
+    "id": "0x19960000023d0002",
+    "en": "Mewtwo",
+    "ko": "뮤츠",
+    "series": "figure",
+    "number": null,
+    "source": "https://www.smashbros.com/ko_KR/blog/index.html?pageCount=18",
+    "secondary": null,
+    "status": "official-character-or-product-name"
+  },
+  {
+    "id": "0x1ac0000000110002",
+    "en": "Lucario",
+    "ko": "루카리오",
+    "series": "figure",
+    "number": null,
+    "source": "https://www.smashbros.com/ko_KR/blog/index.html?pageCount=18",
+    "secondary": null,
+    "status": "official-character-or-product-name"
+  },
+  {
+    "id": "0x1b92000000250002",
+    "en": "Greninja",
+    "ko": "개굴닌자",
+    "series": "figure",
+    "number": null,
+    "source": "https://www.smashbros.com/ko_KR/blog/index.html?pageCount=18",
+    "secondary": null,
+    "status": "official-character-or-product-name"
+  },
+  {
+    "id": "0x1d01000003750d02",
+    "en": "Detective Pikachu",
+    "ko": "명탐정 피카츄",
+    "series": "figure",
+    "number": null,
+    "source": "https://www.nintendo.com/kr/switch/detective_pikachu/",
+    "secondary": null,
+    "status": "official-character-or-product-name"
+  },
+  {
+    "id": "0x1f000000000a0002",
+    "en": "Kirby",
+    "ko": "커비",
+    "series": "figure",
+    "number": null,
+    "source": "https://www.smashbros.com/ko_KR/blog/index.html?pageCount=18",
+    "secondary": null,
+    "status": "official-character-or-product-name"
+  },
+  {
+    "id": "0x1f00000002540c02",
+    "en": "Kirby",
+    "ko": "커비",
+    "series": "figure",
+    "number": null,
+    "source": "https://www.smashbros.com/ko_KR/blog/index.html?pageCount=18",
+    "secondary": null,
+    "status": "official-character-or-product-name"
+  },
+  {
+    "id": "0x1f01000000270002",
+    "en": "Meta Knight",
+    "ko": "메타 나이트",
+    "series": "figure",
+    "number": null,
+    "source": "https://www.smashbros.com/ko_KR/blog/index.html?pageCount=18",
+    "secondary": null,
+    "status": "official-character-or-product-name"
+  },
+  {
+    "id": "0x1f01000002550c02",
+    "en": "Meta Knight",
+    "ko": "메타 나이트",
+    "series": "figure",
+    "number": null,
+    "source": "https://www.smashbros.com/ko_KR/blog/index.html?pageCount=18",
+    "secondary": null,
+    "status": "official-character-or-product-name"
+  },
+  {
+    "id": "0x1f02000000280002",
+    "en": "King Dedede",
+    "ko": "디디디 대왕",
+    "series": "figure",
+    "number": null,
+    "source": "https://www.smashbros.com/ko_KR/blog/index.html?pageCount=18",
+    "secondary": null,
+    "status": "official-character-or-product-name"
+  },
+  {
+    "id": "0x1f02000002560c02",
+    "en": "King Dedede",
+    "ko": "디디디 대왕",
+    "series": "figure",
+    "number": null,
+    "source": "https://www.smashbros.com/ko_KR/blog/index.html?pageCount=18",
+    "secondary": null,
+    "status": "official-character-or-product-name"
+  },
+  {
+    "id": "0x1f03000002570c02",
+    "en": "Waddle Dee",
+    "ko": "웨이들 디",
+    "series": "figure",
+    "number": null,
+    "source": "https://www.nintendo.com/kr/amiibo/lineup/51",
+    "secondary": null,
+    "status": "official-character-or-product-name"
+  },
+  {
+    "id": "0x21000000000b0002",
+    "en": "Marth",
+    "ko": "마르스",
+    "series": "figure",
+    "number": null,
+    "source": "https://www.smashbros.com/ko_KR/blog/index.html?pageCount=18",
+    "secondary": null,
+    "status": "official-character-or-product-name"
+  },
+  {
+    "id": "0x2101000000180002",
+    "en": "Ike",
+    "ko": "아이크",
+    "series": "figure",
+    "number": null,
+    "source": "https://www.smashbros.com/ko_KR/blog/index.html?pageCount=18",
+    "secondary": null,
+    "status": "official-character-or-product-name"
+  },
+  {
+    "id": "0x2102000000290002",
+    "en": "Lucina",
+    "ko": "루키나",
+    "series": "figure",
+    "number": null,
+    "source": "https://www.smashbros.com/ko_KR/blog/index.html?pageCount=18",
+    "secondary": null,
+    "status": "official-character-or-product-name"
+  },
+  {
+    "id": "0x21030000002a0002",
+    "en": "Robin",
+    "ko": "러플레",
+    "series": "figure",
+    "number": null,
+    "source": "https://www.smashbros.com/ko_KR/blog/index.html?pageCount=18",
+    "secondary": null,
+    "status": "official-character-or-product-name"
+  },
+  {
+    "id": "0x2104000002520002",
+    "en": "Roy",
+    "ko": "로이",
+    "series": "figure",
+    "number": null,
+    "source": "https://www.smashbros.com/ko_KR/blog/index.html?pageCount=18",
+    "secondary": null,
+    "status": "official-character-or-product-name"
+  },
+  {
+    "id": "0x21050000025a0002",
+    "en": "Corrin",
+    "ko": "카무이",
+    "series": "figure",
+    "number": null,
+    "source": "https://www.smashbros.com/ko_KR/blog/index.html?pageCount=18",
+    "secondary": null,
+    "status": "official-character-or-product-name"
+  },
+  {
+    "id": "0x2105010003630002",
+    "en": "Corrin - Player 2",
+    "ko": "카무이 [2P 파이터]",
+    "series": "figure",
+    "number": null,
+    "source": "https://www.nintendo.com/kr/amiibo/game/14",
+    "secondary": null,
+    "status": "official-character-or-product-name"
+  },
+  {
+    "id": "0x2106000003601202",
+    "en": "Alm",
+    "ko": "아름",
+    "series": "figure",
+    "number": null,
+    "source": "https://www.nintendo.com/kr/amiibo/game/14",
+    "secondary": null,
+    "status": "official-character-or-product-name"
+  },
+  {
+    "id": "0x2107000003611202",
+    "en": "Celica",
+    "ko": "세리카",
+    "series": "figure",
+    "number": null,
+    "source": "https://www.nintendo.com/kr/amiibo/game/14",
+    "secondary": null,
+    "status": "official-character-or-product-name"
+  },
+  {
+    "id": "0x21080000036f1202",
+    "en": "Chrom",
+    "ko": "크롬",
+    "series": "figure",
+    "number": null,
+    "source": "https://www.smashbros.com/ko_KR/blog/index.html?pageCount=18",
+    "secondary": null,
+    "status": "official-character-or-product-name"
+  },
+  {
+    "id": "0x2108000003880002",
+    "en": "Chrom",
+    "ko": "크롬",
+    "series": "figure",
+    "number": null,
+    "source": "https://www.smashbros.com/ko_KR/blog/index.html?pageCount=18",
+    "secondary": null,
+    "status": "official-character-or-product-name"
+  },
+  {
+    "id": "0x2109000003701202",
+    "en": "Tiki",
+    "ko": "치키",
+    "series": "figure",
+    "number": null,
+    "source": "https://www.nintendo.com/kr/amiibo/game/29",
+    "secondary": null,
+    "status": "official-character-or-product-name"
+  },
+  {
+    "id": "0x22400000002b0002",
+    "en": "Shulk",
+    "ko": "슈르크",
+    "series": "figure",
+    "number": null,
+    "source": "https://www.smashbros.com/ko_KR/blog/index.html?pageCount=18",
+    "secondary": null,
+    "status": "official-character-or-product-name"
+  },
+  {
+    "id": "0x22800000002c0002",
+    "en": "Ness",
+    "ko": "네스",
+    "series": "figure",
+    "number": null,
+    "source": "https://www.smashbros.com/ko_KR/blog/index.html?pageCount=18",
+    "secondary": null,
+    "status": "official-character-or-product-name"
+  },
+  {
+    "id": "0x2281000002510002",
+    "en": "Lucas",
+    "ko": "류카",
+    "series": "figure",
+    "number": null,
+    "source": "https://www.smashbros.com/ko_KR/blog/index.html?pageCount=18",
+    "secondary": null,
+    "status": "official-character-or-product-name"
+  },
+  {
+    "id": "0x3200000000300002",
+    "en": "Sonic",
+    "ko": "소닉",
+    "series": "figure",
+    "number": null,
+    "source": "https://www.smashbros.com/ko_KR/blog/index.html?pageCount=18",
+    "secondary": null,
+    "status": "official-character-or-product-name"
+  },
+  {
+    "id": "0x32400000025b0002",
+    "en": "Bayonetta",
+    "ko": "베요네타",
+    "series": "figure",
+    "number": null,
+    "source": "https://www.smashbros.com/ko_KR/blog/index.html?pageCount=18",
+    "secondary": null,
+    "status": "official-character-or-product-name"
+  },
+  {
+    "id": "0x3340000000320002",
+    "en": "Pac-Man",
+    "ko": "팩맨",
+    "series": "figure",
+    "number": null,
+    "source": "https://www.smashbros.com/ko_KR/blog/index.html?pageCount=18",
+    "secondary": null,
+    "status": "official-character-or-product-name"
+  },
+  {
+    "id": "0x3480000000310002",
+    "en": "Mega Man",
+    "ko": "록맨",
+    "series": "figure",
+    "number": null,
+    "source": "https://www.smashbros.com/ko_KR/blog/index.html?pageCount=18",
+    "secondary": null,
+    "status": "official-character-or-product-name"
+  },
+  {
+    "id": "0x3480000003791502",
+    "en": "Mega Man",
+    "ko": "록맨",
+    "series": "figure",
+    "number": null,
+    "source": "https://www.smashbros.com/ko_KR/blog/index.html?pageCount=18",
+    "secondary": null,
+    "status": "official-character-or-product-name"
+  },
+  {
+    "id": "0x34c0000002530002",
+    "en": "Ryu",
+    "ko": "류",
+    "series": "figure",
+    "number": null,
+    "source": "https://www.nintendo.com/kr/amiibo/game/29",
+    "secondary": null,
+    "status": "official-character-or-product-name"
+  },
+  {
+    "id": "0x3600000002590002",
+    "en": "Cloud",
+    "ko": "클라우드",
+    "series": "figure",
+    "number": null,
+    "source": "https://www.smashbros.com/ko_KR/blog/index.html?pageCount=18",
+    "secondary": null,
+    "status": "official-character-or-product-name"
+  },
+  {
+    "id": "0x3600010003620002",
+    "en": "Cloud - Player 2",
+    "ko": "클라우드 [2P 파이터]",
+    "series": "figure",
+    "number": null,
+    "source": "https://www.nintendo.com/kr/amiibo/game/3",
+    "secondary": null,
+    "status": "official-character-or-product-name"
   }
 ]

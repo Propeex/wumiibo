@@ -1,526 +1,167 @@
 [
   {
-    "id": "0x0005000000140002",
-    "en": "Bowser"
-  },
-  {
-    "id": "0x0005000000390102",
-    "en": "Bowser"
-  },
-  {
     "id": "0x0005ff00023a0702",
-    "en": "Hammer Slam Bowser"
-  },
-  {
-    "id": "0x0600000000120002",
-    "en": "Captain Falcon"
-  },
-  {
-    "id": "0x0008000000030002",
-    "en": "Donkey Kong"
+    "en": "Hammer Slam Bowser",
+    "reason": "공식 한국어 상품명 또는 판본 구분 명칭 추가 확인 필요"
   },
   {
     "id": "0x0008ff00023b0702",
-    "en": "Turbo Charge Donkey Kong"
-  },
-  {
-    "id": "0x0008000002640102",
-    "en": "Donkey Kong"
-  },
-  {
-    "id": "0x0580000000050002",
-    "en": "Fox"
-  },
-  {
-    "id": "0x0100010000160002",
-    "en": "Toon Link"
-  },
-  {
-    "id": "0x01000000034b0902",
-    "en": "Link - Ocarina of Time"
-  },
-  {
-    "id": "0x0100010003500902",
-    "en": "Toon Link - The Wind Waker"
-  },
-  {
-    "id": "0x01000000034c0902",
-    "en": "Link - Majora's Mask"
-  },
-  {
-    "id": "0x01000000034d0902",
-    "en": "Link - Twilight Princess"
-  },
-  {
-    "id": "0x01000000037c0002",
-    "en": "Young Link"
-  },
-  {
-    "id": "0x0100000003990902",
-    "en": "Link - Link's Awakening"
-  },
-  {
-    "id": "0x00010000000c0002",
-    "en": "Luigi"
-  },
-  {
-    "id": "0x0001000000350102",
-    "en": "Luigi"
-  },
-  {
-    "id": "0x0000000000000002",
-    "en": "Mario"
-  },
-  {
-    "id": "0x0000000000340102",
-    "en": "Mario"
-  },
-  {
-    "id": "0x00000000003c0102",
-    "en": "Mario - Gold Edition"
+    "en": "Turbo Charge Donkey Kong",
+    "reason": "공식 한국어 상품명 또는 판본 구분 명칭 추가 확인 필요"
   },
   {
     "id": "0x00000000003d0102",
-    "en": "Mario - Silver Edition"
-  },
-  {
-    "id": "0x0000010000190002",
-    "en": "Dr. Mario"
-  },
-  {
-    "id": "0x06400100001e0002",
-    "en": "Olimar"
-  },
-  {
-    "id": "0x3340000000320002",
-    "en": "Pac-Man"
-  },
-  {
-    "id": "0x0002000000010002",
-    "en": "Peach"
-  },
-  {
-    "id": "0x0002000000360102",
-    "en": "Peach"
-  },
-  {
-    "id": "0x05c0000000060002",
-    "en": "Samus"
-  },
-  {
-    "id": "0x05c00100001d0002",
-    "en": "Zero Suit Samus"
-  },
-  {
-    "id": "0x05c0000003651302",
-    "en": "Samus Aran"
-  },
-  {
-    "id": "0x0101010000170002",
-    "en": "Sheik"
-  },
-  {
-    "id": "0x01020100001b0002",
-    "en": "Ganondorf"
-  },
-  {
-    "id": "0x08010000025d0402",
-    "en": "Callie"
-  },
-  {
-    "id": "0x08020000025e0402",
-    "en": "Marie"
-  },
-  {
-    "id": "0x08000100003e0402",
-    "en": "Inkling Girl"
-  },
-  {
-    "id": "0x08000200003f0402",
-    "en": "Inkling Boy"
-  },
-  {
-    "id": "0x0800030000400402",
-    "en": "Inkling Squid"
-  },
-  {
-    "id": "0x0800010003820002",
-    "en": "Inkling"
+    "en": "Mario - Silver Edition",
+    "reason": "공식 한국어 상품명 또는 판본 구분 명칭 추가 확인 필요"
   },
   {
     "id": "0x3500020002e20f02",
-    "en": "One-Eyed Rathalos and Rider - Female"
+    "en": "One-Eyed Rathalos and Rider - Female",
+    "reason": "공식 한국어 상품명 또는 판본 구분 명칭 추가 확인 필요"
   },
   {
     "id": "0x3500010002e10f02",
-    "en": "One-Eyed Rathalos and Rider - Male"
+    "en": "One-Eyed Rathalos and Rider - Male",
+    "reason": "공식 한국어 상품명 또는 판본 구분 명칭 추가 확인 필요"
   },
   {
     "id": "0x3502010002e40f02",
-    "en": "Rathian and Cheval"
+    "en": "Rathian and Cheval",
+    "reason": "공식 한국어 상품명 또는 판본 구분 명칭 추가 확인 필요"
   },
   {
     "id": "0x3503010002e50f02",
-    "en": "Barioth and Ayuria"
+    "en": "Barioth and Ayuria",
+    "reason": "공식 한국어 상품명 또는 판본 구분 명칭 추가 확인 필요"
   },
   {
     "id": "0x3504010002e60f02",
-    "en": "Qurupeco and Dan"
+    "en": "Qurupeco and Dan",
+    "reason": "공식 한국어 상품명 또는 판본 구분 명칭 추가 확인 필요"
   },
   {
     "id": "0x35c0000002500a02",
-    "en": "Shovel Knight"
+    "en": "Shovel Knight",
+    "reason": "공식 한국어 상품명 또는 판본 구분 명칭 추가 확인 필요"
   },
   {
     "id": "0x35c0000003920a02",
-    "en": "Shovel Knight - Gold Edition"
+    "en": "Shovel Knight - Gold Edition",
+    "reason": "공식 한국어 상품명 또는 판본 구분 명칭 추가 확인 필요"
   },
   {
     "id": "0x1f400000035e1002",
-    "en": "Qbby"
-  },
-  {
-    "id": "0x1f02000000280002",
-    "en": "King Dedede"
-  },
-  {
-    "id": "0x1f02000002560c02",
-    "en": "King Dedede"
-  },
-  {
-    "id": "0x1f000000000a0002",
-    "en": "Kirby"
-  },
-  {
-    "id": "0x1f00000002540c02",
-    "en": "Kirby"
-  },
-  {
-    "id": "0x1f01000000270002",
-    "en": "Meta Knight"
-  },
-  {
-    "id": "0x1f01000002550c02",
-    "en": "Meta Knight"
-  },
-  {
-    "id": "0x1f03000002570c02",
-    "en": "Waddle Dee"
-  },
-  {
-    "id": "0x000a000000380102",
-    "en": "Toad"
+    "en": "Qbby",
+    "reason": "공식 한국어 상품명 또는 판본 구분 명칭 추가 확인 필요"
   },
   {
     "id": "0x22c00000003a0202",
-    "en": "Chibi Robo"
-  },
-  {
-    "id": "0x0006000000150002",
-    "en": "Bowser Jr."
-  },
-  {
-    "id": "0x0741000000200002",
-    "en": "Dark Pit"
-  },
-  {
-    "id": "0x00090000000d0002",
-    "en": "Diddy Kong"
-  },
-  {
-    "id": "0x0009000002650102",
-    "en": "Diddy Kong"
-  },
-  {
-    "id": "0x07820000002f0002",
-    "en": "Duck Hunt"
-  },
-  {
-    "id": "0x05810000001c0002",
-    "en": "Falco"
-  },
-  {
-    "id": "0x06c00000000f0002",
-    "en": "Little Mac"
-  },
-  {
-    "id": "0x2102000000290002",
-    "en": "Lucina"
-  },
-  {
-    "id": "0x21000000000b0002",
-    "en": "Marth"
+    "en": "Chibi Robo",
+    "reason": "공식 한국어 상품명 또는 판본 구분 명칭 추가 확인 필요"
   },
   {
     "id": "0x07c0000000210002",
-    "en": "Mii Brawler"
+    "en": "Mii Brawler",
+    "reason": "공식 한국어 상품명 또는 판본 구분 명칭 추가 확인 필요"
   },
   {
     "id": "0x07c0020000230002",
-    "en": "Mii Gunner"
+    "en": "Mii Gunner",
+    "reason": "공식 한국어 상품명 또는 판본 구분 명칭 추가 확인 필요"
   },
   {
     "id": "0x07c0010000220002",
-    "en": "Mii Swordfighter"
-  },
-  {
-    "id": "0x07800000002d0002",
-    "en": "Mr. Game & Watch"
-  },
-  {
-    "id": "0x22800000002c0002",
-    "en": "Ness"
-  },
-  {
-    "id": "0x07420000001f0002",
-    "en": "Palutena"
-  },
-  {
-    "id": "0x0740000000100002",
-    "en": "Pit"
-  },
-  {
-    "id": "0x0004000002620102",
-    "en": "Rosalina"
-  },
-  {
-    "id": "0x22400000002b0002",
-    "en": "Shulk"
-  },
-  {
-    "id": "0x00070000001a0002",
-    "en": "Wario"
-  },
-  {
-    "id": "0x0007000002630102",
-    "en": "Wario"
-  },
-  {
-    "id": "0x0700000000070002",
-    "en": "Wii Fit Trainer"
-  },
-  {
-    "id": "0x0003000000020002",
-    "en": "Yoshi"
-  },
-  {
-    "id": "0x0003000000370102",
-    "en": "Yoshi"
-  },
-  {
-    "id": "0x0003010200410302",
-    "en": "Green Yarn Yoshi"
-  },
-  {
-    "id": "0x0003010200420302",
-    "en": "Pink Yarn Yoshi"
+    "en": "Mii Swordfighter",
+    "reason": "공식 한국어 상품명 또는 판본 구분 명칭 추가 확인 필요"
   },
   {
     "id": "0x00030102023e0302",
-    "en": "Mega Yarn Yoshi"
-  },
-  {
-    "id": "0x2101000000180002",
-    "en": "Ike"
-  },
-  {
-    "id": "0x21030000002a0002",
-    "en": "Robin"
-  },
-  {
-    "id": "0x1d01000003750d02",
-    "en": "Detective Pikachu"
-  },
-  {
-    "id": "0x2106000003601202",
-    "en": "Alm"
-  },
-  {
-    "id": "0x2107000003611202",
-    "en": "Celica"
-  },
-  {
-    "id": "0x21050000025a0002",
-    "en": "Corrin"
-  },
-  {
-    "id": "0x2105010003630002",
-    "en": "Corrin - Player 2"
-  },
-  {
-    "id": "0x2104000002520002",
-    "en": "Roy"
-  },
-  {
-    "id": "0x2108000003880002",
-    "en": "Chrom"
-  },
-  {
-    "id": "0x21080000036f1202",
-    "en": "Chrom"
-  },
-  {
-    "id": "0x2109000003701202",
-    "en": "Tiki"
-  },
-  {
-    "id": "0x06420000035f1102",
-    "en": "Pikmin"
-  },
-  {
-    "id": "0x0017000002680102",
-    "en": "Boo"
+    "en": "Mega Yarn Yoshi",
+    "reason": "공식 한국어 상품명 또는 판본 구분 명칭 추가 확인 필요"
   },
   {
     "id": "0x0800020002600402",
-    "en": "Inkling Boy - Purple"
+    "en": "Inkling Boy - Purple",
+    "reason": "공식 한국어 상품명 또는 판본 구분 명칭 추가 확인 필요"
   },
   {
     "id": "0x08000100025f0402",
-    "en": "Inkling Girl - Lime Green"
+    "en": "Inkling Girl - Lime Green",
+    "reason": "공식 한국어 상품명 또는 판본 구분 명칭 추가 확인 필요"
   },
   {
     "id": "0x0800030002610402",
-    "en": "Inkling Squid - Orange"
-  },
-  {
-    "id": "0x0014000002670102",
-    "en": "Waluigi"
-  },
-  {
-    "id": "0x1906000000240002",
-    "en": "Charizard"
-  },
-  {
-    "id": "0x1b92000000250002",
-    "en": "Greninja"
-  },
-  {
-    "id": "0x1927000000260002",
-    "en": "Jigglypuff"
-  },
-  {
-    "id": "0x1ac0000000110002",
-    "en": "Lucario"
-  },
-  {
-    "id": "0x2281000002510002",
-    "en": "Lucas"
-  },
-  {
-    "id": "0x19960000023d0002",
-    "en": "Mewtwo"
-  },
-  {
-    "id": "0x1919000000090002",
-    "en": "Pikachu"
-  },
-  {
-    "id": "0x0015000003670102",
-    "en": "Goomba"
-  },
-  {
-    "id": "0x0023000003680102",
-    "en": "Koopa Troopa"
-  },
-  {
-    "id": "0x3200000000300002",
-    "en": "Sonic"
+    "en": "Inkling Squid - Orange",
+    "reason": "공식 한국어 상품명 또는 판본 구분 명칭 추가 확인 필요"
   },
   {
     "id": "0x09c0010102690e02",
-    "en": "Mario - Soccer"
+    "en": "Mario - Soccer",
+    "reason": "공식 한국어 상품명 또는 판본 구분 명칭 추가 확인 필요"
   },
   {
     "id": "0x09c00201026a0e02",
-    "en": "Mario - Baseball"
+    "en": "Mario - Baseball",
+    "reason": "공식 한국어 상품명 또는 판본 구분 명칭 추가 확인 필요"
   },
   {
     "id": "0x09c00301026b0e02",
-    "en": "Mario - Tennis"
+    "en": "Mario - Tennis",
+    "reason": "공식 한국어 상품명 또는 판본 구분 명칭 추가 확인 필요"
   },
   {
     "id": "0x09c00401026c0e02",
-    "en": "Mario - Golf"
+    "en": "Mario - Golf",
+    "reason": "공식 한국어 상품명 또는 판본 구분 명칭 추가 확인 필요"
   },
   {
     "id": "0x09c00501026d0e02",
-    "en": "Mario - Horse Racing"
+    "en": "Mario - Horse Racing",
+    "reason": "공식 한국어 상품명 또는 판본 구분 명칭 추가 확인 필요"
   },
   {
     "id": "0x09c10101026e0e02",
-    "en": "Luigi - Soccer"
-  },
-  {
-    "id": "0x3480000000310002",
-    "en": "Mega Man"
+    "en": "Luigi - Soccer",
+    "reason": "공식 한국어 상품명 또는 판본 구분 명칭 추가 확인 필요"
   },
   {
     "id": "0x3480000002580002",
-    "en": "Mega Man - Gold Edition"
-  },
-  {
-    "id": "0x3480000003791502",
-    "en": "Mega Man"
-  },
-  {
-    "id": "0x05c1000003661302",
-    "en": "Metroid"
-  },
-  {
-    "id": "0x05c3000003800002",
-    "en": "Samus"
-  },
-  {
-    "id": "0x00800102035d0302",
-    "en": "Poochy"
-  },
-  {
-    "id": "0x34c0000002530002",
-    "en": "Ryu"
+    "en": "Mega Man - Gold Edition",
+    "reason": "공식 한국어 상품명 또는 판본 구분 명칭 추가 확인 필요"
   },
   {
     "id": "0x35c30000036e0a02",
-    "en": "King Knight"
+    "en": "King Knight",
+    "reason": "공식 한국어 상품명 또는 판본 구분 명칭 추가 확인 필요"
   },
   {
     "id": "0x35c10000036c0a02",
-    "en": "Plague Knight"
+    "en": "Plague Knight",
+    "reason": "공식 한국어 상품명 또는 판본 구분 명칭 추가 확인 필요"
   },
   {
     "id": "0x35c20000036d0a02",
-    "en": "Specter Knight"
-  },
-  {
-    "id": "0x0803000003760402",
-    "en": "Pearl"
+    "en": "Specter Knight",
+    "reason": "공식 한국어 상품명 또는 판본 구분 명칭 추가 확인 필요"
   },
   {
     "id": "0x08050100038e0402",
-    "en": "Octoling Girl"
+    "en": "Octoling Girl",
+    "reason": "공식 한국어 상품명 또는 판본 구분 명칭 추가 확인 필요"
   },
   {
     "id": "0x08050200038f0402",
-    "en": "Octoling Boy"
+    "en": "Octoling Boy",
+    "reason": "공식 한국어 상품명 또는 판본 구분 명칭 추가 확인 필요"
   },
   {
     "id": "0x0805030003900402",
-    "en": "Octoling Octopus"
-  },
-  {
-    "id": "0x32400000025b0002",
-    "en": "Bayonetta"
+    "en": "Octoling Octopus",
+    "reason": "공식 한국어 상품명 또는 판본 구분 명칭 추가 확인 필요"
   },
   {
     "id": "0x3240010003640002",
-    "en": "Bayonetta - Player 2"
-  },
-  {
-    "id": "0x3600000002590002",
-    "en": "Cloud"
-  },
-  {
-    "id": "0x3600010003620002",
-    "en": "Cloud - Player 2"
+    "en": "Bayonetta - Player 2",
+    "reason": "공식 한국어 상품명 또는 판본 구분 명칭 추가 확인 필요"
   }
 ]
