@@ -1,0 +1,27 @@
+name: Publish resumable update test pair
+on:
+  push:
+    branches: [korean-localization]
+    paths: ['.github/workflows/publish-resumable-test.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+jobs:
+  publish:
+    if: github.repository == 'Propeex/wumiibo' && github.ref_name == 'korean-localization'
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    concurrency:
+      group: wumiibo-update-test-publish
+      cancel-in-progress: false
+    steps:
+    - uses: actions/checkout@v4
+      with:
+        ref: ${{ github.sha }}
+        token: ${{ secrets.WUMIIBO_RELEASE_TOKEN }}
+    - name: Publish only the two verified builds
+      env:
+        GH_TOKEN: ${{ secrets.WUMIIBO_RELEASE_TOKEN }}
+        EXPECTED_HEAD: ${{ github.sha }}
+      run: bash scripts/publish_resumable_test.sh

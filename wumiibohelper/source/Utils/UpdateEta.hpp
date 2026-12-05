@@ -4,7 +4,10 @@
 // Per-stage byte ETA. Sample only completed work, not rendering frames.
 class UpdateEta {
 public:
-    explicit UpdateEta(uint64_t start):sampleTime(start),lastMovement(start){}
+    explicit UpdateEta(uint64_t start,uint64_t offset=0):sampleTime(start),lastMovement(start),latest(offset),sampleBytes(offset){}
+    uint64_t KibPerSecond() const {
+        return msPerByte>0?static_cast<uint64_t>(std::min(1000000.0,1000.0/(1024.0*msPerByte))):0;
+    }
     void Observe(uint64_t now,uint64_t done) {
         if(done>latest){latest=done;lastMovement=now;}
         if(now<=sampleTime||now-sampleTime<500||done<=sampleBytes)return;

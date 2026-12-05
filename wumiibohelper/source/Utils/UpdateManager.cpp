@@ -71,8 +71,8 @@ Progress Phase(const Status& status,const std::string& label,uint64_t total){
     return [status,label,total,eta=UpdateEta(0),start=uint64_t(0),last=uint64_t(0),shown=false,finished=false](uint64_t done) mutable {
         if(!status||finished)return;
         const uint64_t now=osGetTime();
-        if(!shown){start=last=now;eta=UpdateEta(now);}
         done=std::min(done,total);
+        if(!shown){start=last=now;eta=UpdateEta(now,done);}
         eta.Observe(now,done);
         if(shown&&now>=last&&now-last<750&&done<total)return;
         shown=true;last=now;finished=done==total;
@@ -91,6 +91,7 @@ Progress Phase(const Status& status,const std::string& label,uint64_t total){
         else {
             const auto sec=eta.Seconds(total,done);
             msg+="남은 시간 약 "+std::to_string(sec/60)+"분 "+std::to_string(sec%60)+"초";
+            msg+="\n속도 약 "+std::to_string(eta.KibPerSecond())+" KB/s";
         }
         msg+="\n경과 "+std::to_string(elapsed/60)+"분 "+std::to_string(elapsed%60)+"초";
         status(msg);
