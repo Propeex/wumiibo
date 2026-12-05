@@ -1,20 +1,20 @@
 {
   "schema": 1,
   "kind": "program",
-  "version": 145,
+  "version": 146,
   "min_recovery": 144,
   "files": {
     "wumiibohelper.cia": {
       "size": 1672128,
-      "sha256": "e8b62ad85bd4e3f7c82ce5fde485d4f591f511108a0631c0a19fcfd5f3ba864c"
+      "sha256": "0c9ebbd51e6ac82646022f74f1010454de788f5e487e3a83f6b782a20ef2c4c4"
     },
     "0004013000004002.cxi": {
       "size": 144384,
       "sha256": "fc5b9bb4ec0736dab7e2df03835492e05c17f194e272a3ecad76ab9c2bd0ee1a"
     },
     "wumiibohelper.3dsx": {
-      "size": 2200576,
-      "sha256": "8e3fa16eb7bfbd138cc5fdf9f0d226d617abdf7080b77c4c0bd9ea4b39863ca1"
+      "size": 2200220,
+      "sha256": "599b6397aed91e6486e1e17f6981b24dcf72c58cbe03bc11a5d45589db5ffbdb"
     }
   }
 }
