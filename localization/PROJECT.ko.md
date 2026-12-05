@@ -96,3 +96,12 @@ CI 47528670345, 설치 artifact 15936685610, debug artifact 15936496575 (보존 
 - 앞으로 CIA를 주 실기 테스트 대상으로 사용(사용자 요청), 3DSX는 복구용으로 빌드 유지. 기존 CXI는 필요 시에만 교체.
 - 최초/재실행 정확한 소요시간과 ETA 정확도, 실제 캐시의 I/O 수, 누락 파일 복구 A 및 신규 BIN의 게임 내 인식은 실기 별도 확인되지 않음. 호스트 단위 테스트 결과와 실기 보고 구분.
 - 다음 단계: 게임 내 메뉴 조작/검색/즐겨찾기 및 기존 amiibo 분류 기반 설계, 독립 프로그램/DB GitHub 업데이트와 한국어 데이터 검수. 기존 승인 범위 유지.
+
+## 통합 베타7 구현 상태 및 설치/검증 계획
+- 사용자 요청: 기능별 중간 실기 테스트를 반복하지 말고 가능한 범위를 통합 빌드로 검증. stable-beta6 브랜치로 정상 상태 보존. master 무변경.
+- CXI 목록: 10행 페이지, 방향키 가속, 터치 관성, SELECT 자체 초성/영문 검색, X 즐겨찾기/Y 필터, L 종류/시리즈 가상 분류. 기존 BIN 이동·복제·삭제 없음. 현재 폴더 기준 검색/필터, 폴더는 탐색 가능. 닌텐도 applet은 일시정지 게임에서 호출하지 않으며 CIA에서만 사용. 저장 경로 SD:/wumiibo/<Title ID>/.kr-favorites-0 및 -1.
+- CIA 목록: native SWKBD SELECT, 초성/완성형/영문 검색, X 초기화, L 종류, R 시리즈, 터치 관성, 12행 페이지. 기존 자동 등록/수동 검사/캐시 유지.
+- 데이터: database.json 스키마1 버전1, 46 그룹, 160 base ID, 594 고유 아미보, 581 한국어 표시명, 13 미확인 유지, 16 제목 override. 기존 KoreanNames.hpp는 검수 기준이며 runtime은 독립 DB 사용. 구형 SD:/3ds/wumiibo/gameids.json 및 amiibos.json은 더 이상 읽지 않음(삭제 불필요). DB 슬롯 SD:/3ds/wumiibo/update/db-0.slot, db-1.slot, 검증 후 비활성 슬롯에 쓰고 더 높은 유효 버전 로드. Word Puzzles by POWGI 호환 목록은 원본에서 빈 배열: 게임 DB에는 남기고 등록/표시하지 않음.
+- 프로그램 업데이트: 본 앱의 TLS 다운로드/해시 검증/staging, 독립 Recovery CIA(0004000000DF1200)를 통해 이전 CIA/활성 또는 비활성 CXI/선택적 3DSX 백업, journal, AM 설치, 실패 복원 시도. exact backup 필요: SD:/cias/wumiibohelper.cia 및 SD:/cias/program-manifest.json을 남긴다. Recovery 앱 설치 경로 SD:/cias/wumiiborecovery.cia. 복구 경로 SD:/3ds/wumiibo/update/rollback/ 및 rollback.json. CXI 활성 파일 SD:/luma/sysmodules/0004013000004002.cxi, 비활성 wumiibo.cxi. SD:/3ds/wumiibohelper/wumiibohelper.3dsx는 선택적 복구용, 없으면 설치하지 않음.
+- GitHub 채널 updates/program.json, updates/database.json은 0(게시된 버전 없음). 버전별 release asset과 CI 생성 manifest를 실기 검증 후 게시한다. 미검증 자동 설치 대상으로 게시하지 않음. TLS/AM/전원차단 및 실제 업데이트 성공/복원은 아직 실기 검증되지 않음. 정전 및 AM 다운그레이드 실패에는 수동 FBI 백업 설치 필요. 프로그램과 DB 업데이트는 독립.
+- 기존 데이터와 UI 검증 기록을 보존하고, 실제 CI/실기 확인과 미확인 기능을 구별한다.

@@ -9,7 +9,6 @@
 #include "States/RegistryCheck.hpp"
 #include "Utils/TitleManager.hpp"
 #include "Utils/JsonManager.hpp"
-#include "Utils/DownloadManager.hpp"
 #include "Utils/AutoRegister.hpp"
 
 #ifndef APP_VERSION
@@ -27,7 +26,6 @@ class App{
         void ChangeState(auto newstate);
         auto& GetTitleManager(){ return m_titlemanager; };
         auto& GetJsonManager(){ return m_jsonmanager; };
-        auto& GetDownloadManager(){ return m_downloadmanager; };
         void SetTitle(uint64_t tid) { m_currenttitle = tid; };
         uint64_t GetTitle() { return m_currenttitle; };
         bool IsConnected() { return m_connected; };
@@ -49,7 +47,6 @@ class App{
         ui::State *m_currstate = nullptr;
         Utils::TitleManager m_titlemanager;
         Utils::JsonManager m_jsonmanager;
-        Utils::DownloadManager m_downloadmanager;
 
         std::map<uint64_t, Utils::RegistryResult> m_registry;
         uint64_t m_currenttitle = 0;

@@ -24,7 +24,7 @@ bool ValidateDb(const std::string& data,DynamicJsonDocument& doc,uint32_t& versi
     std::set<uint64_t> seenTitles,seenAmiibos;
     for(JsonPair p:games){
         auto rows=p.value().as<JsonArray>();auto entries=amiibos[p.key().c_str()].as<JsonArray>();
-        if(rows.isNull()||rows.size()==0||entries.isNull()||entries.size()==0||entries.size()>8192)return false;
+        if(rows.isNull()||rows.size()==0||entries.isNull()||entries.size()>8192)return false;
         for(JsonVariant x:rows){const char* id=x.as<const char*>();if(!Id(id,18,true))return false;uint64_t num=strtoull(id,nullptr,16);if((num>>32)!=0x00040000||!seenTitles.insert(num).second)return false;}
         std::set<uint64_t> local;
         for(JsonVariant x:entries){auto row=x.as<JsonArray>();const char* id=row[1].as<const char*>();if(row.size()!=2||!Name(row[0].as<const char*>())||!Id(id,18,true))return false;uint64_t n=strtoull(id,nullptr,16);if(!n||!local.insert(n).second)return false;seenAmiibos.insert(n);}

@@ -37,3 +37,6 @@
 - 2016년 몬스터헌터 스토리즈는 2024년 재발매판에서 한국어가 추가됨: https://www.playstation.com/ko-kr/games/monster-hunter-stories/. 몬스터 및 인물 명칭은 재발매판 자료를 인용하는 위키에서 대조함. 공식 아미보 상품명으로 단정하지 않음.
 - 마리오 스포츠, Mii, 옥토링 및 일부 판본 표시명 역시 별도 상태(derived-korean-display-label)와 product_name_verified:false로 기록. 영어명과 ID는 그대로 보존.
 - 첫 CI(47523489463)는 데이터 검사와 CXI 컴파일 성공, Helper는 libctru NS_RebootToTitle 인자 추가로 실패. 기본 appmemtype 0으로 API를 수정함. 새 CI 및 실기 검증 필요.
+
+## 현재 통합 베타7
+최신 상태는 PROJECT.ko.md 및 DEVELOPMENT_LOG.ko.md를 우선한다. 위 초기 수치는 역사적 기록. 현재 581/594 한국어 표시명, 479/479 New Leaf 표시명, 13개 미확인 원문 유지. 별도 database.json, 프로그램/DB 업데이트 및 Recovery 설계는 UPDATES.ko.md 참조. 실기 검증 전 자동 업데이트 공개 금지.

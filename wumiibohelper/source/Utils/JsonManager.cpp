@@ -19,11 +19,13 @@ void Utils::JsonManager::PopulateAmiiboMap(const uint64_t *tids,size_t count){
     auto names=doc["names"].as<JsonObject>();
     auto amiibos=doc["amiibos"].as<JsonObject>();
     for(JsonPair game:games){
+        auto compatible=amiibos[game.key().c_str()].as<JsonArray>();
+        if(compatible.size()==0)continue;
         for(JsonVariant id:game.value().as<JsonArray>()){
             uint64_t tid=strtoull(id.as<const char*>(),nullptr,16);
             if(!count||std::find(tids,tids+count,tid)==tids+count)continue;
             auto& vec=m_amiibomap[tid];
-            for(JsonVariant item:amiibos[game.key().c_str()].as<JsonArray>()){
+            for(JsonVariant item:compatible){
                 std::string aid=item[1].as<const char*>();
                 std::transform(aid.begin(),aid.end(),aid.begin(),[](char c){return c>='A'&&c<='F'?c+32:c;});
                 const char* ko=names[aid.c_str()].as<const char*>();

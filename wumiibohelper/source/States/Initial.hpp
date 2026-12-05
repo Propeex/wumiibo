@@ -6,7 +6,6 @@
 #include "../ui.hpp"
 #include "../workerthread.hpp"
 #include "RegistryProgressView.hpp"
-#include "../Utils/DownloadManager.hpp"
 class Initial : public ui::State{
     public:
         Initial();

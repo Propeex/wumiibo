@@ -101,3 +101,6 @@
 
 ## 통합 개발 — 검증 보완
 - 47544254549는 소스 컴파일 전 GNU Unifont 외부 서버 연결 timeout으로 실패. 폰트 다운로드 재시도 및 CI cache 추가. DB 검증 C++ 코드를 분리하고 실제 bundle/불량 schema/중복 TitleID/잘못된 ID/잘린 JSON 호스트 테스트 추가. TLS 옵션 실패 시 연결하지 않고 채널 redirect 비허용, 호환 버전 필수. CIA 설치 시도 마커를 기록해 이전 버전 복구에서도 정확한 이전 CIA 재설치 시도(AM 실패 가능성은 남음).
+
+## 통합 CI 오류 수정 및 문서화
+- 47544498984: 프로그램/DB 업데이트 및 Recovery CIA 최초 통합 빌드 성공. 후속 47544661200: 호스트 DB 검증이 원본 word-puzzles-by-powgi의 빈 배열을 거부하여 실패. 빈 호환 배열 허용하되 해당 게임 등록/표시는 제외하는 기존 동작 유지. 보안 미검증 원본 upstream DownloadManager 제거. 배포/복구 절차 UPDATES.ko.md 작성. 이후 CI 확인 필요.
