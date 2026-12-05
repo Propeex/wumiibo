@@ -41,9 +41,9 @@ GFXBUILD		:=	sdmc
 ROMFS			:=	romfs
 #GFXBUILD		:=	$(ROMFS)/gfx
 
-APP_TITLE		:=	Wumiibo-Helper
-APP_VERSION		:=  "\"4.3\"" #Follow Major.Minor
-APP_DESCRIPTION	:=	Helper for generating amiibo files
+APP_TITLE		:=	Wumiibo-KR
+APP_VERSION		:=  "\"0.5.0-beta\""
+APP_DESCRIPTION	:=	Korean Wumiibo - amiibo manager
 APP_AUTHOR		:=	hax0kartik
 ICON			:=	gfx/icon_app.png
 BANNER			:=	cia/banner.png

@@ -51,16 +51,17 @@ namespace Utils{
         return false;
         }
 
+        static inline bool ModuleFileExists(const char* path) {
+            struct stat st;
+            return stat(path, &st) == 0 && S_ISREG(st.st_mode);
+        }
         static inline bool SetWumiiboState(bool newstate){
-            if(newstate == false){ // disable wumiibo
-                if(rename("/luma/sysmodules/0004013000004002.cxi", "/luma/sysmodules/wumiibo.cxi") != 0)
-                    return false;
-            }
-            else{
-                if(rename("/luma/sysmodules/wumiibo.cxi", "/luma/sysmodules/0004013000004002.cxi") != 0)
-                    return false;
-            }
-            return true;
+            const char* active = "/luma/sysmodules/0004013000004002.cxi";
+            const char* inactive = "/luma/sysmodules/wumiibo.cxi";
+            const char* from = newstate ? inactive : active;
+            const char* to = newstate ? active : inactive;
+            if (!ModuleFileExists(from) || ModuleFileExists(to)) return false;
+            return rename(from, to) == 0;
         }
 
         static inline void CreateBin(std::string name, std::string amiiboid, std::string loc, std::string tid){

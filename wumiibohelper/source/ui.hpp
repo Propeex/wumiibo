@@ -48,6 +48,7 @@ namespace ui
         class Icon{
             public:
                 void Intialize();
+                void Finalize();
                 void DrawIconInMiddle(const Screen s, bool dofadeffect = false);
                 static auto &GetInstance(){
                     static Icon m_instance;
@@ -58,13 +59,15 @@ namespace ui
             protected:
                 Icon() {}
             private:
-                C2D_Image m_image;
+                C2D_Image m_image{};
+                C2D_SpriteSheet m_sheet = nullptr;
                 float m_alpha = 1.0f;
                 uint8_t m_effect = 0;
         };
     }
 
     Result Intialize();
+    void Finalize();
     void ParseText(C2D_Text* text, C2D_TextBuf buf, const char* str);
 
     class RenderTargets{

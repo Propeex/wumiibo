@@ -24,10 +24,12 @@ void ui::Elements::Icon::Intialize(){
     if(!sheet){
         sheet = C2D_SpriteSheetLoad("romfs:/icon.t3x");
     }
-    m_image = C2D_SpriteSheetGetImage(sheet, 0);
+    m_sheet = sheet;
+    if (m_sheet) m_image = C2D_SpriteSheetGetImage(m_sheet, 0);
 }
 
 void ui::Elements::Icon::DrawIconInMiddle(const ui::Screen s, bool dofadeffect){
+    if (!m_sheet) return;
     C2D_ImageTint tint;
     if(m_effect == 0){
         if(m_alpha < .5)
@@ -50,4 +52,13 @@ void ui::Elements::DrawBars(const ui::Screen screen){
     constexpr auto screenheight = ui::Dimensions::GetHeight();
     C2D_DrawRectSolid(0.0f, 0.0f, 0.0f, screenwidth, thickness, 0xff227ee6);
     C2D_DrawRectSolid(0.0f, screenheight - thickness, 0.0f, screenwidth, thickness, 0xff227ee6);
+}
+void ui::Elements::Icon::Finalize() {
+    if (m_sheet) { C2D_SpriteSheetFree(m_sheet); m_sheet = nullptr; }
+}
+void ui::Finalize() {
+    ui::Elements::Icon::GetInstance().Finalize();
+    if (koreanFont) { C2D_FontFree(koreanFont); koreanFont = nullptr; }
+    C2D_Fini();
+    C3D_Fini();
 }

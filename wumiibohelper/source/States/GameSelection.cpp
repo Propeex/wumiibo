@@ -121,3 +121,11 @@ void GameSelection::RenderLoop(){
         x += m_images[(m_page * NO_OF_ICONS_PER_PAGE) + i].subtex->width + 6.0f;
     }
 }
+void GameSelection::ReleaseGraphics() {
+    for (auto* tex : m_texs) {
+        if (tex) { C3D_TexDelete(tex); delete tex; }
+    }
+    m_texs.clear();
+    m_images.clear();
+    m_iconsconverted = 0;
+}

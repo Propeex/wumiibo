@@ -11,6 +11,7 @@ class GameSelection : public ui::State{
         void OnStateEnter(App *app) override;
         void OnStateExit(App *app) override;
         void RenderLoop() override;
+        void ReleaseGraphics();
 
     private:
         int m_selected = 0;

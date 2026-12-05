@@ -39,3 +39,9 @@ sha256sum /build_dir/0004013000004002/0004013000004002.cxi > /build_dir/debug-sy
 cd wumiibohelper
 make clean && make -j
 mv wumiibohelper.3dsx ../0004013000004002/wumiibohelper.3dsx
+
+# Exact helper symbols for HOME/launch freeze diagnosis.
+cp /build_dir/wumiibohelper/wumiibohelper.elf /build_dir/debug-symbols/wumiibohelper.elf
+find /build_dir/wumiibohelper/build -maxdepth 1 -name '*.map' -exec cp {} /build_dir/debug-symbols/ \;
+"$DEVKITARM/bin/arm-none-eabi-nm" -n /build_dir/debug-symbols/wumiibohelper.elf > /build_dir/debug-symbols/wumiibohelper.nm.txt
+sha256sum /build_dir/0004013000004002/wumiibohelper.3dsx > /build_dir/debug-symbols/helper.sha256

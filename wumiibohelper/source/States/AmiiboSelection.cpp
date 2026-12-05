@@ -4,63 +4,11 @@
 #include "../Amiibos.hpp"
 #include "../Utils/Misc.hpp"
 
-static void LoadImagesThread(AmiiboSelection& amiiboselection, App *app){
-    auto tid = app->GetTitle();
-    auto& amiibos = app->GetJsonManager().GetAmiibosForTitles(tid);
-    while(!amiiboselection.IsDone()){
-        LightEvent_Wait(amiiboselection.GetImageThreadEvent());
-        auto& amiiboimages = amiiboselection.GetAmiiboImages();
-        auto& amiibosprites = amiiboselection.GetAmiiboSprites();
-        for(auto& sprite : amiibosprites){
-            if(sprite)
-                C2D_SpriteSheetFree(sprite);
-        }
-        amiibosprites = {};
-        amiiboimages.clear();
-        amiiboimages.shrink_to_fit();
-        auto& page = amiiboselection.GetPage();
-        auto size = std::min(14, (int)(amiibos.size() - page * 14));
-        auto entry = page * 14;
-        for(int i = entry; i < entry + size; i++){
-            auto id = std::get<1>(amiibos[i]).substr(2);
-            auto loc = "romfs:/images/" + id + ".t3x";
-            auto sheet = C2D_SpriteSheetLoad(loc.c_str());
-            if(!sheet)
-                continue;
-            auto image = C2D_SpriteSheetGetImage(sheet, 0);
-            amiiboimages.push_back(image);
-            amiibosprites.push_back(sheet);
-        }
-    }
-}
-
-static void CreateBinThread(AmiiboSelection& amiiboselection, App *app){
-    auto tid = app->GetTitle();
-    auto& amiibos = app->GetJsonManager().GetAmiibosForTitles(tid);
-    bool done = false;
-    while(!amiiboselection.IsDone()){
-        auto& queue = amiiboselection.GetQueue();
-        if(queue.Size() == 0){
-            if(done){
-                amiiboselection.SetString("생성 완료!");
-                svcSleepThread(0.5e+9);
-                amiiboselection.SetString(" ");
-                done = false;
-            }
-        } else {
-            auto selected = queue.Dequeue();
-            auto name = std::get<0>(amiibos[selected]);
-            auto id = std::get<1>(amiibos[selected]).substr(2);
-            auto loc = "/wumiibo";
-            std::string s = "생성 중: " + name + " ...";
-            amiiboselection.SetString(s);
-            char hex[20];
-            sprintf(hex, "%016llX", tid);
-            Utils::Misc::CreateBin(name, id, loc, hex);
-            done = true;
-        }
-        svcSleepThread(0.005e+9);
-    }
+void AmiiboSelection::LoadSelectedImage() {
+    if (m_sheet) { C2D_SpriteSheetFree(m_sheet); m_sheet = nullptr; }
+    if (m_selected < 0 || static_cast<size_t>(m_selected) >= m_amiibos.size()) return;
+    const auto loc = "romfs:/images/" + m_amiibos[m_selected].second.substr(2) + ".t3x";
+    m_sheet = C2D_SpriteSheetLoad(loc.c_str());
 }
 
 AmiiboSelection::AmiiboSelection(){
@@ -78,12 +26,13 @@ void AmiiboSelection::OnStateEnter(App *app){
     m_page = 0;
     m_prevpage = 0;
     m_selected = 0;
-    m_done = false;
-    hidSetRepeatParameters(10, 30);
+    hidSetRepeatParameters(20, 5);
     
     auto tid = app->GetTitle();
+    m_tid = tid;
     m_amiibos = app->GetJsonManager().GetAmiibosForTitles(tid);
-    m_textbuf = C2D_TextBufNew(8000);
+    m_textbuf = C2D_TextBufNew(16000);
+    m_statusbuf = C2D_TextBufNew(256);
     m_optiontexts.resize(m_amiibos.size());
     for(int i = 0; i < (int)m_amiibos.size(); i++){
         std::string amiiboname = std::get<0>(m_amiibos[i]);
@@ -91,7 +40,7 @@ void AmiiboSelection::OnStateEnter(App *app){
         C2D_TextOptimize(&m_optiontexts[i]);
     }
     /* This is probably better to do every frame but idc */
-    m_pagestexts.resize((m_amiibos.size() / 14) + 1);
+    m_pagestexts.resize(std::max<size_t>(1, (m_amiibos.size() + 13) / 14));
     int i = 0;
     do{
         std::string page = "페이지: " + std::to_string(i + 1) + "/" + std::to_string(m_pagestexts.size());
@@ -121,56 +70,44 @@ void AmiiboSelection::OnStateEnter(App *app){
     }
 
     SetString(" ");
-    worker.CreateThread(LoadImagesThread, *this, app,  1024 * 1024);
-    worker1.CreateThread(CreateBinThread, *this, app);
-    LightEvent_Signal(&m_event);
+    LoadSelectedImage();
 }
 
 void AmiiboSelection::OnStateExit(App *app){
     (void)app;
-    m_done = true;
-    /* Signal the event once because thread is stuck waiting on it */
-    LightEvent_Signal(&m_event); 
-    /* Wait for both threads to exit */
-    //while(!(worker.IsDone() && worker1.IsDone())){
-      //  svcSleepThread(0.005e+9);
-    //}
-    worker1.Join();
-    worker.Join();
+    if (m_sheet) { C2D_SpriteSheetFree(m_sheet); m_sheet = nullptr; }
     m_optiontexts.clear();
     m_optiontexts.shrink_to_fit();
     m_extrastexts.clear();
     m_extrastexts.shrink_to_fit();
     m_pagestexts.clear();
     m_pagestexts.shrink_to_fit();
-    m_amiiboimages.clear();
-    m_amiiboimages.shrink_to_fit();
+    m_gameseriestext.clear();
+    m_amiibotypetext.clear();
+    C2D_TextBufDelete(m_statusbuf);
     C2D_TextBufDelete(m_textbuf);
 }
 
 std::optional<ui::States> AmiiboSelection::HandleEvent(){
-    uint32_t kDown = hidKeysDown() | (hidKeysDownRepeat() & (KEY_DOWN | KEY_UP));
-
-    if(kDown & KEY_A){
-        m_queue.Enqueue(m_selected);
-    }
-    if(kDown & KEY_B)
-        return ui::States::GameSelection;
-    if(kDown & KEY_DOWN)
-        m_selected++;
-    if(kDown & KEY_UP)
-        m_selected--;
-
-    if(m_selected < 0)
-        m_selected = m_optiontexts.size() - 1;
-
-    else if(m_selected > m_optiontexts.size() - 1)
-        m_selected = 0;
-
-    m_prevpage = m_page;
+    const u32 keys = hidKeysDown() | (hidKeysDownRepeat() & (KEY_DOWN | KEY_UP | KEY_LEFT | KEY_RIGHT));
+    if (keys & KEY_B) return ui::States::GameSelection;
+    if (m_amiibos.empty()) return {};
+    const int old = m_selected;
+    if (keys & KEY_DOWN) ++m_selected;
+    if (keys & KEY_UP) --m_selected;
+    if (keys & KEY_RIGHT) m_selected += 14;
+    if (keys & KEY_LEFT) m_selected -= 14;
+    const int n = static_cast<int>(m_amiibos.size());
+    m_selected = (m_selected % n + n) % n;
     m_page = m_selected / 14;
-    if(m_page != m_prevpage)
-        LightEvent_Signal(&m_event);
+    if (old != m_selected) LoadSelectedImage();
+    if (keys & KEY_A) {
+        const auto& item = m_amiibos[m_selected];
+        char hex[20];
+        snprintf(hex, sizeof(hex), "%016llX", (unsigned long long)m_tid);
+        Utils::Misc::CreateBin(item.first, item.second.substr(2), "/wumiibo", hex);
+        SetString("저장 요청 완료");
+    }
     return {};
 }
 
@@ -190,16 +127,17 @@ void AmiiboSelection::RenderLoop(){
     LightLock_Unlock(&m_lock);
     C2D_ImageTint tint;
     C2D_AlphaImageTint(&tint, 1.0f);
+    if (m_amiibos.empty()) return;
     C2D_DrawText(&m_optiontexts[m_selected], 0, 160.0f, (screenheight - (15.0f * 3)) / 2, 1.0f, 0.5f, 0.5f);
     auto type = std::get<1>(m_amiibos[m_selected]).substr(8, 2);
     int n = strtol(type.c_str(), nullptr, 16);
-    C2D_DrawText(&m_amiibotypetext[n], 0, 160.0f, (screenheight - (15.0f * 2)) / 2 + 5.0f, 1.0f, 0.5f, 0.5f);
+    if (n >= 0 && static_cast<size_t>(n) < m_amiibotypetext.size()) C2D_DrawText(&m_amiibotypetext[n], 0, 160.0f, (screenheight - (15.0f * 2)) / 2 + 5.0f, 1.0f, 0.5f, 0.5f);
     auto gameseriesid = std::get<1>(m_amiibos[m_selected]).substr(14, 2);
     n = strtol(gameseriesid.c_str(), nullptr, 16);
-    C2D_DrawText(&m_gameseriestext[n], 0, 160.0f, (screenheight - 15.0f) / 2 + 10.0f, 1.0f, 0.5f, 0.5f);
+    if (n >= 0 && static_cast<size_t>(n) < m_gameseriestext.size()) C2D_DrawText(&m_gameseriestext[n], 0, 160.0f, (screenheight - 15.0f) / 2 + 10.0f, 1.0f, 0.5f, 0.5f);
 
-    if((int)m_amiiboimages.size() > (m_selected % 14)){
-        auto image = m_amiiboimages[m_selected % 14];
+    if (m_sheet) {
+        auto image = C2D_SpriteSheetGetImage(m_sheet, 0);
         C2D_DrawImageAt(image, 20.0f, (screenheight - image.subtex->height) / 2, 1.0f, &tint);
     } else {
         ui::Elements::Icon::GetInstance().DrawIconInMiddle(ui::Screen::Top, true);
@@ -222,7 +160,8 @@ void AmiiboSelection::RenderLoop(){
 void AmiiboSelection::SetString(const std::string &str){
     LightLock_Lock(&m_lock);
     m_message = str;
-    ui::ParseText(&m_extrastexts[2], m_textbuf, m_message.c_str());
+    C2D_TextBufClear(m_statusbuf);
+    ui::ParseText(&m_extrastexts[2], m_statusbuf, m_message.c_str());
     C2D_TextOptimize(&m_extrastexts[2]);
     LightLock_Unlock(&m_lock);
 }

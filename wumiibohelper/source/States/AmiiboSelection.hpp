@@ -16,31 +16,23 @@ class AmiiboSelection : public ui::State{
         void OnStateExit(App *app) override;
         void RenderLoop() override;
 
-        bool IsDone() { return m_done; };
-        LightEvent *GetImageThreadEvent() { return &m_event; };
-        auto& GetPage() { return m_page; };
-        auto& GetQueue() { return m_queue; };
-        auto& GetAmiiboImages() {return m_amiiboimages; };
-        auto& GetAmiiboSprites() {return m_amiibosprites; };
+            void LoadSelectedImage();
         void SetString(const std::string &str);
     private:
         int m_page = 0, m_prevpage = 0;
         int m_selected = 0;
-        int m_done = 0;
+        uint64_t m_tid = 0;
         std::vector<std::pair<std::string, std::string>> m_amiibos;
         LightEvent m_event;
-        ThreadSafeQueue<int> m_queue;
+ 
         std::string m_message;
         /* UI */
         LightLock m_lock;
-        C2D_TextBuf m_textbuf;
+        C2D_TextBuf m_textbuf, m_statusbuf;
         std::vector<C2D_Text> m_optiontexts;
         std::vector<C2D_Text> m_pagestexts;
         std::vector<C2D_Text> m_extrastexts;
         std::vector<C2D_Text> m_gameseriestext;
         std::vector<C2D_Text> m_amiibotypetext;
-        std::vector<C2D_Image> m_amiiboimages;
-        std::vector<C2D_SpriteSheet> m_amiibosprites;
-        WorkerThread<AmiiboSelection&, App*> worker;  /* ImageLoaderThread */
-        WorkerThread<AmiiboSelection&, App*> worker1; /* BinGeneratorThread */
+        C2D_SpriteSheet m_sheet = nullptr;
 };

@@ -11,10 +11,11 @@ Initial::~Initial(){
 
 void Initial::OnStateEnter(App *app){
     m_textbuf = C2D_TextBufNew(1000);
+    m_renderedMessage.clear();
     std::string str = "초기화 중";
     SetString(str);
     m_broken = false;
-    worker.CreateThread([](Initial& initial, App *app) -> void{
+    const bool started = worker.CreateThread([](Initial& initial, App *app) -> void{
         auto& jsonmanager = app->GetJsonManager();
         auto& titlemanager = app->GetTitleManager();
         // Beta: use bundled or user-supplied validated data. Never overwrite local
@@ -33,13 +34,14 @@ void Initial::OnStateEnter(App *app){
         initial.SetString(str);
         titlemanager.PopulateIcons(filteredtitles, filteredtitlescount);
     }, *this, app);
+    if (!started) {
+        m_broken = true;
+        SetString("게임 검색 시작 실패. START: 종료");
+    }
 }
 
 void Initial::OnStateExit(App *app){
-    /* This could occur on home menu press */
-    while(!worker.IsDone()){
-        svcSleepThread(0.05e+9);
-    }
+    worker.Join();
     (void)app;
     C2D_TextBufDelete(m_textbuf);
 }
@@ -64,10 +66,16 @@ void Initial::RenderLoop(){
     C2D_SceneBegin(bottom);
     C2D_TargetClear(bottom, C2D_Color32(0xEC, 0xF0, 0xF1, 0xFF));
     ui::Elements::DrawBars(ui::Screen::Bottom);
-    auto height = 0.0f, width = 0.0f;
+    LightLock_Lock(&m_lock);
+    if (m_renderedMessage != m_message) {
+        C2D_TextBufClear(m_textbuf);
+        m_renderedMessage = m_message;
+        ui::ParseText(&m_text, m_textbuf, m_renderedMessage.c_str());
+        C2D_TextOptimize(&m_text);
+    }
+    float height = 0, width = 0;
     C2D_TextGetDimensions(&m_text, 0.5f, 0.5f, &width, &height);
     auto y = (ui::Dimensions::GetHeight() - height) / 2;
-    LightLock_Lock(&m_lock);
     C2D_DrawText(&m_text, C2D_AlignCenter, 160.0f, y, 1.0f, 0.5f, 0.5f);
     LightLock_Unlock(&m_lock);
 }
@@ -75,7 +83,6 @@ void Initial::RenderLoop(){
 void Initial::SetString(const std::string &str){
     LightLock_Lock(&m_lock);
     m_message = str;
-    ui::ParseText(&m_text, m_textbuf, m_message.c_str());
-    C2D_TextOptimize(&m_text);
+    // Only the render thread parses GPU text.
     LightLock_Unlock(&m_lock);
 }

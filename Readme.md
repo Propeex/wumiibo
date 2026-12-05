@@ -1,3 +1,13 @@
+# Wumiibo-KR (한국어 개발판)
+
+**[개발 인수인계 및 현재 상태 (필독)](localization/PROJECT.ko.md)** · [개발 이력](localization/DEVELOPMENT_LOG.ko.md) · [베타4 안정 기준](https://github.com/Propeex/wumiibo/tree/stable-beta4)
+
+구형 3DS에서 외부 NFC 리더 없이 아미보를 사용하는 한국어 개선판. 개발 브랜치 korean-localization. 원본 Wumiibo GPL-3.0 및 저작자 표시 유지.
+
+---
+
+## Upstream README
+
 # Wumiibo 
 
 ![License](https://img.shields.io/badge/License-GPLv3-blue.svg)

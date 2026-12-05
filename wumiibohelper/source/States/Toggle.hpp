@@ -18,6 +18,7 @@ class Toggle : public ui::State{
 
     private:
         std::string m_message;
+        bool m_active = false, m_canChange = false, m_changed = false;
         /* UI */
         C2D_TextBuf m_textbuf;
         C2D_Text m_text;

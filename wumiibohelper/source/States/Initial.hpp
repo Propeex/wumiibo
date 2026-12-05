@@ -19,7 +19,7 @@ class Initial : public ui::State{
         void SetBroken(bool broken) { m_broken = broken; };
 
     private:
-        std::string m_message;
+        std::string m_message, m_renderedMessage;
         LightLock m_lock;
         bool m_broken = false;
         /* UI */
