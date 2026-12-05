@@ -241,3 +241,9 @@
 - 게임 내 시리즈가 하나로 확인되면 직접 목록으로 진입, B로 기존 즐겨찾기/시리즈 선택 복귀. 영속 인덱스 경로 매칭 이진 탐색, 미등록 항목 즐겨찾기 힌트 보조, 수동 검사 시 BIN/UID 변경 없이 파생 목록 갱신. 목차 작은 글꼴에서 가로 16픽셀 유지, 축소 행 합성으로 가는 획 유실 방지, R 버튼 목차 페이지 전환 보조. 사진이 없어 실제 깨짐 원인 및 터치 문제는 실기 재확인 필요. NFC 세션은 변경하지 않음. 채널 137 유지, CI 및 실제 배포 검증 후 전환.
 
 - 0.9.0 첫 CI 47558665206 호스트 테스트 모두 통과, Docker의 Git 소유권 검사에서 이미지 카탈로그 생성 전에 실패. 해당 checkout만 safe.directory 지정, 미게시 v144 빌드 재검증. 기존 채널 유지, 성공한 정확한 CI만 게시.
+
+
+## 2026-12-06 — 0.9.0 통합 경량판 게시 완료
+- 사용자 원칙: 용량 자체를 무조건 줄이기보다 이미 보유한 정상 리소스를 재사용하고 필요한 것만 전송한다. 이미지 표시 기능 및 기존 아미보 BIN/UID/즐겨찾기 유지. 사용자 v137 자체 설치 및 버전 표시 성공 보고.
+- 최종 CI [47558832970](https://github.com/Propeex/wumiibo/actions/runs/47558832970), 게시 [47558832978](https://github.com/Propeex/wumiibo/actions/runs/47558832978) 성공. 정확한 소스 cbbdecf2a7676e71b26853d33a557c9aa31c6b49. [program-v144](https://github.com/Propeex/wumiibo/releases/tag/program-v144), [images-v1](https://github.com/Propeex/wumiibo/releases/tag/images-v1) prerelease, 채널 144/min_recovery 137, images v1, DB3 유지. 채널 커밋 3861c957f674c150af8c126e714795f8d8cca361. 원본 및 공개 다운로드 파일 바이트 검증 완료.
+- CIA 1,672,128 bytes, CXI 144,384 bytes, 선택적 3DSX 2,199,968 bytes, images.tsv 83,316 bytes. v137의 저장된 CIA 재사용 조건에서 자체 업데이트 새 파일 총 1,816,512 bytes(소량 manifest 제외). v144 첫 실행에서 기존 CIA의 827개 이미지를 SD에 추출/검증하는 로컬 I/O가 필요하며 네트워크 전송은 불필요. 저장된 CIA 삭제/손상 시 대용량 복구 다운로드가 발생할 수 있다. 이미지 누락 시 명시적 프로그램/DB 업데이트로 복구. 추출 및 실제 게임 UI/롤백은 실기 미검증. 사용자에게 수동 설치 요구하지 않음. 기존 v137, v136 릴리스 보존.
