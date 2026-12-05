@@ -228,3 +228,8 @@
 ## 0.8.9 — 마지막 수동 기준판 이후 인터넷 업데이트 검증
 - v136(0.8.8)은 수동 설치용 기준판, v137(0.8.9)은 실제 인터넷 자체 업데이트 대상. 기존 v136의 정확한 CI run 47555937531 / commit 8ff36422d0c8f4de48aac7c34f80c1d66da38909 를 사용하며 재빌드하지 않음. v137은 이어받기 시작 오프셋을 속도 계산에서 제외하고 처리 속도 KB/s 표시, host ETA 테스트 추가. v137 manifest min_recovery=136으로 이전 실패 버전의 무리한 설치 방지.
 - 두 정확한 빌드 모두 성공 후에만 program-v136, program-v137 prerelease 게시, 원본/manifest/공개 파일 재다운로드 비교, 프로그램 채널 137 갱신. DB 채널 v3 그대로. 실기 설치 및 롤백 성공은 아직 미검증. CIA 삭제를 기본으로 시험하며 이전 버전 파일을 남기거나 manifest를 SD에 복사할 필요 없음.
+
+
+## 2026-12-06 — v136/v137 이어받기 시험 배포 완료
+- 기준판 CI [47555937531](https://github.com/Propeex/wumiibo/actions/runs/47555937531), 대상판 CI [47556098271](https://github.com/Propeex/wumiibo/actions/runs/47556098271), [게시 CI 47556098333](https://github.com/Propeex/wumiibo/actions/runs/47556098333) 전부 success. 원본 SHA256/manifest 및 공개 URL 8개 asset byte 비교 완료. [program-v136](https://github.com/Propeex/wumiibo/releases/tag/program-v136), [program-v137](https://github.com/Propeex/wumiibo/releases/tag/program-v137) 공개 prerelease. 프로그램 채널 137/min_recovery 136, DB 채널 3 유지, 활성 커밋 6bd0c62d0cff4264766095f37f78768b26555fb3. master 변경 없음.
+- 사용자 실기 순서: SD 백업, v136 CIA/CXI만 한 번 수동 설치, FBI Install and delete CIA 허용, 재부팅 후 프로그램 업데이트 A 다운로드·검증→A 설치→B 종료 및 본체 재부팅→0.8.9-beta 및 게임 정상 작동 확인. 실패하면 오류 문구와 last-error.txt 기록, B 취소 및 재시도 시 partial 재사용. 전원 강제 차단 금지. 자체 설치 성공/롤백/이어받기 실기 검증 전 안정판으로 표기 금지.
