@@ -184,3 +184,6 @@
 
 ## 업데이트 게시 재시도 대상 교체
 - 자체 설치 코드가 들어간 최초 기준 0.8.2 / 시험 대상 0.8.3을 게시하도록 기존 명시적 release workflow 수정. 0.8.2 artifact는 47552245387, 0.8.3은 47552436980에서 가져온다. DB v3은 0.8.3의 검증된 database.json. 프로그램 v130/v131 및 DB v3 파일을 각각 게시·재다운로드 비교한 이후에만 두 channel을 갱신한다. 비밀값이 없는 경우 중단하며, GitHub가 이전 GITHUB_TOKEN 요청을 거부한 상태이므로 사용자 직접 저장소 secret 설정이 필요. 이 커밋은 일반 빌드를 시작할 수 있으나 기존 버전의 재빌드 결과를 릴리스 파일로 사용하지 않는다.
+
+## 2026-12-06 — PAT 등록 후 재시도 결과
+- 사용자 WUMIIBO_RELEASE_TOKEN 등록 완료. 기존 게시 workflow 47552497465 attempt 2: secret 확인/checkout/130·131 artifact 다운로드 및 SHA256·manifest 전부 성공. POST releases API가 HTTP 403 Resource not accessible by personal access token을 반환. 릴리스 목록은 비어 있고 프로그램/DB 채널은 활성화하지 않음. 토큰 권한을 무작정 확대하지 않고 웹 UI 수동 게시로 전환. 정확한 원본 artifact 15945917988(v130/DB2), 15946287222(v131/DB3). 사용자가 program-v130, program-v131, database-v3 prerelease에 정확한 파일을 업로드하면 공개 URL과 manifest를 확인한 후 기존 채널 파일 2개를 커넥터로 갱신. 새 빌드 불필요. 실제 기기 테스트는 0.8.2 한 번 수동 설치 이후 DB2→3, 프로그램130→131 순서. 원본 0.8.0 정상 NFC 보존. PAT 값을 요청하거나 로그에 노출하지 않음.
