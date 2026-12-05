@@ -1,21 +1,24 @@
 #include "MainMenu.hpp"
+#include "../app.hpp"
 
 MainMenu::MainMenu(){
     m_selected = 0;
 
-    m_options.push_back("워미보 설치 안내");
+    m_options.push_back("프로그램 업데이트");
     m_options.push_back("게임별 아미보 목록");
     m_options.push_back("워미보 켜기/끄기");
+    m_options.push_back("데이터베이스 업데이트");
 
-    m_descriptions.push_back("한국어판 설치 방법을 안내합니다.");
+    m_descriptions.push_back("GitHub에서 프로그램 업데이트를 확인합니다.");
     m_descriptions.push_back("자동 등록한 게임과 아미보를 확인합니다.");
     m_descriptions.push_back("워미보 기능을 켜거나 끕니다.");
+    m_descriptions.push_back("한국어 이름과 호환 게임 DB를 갱신합니다.");
 }
 
 MainMenu::~MainMenu() {}
 
 void MainMenu::OnStateEnter(App *app){
-    (void)app;
+    m_app=app;
     m_selected = 0;
     m_textbuf = C2D_TextBufNew(1000);
     m_optiontexts.resize(m_options.size());
@@ -52,9 +55,12 @@ std::optional<ui::States> MainMenu::HandleEvent(){
     if(kDown & KEY_UP)
         m_selected--;
 
+    if(m_selected<0)m_selected=m_options.size()-1;
+    else if(m_selected>=(int)m_options.size())m_selected=0;
     if(kDown & KEY_A){
         switch(m_selected){
             case 0:
+                m_app->SetDatabaseUpdate(false);
                 return ui::States::Download;
                 break;
             case 1:
@@ -63,6 +69,9 @@ std::optional<ui::States> MainMenu::HandleEvent(){
             case 2:
                 return ui::States::ToggleState;
                 break;
+            case 3:
+                m_app->SetDatabaseUpdate(true);
+                return ui::States::Download;
         }
     }
 

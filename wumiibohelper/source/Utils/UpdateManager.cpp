@@ -10,6 +10,7 @@
 #include <malloc.h>
 #include <sys/stat.h>
 #include <algorithm>
+#include <new>
 #include <set>
 namespace Utils::Updates {
 namespace {
@@ -110,7 +111,7 @@ bool CopyVerified(const std::string& from,const std::string& to,const std::strin
     FILE* out=fopen(to.c_str(),"wb");if(!out){fclose(in);return false;}
     unsigned char buf[4096];bool ok=true;uint64_t total=0;
     for(;;){size_t n=fread(buf,1,sizeof(buf),in);if(n){total+=n;if(total>size||fwrite(buf,1,n,out)!=n){ok=false;break;}}if(n<sizeof(buf))break;}
-    if(ferror(in)||fclose(in)!=0)ok=false;
+    if(ferror(in))ok=false;if(fclose(in)!=0)ok=false;
     if(fflush(out)!=0)ok=false;if(fclose(out)!=0)ok=false;
     return ok&&VerifyFile(to,size,hash);
 }
@@ -240,5 +241,182 @@ std::string StageProgram(const Cancel& cancel,const Status& status){
     if(cancel&&cancel())return "업데이트 취소";
     if(!WriteFile(dir+"/manifest.json",text)||!WriteFile(pending,std::to_string(v)))return "준비 정보 저장 실패";
     return "다운로드 및 검증 완료\n앱 종료 후 Recovery에서 설치하세요.";
+}
+}
+
+namespace Utils::Updates {
+namespace {
+const std::string Root=kRoot;
+const std::string Journal=Root+"/rollback.json";
+const std::string Backup=Root+"/rollback";
+const std::string Pending=Root+"/pending";
+const std::string Active="/luma/sysmodules/0004013000004002.cxi";
+const std::string Disabled="/luma/sysmodules/wumiibo.cxi";
+const std::string Homebrew="/3ds/wumiibohelper/wumiibohelper.3dsx";
+bool Exists(const std::string& p){struct stat st{};return stat(p.c_str(),&st)==0&&S_ISREG(st.st_mode);}
+bool Remove(const std::string& p){return remove(p.c_str())==0||errno==ENOENT;}
+bool WriteNewFile(const std::string& path,const std::string& bytes){
+    const auto tmp=path+".tmp";
+    if(!WriteFile(tmp,bytes)||!VerifyFile(tmp,bytes.size(),Digest(bytes)))return false;
+    if(!Remove(path))return false;
+    return rename(tmp.c_str(),path.c_str())==0;
+}
+bool CurrentVersion(uint32_t& v){
+    u64 id=kTitle;AM_TitleInfo info{};
+    if(R_FAILED(AM_GetTitleInfo(MEDIATYPE_SD,1,&id,&info))||info.titleID!=kTitle)return false;
+    v=info.version;return true;
+}
+bool CiaInfo(const std::string& path,uint32_t v){
+    Handle f=0;
+    if(R_FAILED(FSUSER_OpenFileDirectly(&f,ARCHIVE_SDMC,fsMakePath(PATH_EMPTY,NULL),fsMakePath(PATH_ASCII,path.c_str()),FS_OPEN_READ,0)))return false;
+    AM_TitleInfo info{};Result r=AM_GetCiaFileInfo(MEDIATYPE_SD,&info,f);FSFILE_Close(f);
+    return R_SUCCEEDED(r)&&info.titleID==kTitle&&info.version==v;
+}
+bool InstallCia(const std::string& path,uint32_t v,const Status& status){
+    if(!CiaInfo(path,v))return false;
+    FILE* file=fopen(path.c_str(),"rb");if(!file)return false;
+    Handle install=0;Result r=AM_StartCiaInstall(MEDIATYPE_SD,&install);
+    if(R_FAILED(r)){fclose(file);return false;}
+    auto* buf=new(std::nothrow) unsigned char[65536];
+    bool ok=buf!=nullptr;uint64_t offset=0;u64 last=0;
+    while(ok){
+        const size_t n=fread(buf,1,65536,file);if(!n)break;
+        u32 written=0;r=FSFILE_Write(install,&written,offset,buf,n,0);
+        if(R_FAILED(r)||written!=n){ok=false;break;}
+        offset+=n;
+        if(osGetTime()-last>500){last=osGetTime();status("CIA 설치 중: "+std::to_string(offset/1024)+" KB");}
+    }
+    if(ferror(file))ok=false;fclose(file);delete[] buf;
+    if(!ok){AM_CancelCIAInstall(install);return false;}
+    r=AM_FinishCiaInstall(install);
+    if(R_FAILED(r)){AM_CancelCIAInstall(install);return false;}
+    uint32_t now=0;return CurrentVersion(now)&&now==v;
+}
+bool ReadProgramManifest(const std::string& manifest,uint32_t v,FileSpec (&specs)[3]){
+    std::string text;DynamicJsonDocument d(65536);uint32_t parsed=0;
+    if(!ReadFile(manifest,text,65536)||!Manifest(text,"program",d,parsed)||parsed!=v)return false;
+    if(d["min_recovery"].as<uint32_t>()>kAppVersion)return false;
+    for(int i=0;i<3;++i)if(!Spec(d["files"].as<JsonObject>(),kFiles[i],kMax[i],specs[i]))return false;
+    return true;
+}
+bool Staged(uint32_t& v,FileSpec (&specs)[3]){
+    std::string data;if(!ReadFile(Pending,data,32)||data.empty()||data.find_first_not_of("0123456789")!=std::string::npos)return false;
+    auto n=strtoul(data.c_str(),nullptr,10);if(!n||n>65535)return false;v=n;
+    auto dir=ProgramDir(v);
+    if(!ReadProgramManifest(dir+"/manifest.json",v,specs))return false;
+    for(int i=0;i<3;++i)if(!VerifyFile(dir+"/"+kFiles[i],specs[i].size,specs[i].hash))return false;
+    return CiaInfo(dir+"/"+kFiles[0],v);
+}
+struct BackupInfo{
+    uint32_t old=0,next=0;
+    bool enabled=true,homebrew=false;
+    FileSpec files[3];
+};
+bool BackupValid(const BackupInfo& b){
+    if(!b.old||b.old>65535||b.next<=b.old||b.next>65535)return false;
+    for(int i=0;i<3;++i){
+        if(i==2&&!b.homebrew)continue;
+        if(!b.files[i].size||b.files[i].size>kMax[i]||!VerifyFile(Backup+"/"+kFiles[i],b.files[i].size,b.files[i].hash))return false;
+    }
+    return CiaInfo(Backup+"/"+kFiles[0],b.old);
+}
+bool LoadJournal(BackupInfo& b){
+    std::string envelope;if(!ReadFile(Journal,envelope,16384)||envelope.size()<66||envelope[64]!='\n')return false;
+    auto payload=envelope.substr(65);
+    if(!ValidHash(envelope.substr(0,64))||Digest(payload)!=envelope.substr(0,64))return false;
+    DynamicJsonDocument d(16384);
+    if(deserializeJson(d,payload)||d["schema"].as<int>()!=1||!d["old"].is<uint32_t>()||!d["next"].is<uint32_t>()||!d["enabled"].is<bool>()||!d["homebrew"].is<bool>())return false;
+    b.old=d["old"].as<uint32_t>();b.next=d["next"].as<uint32_t>();b.enabled=d["enabled"].as<bool>();b.homebrew=d["homebrew"].as<bool>();
+    for(int i=0;i<3;++i){if(i==2&&!b.homebrew)continue;if(!Spec(d["files"].as<JsonObject>(),kFiles[i],kMax[i],b.files[i]))return false;}
+    return BackupValid(b);
+}
+bool SaveJournal(const BackupInfo& b){
+    DynamicJsonDocument d(16384);d["schema"]=1;d["old"]=b.old;d["next"]=b.next;d["enabled"]=b.enabled;d["homebrew"]=b.homebrew;
+    auto files=d.createNestedObject("files");
+    for(int i=0;i<3;++i){if(i==2&&!b.homebrew)continue;auto f=files.createNestedObject(kFiles[i]);f["size"]=b.files[i].size;f["sha256"]=b.files[i].hash;}
+    std::string bytes;serializeJson(d,bytes);auto hash=Digest(bytes);
+    return ValidHash(hash)&&WriteNewFile(Journal,hash+"\n"+bytes);
+}
+bool Snapshot(BackupInfo& b,const Status& status){
+    if(HasRollback())return false;
+    bool active=Exists(Active),disabled=Exists(Disabled);
+    if(active==disabled)return false; // ambiguous/missing module: do not modify it
+    b.enabled=active;b.homebrew=Exists(Homebrew);
+    FileSpec specs[3];std::string manifest,cia;
+    auto previous=ProgramDir(b.old);
+    if(ReadProgramManifest(previous+"/manifest.json",b.old,specs)&&VerifyFile(previous+"/"+kFiles[0],specs[0].size,specs[0].hash)){
+        manifest=previous+"/manifest.json";cia=previous+"/"+kFiles[0];
+    }else if(ReadProgramManifest("/cias/program-manifest.json",b.old,specs)&&VerifyFile("/cias/wumiibohelper.cia",specs[0].size,specs[0].hash)){
+        manifest="/cias/program-manifest.json";cia="/cias/wumiibohelper.cia";
+    }else return false; // an exact previous CIA package is mandatory
+    if(!CiaInfo(cia,b.old)||!Dir(Backup))return false;
+    b.files[0]=specs[0];
+    status("현재 설치 파일 백업 및 검증 중");
+    if(!CopyVerified(cia,Backup+"/"+kFiles[0],b.files[0].hash,b.files[0].size))return false;
+    const std::string module=b.enabled?Active:Disabled;
+    if(!FileDigest(module,b.files[1].hash,b.files[1].size)||!CopyVerified(module,Backup+"/"+kFiles[1],b.files[1].hash,b.files[1].size))return false;
+    if(b.homebrew&&(!FileDigest(Homebrew,b.files[2].hash,b.files[2].size)||!CopyVerified(Homebrew,Backup+"/"+kFiles[2],b.files[2].hash,b.files[2].size)))return false;
+    // The journal is written only after the rollback package has been re-read.
+    return BackupValid(b)&&SaveJournal(b);
+}
+bool Replace(const std::string& source,const std::string& target,const FileSpec& spec){
+    if(VerifyFile(target,spec.size,spec.hash))return true;
+    auto temp=target+".kr-new",old=target+".kr-old";
+    if(!CopyVerified(source,temp,spec.hash,spec.size))return false;
+    // The durable backup is already verified. Preserve a local previous copy
+    // during the rename window, and restore it immediately on rename failure.
+    if(!Remove(old))return false;
+    if(Exists(target)&&rename(target.c_str(),old.c_str())!=0)return false;
+    if(rename(temp.c_str(),target.c_str())!=0){if(Exists(old))rename(old.c_str(),target.c_str());return false;}
+    if(!VerifyFile(target,spec.size,spec.hash))return false;
+    return true;
+}
+void CleanLocal(const std::string& target){Remove(target+".kr-new");Remove(target+".kr-old");}
+bool Rollback(const BackupInfo& b,const Status& status){
+    if(!BackupValid(b))return false;
+    const auto module=b.enabled?Active:Disabled;
+    // Never delete a separately enabled/disabled module outside the transaction.
+    if(Exists(b.enabled?Disabled:Active))return false;
+    status("이전 버전 복원 중");
+    bool ok=Replace(Backup+"/"+kFiles[1],module,b.files[1]);
+    if(b.homebrew)ok=Replace(Backup+"/"+kFiles[2],Homebrew,b.files[2])&&ok;
+    uint32_t version=0;
+    // AM installation failure is normally non-destructive. If the prior
+    // installed version is still present, do not reinstall it unnecessarily.
+    if(!CurrentVersion(version)||version!=b.old)ok=InstallCia(Backup+"/"+kFiles[0],b.old,status)&&ok;
+    if(!ok)return false;
+    CleanLocal(module);if(b.homebrew)CleanLocal(Homebrew);
+    return Remove(Pending)&&Remove(Journal);
+}
+bool IsRecoveryProcess(){
+    u32 pid=0;FS_ProgramInfo info{};
+    return R_SUCCEEDED(svcGetProcessId(&pid,CUR_PROCESS_HANDLE))&&R_SUCCEEDED(FSUSER_GetProgramLaunchInfo(&info,pid))&&info.programId==kRecoveryTitle;
+}
+}
+std::string ApplyProgram(const Status& status){
+    if(!IsRecoveryProcess())return "복구 프로그램에서만 설치할 수 있습니다.";
+    if(HasRollback()){
+        BackupInfo b;
+        if(!LoadJournal(b))return "복구 정보 또는 백업 손상\n파일을 보존하고 수동 복구가 필요합니다.";
+        return Rollback(b,status)?"이전 버전 복원 완료\n본체를 재시작하세요.":"복구 실패\n백업 및 복구 정보를 보존했습니다.";
+    }
+    if(!HasPendingProgram())return "설치 대기 중인 업데이트 없음";
+    BackupInfo b;FileSpec specs[3];
+    if(!CurrentVersion(b.old)||!Staged(b.next,specs)||b.next<=b.old)return "설치 버전 또는 준비 파일 검증 실패\n현재 버전 유지";
+    if(!Snapshot(b,status))return "이전 설치 파일 백업 실패\n현재 버전 유지\n/cias의 기존 CIA와 manifest를 확인하세요.";
+    auto dir=ProgramDir(b.next);const auto module=b.enabled?Active:Disabled;
+    status("모듈 업데이트 중");
+    bool ok=Replace(dir+"/"+kFiles[1],module,specs[1]);
+    if(b.homebrew&&ok)ok=Replace(dir+"/"+kFiles[2],Homebrew,specs[2]);
+    if(ok)ok=InstallCia(dir+"/"+kFiles[0],b.next,status);
+    if(ok){
+        // Only remove the recovery journal after all three components verify.
+        ok=VerifyFile(module,specs[1].size,specs[1].hash)&&(!b.homebrew||VerifyFile(Homebrew,specs[2].size,specs[2].hash));
+        if(ok&&Remove(Pending)&&Remove(Journal)){
+            CleanLocal(module);if(b.homebrew)CleanLocal(Homebrew);
+            return "프로그램 업데이트 완료\n본체를 재시작하세요.";
+        }
+    }
+    return Rollback(b,status)?"업데이트 실패\n이전 버전 복원 완료\n본체를 재시작하세요.":"업데이트 및 자동 복구 실패\n백업을 보존했습니다.\nRecovery를 다시 실행하거나 FBI로 복구하세요.";
 }
 }

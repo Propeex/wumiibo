@@ -14,6 +14,7 @@ class MainMenu : public ui::State{
         void RenderLoop() override;
 
     private:
+        App* m_app = nullptr;
         int m_selected = 0;
         std::vector<std::string> m_options;
         std::vector<std::string> m_descriptions;

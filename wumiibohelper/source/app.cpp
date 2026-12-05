@@ -4,13 +4,14 @@
 #include "app.hpp"
 #include "Utils/Misc.hpp"
 
-void App::Intialize(){
+void App::Intialize(bool recovery){
+    m_recovery=recovery;
     gfxInitDefault();
     romfsInit();
     amInit();
     // Offline core; initialize network only in the future updater.
     ui::Intialize();
-    ChangeState(ui::Initial);
+    ChangeState(m_recovery?ui::Download:ui::Initial);
 }
 
 void App::Finalize(){
@@ -24,11 +25,12 @@ void App::Finalize(){
 void App::RunLoop(){
     while(aptMainLoop()){
         hidScanInput();
-        if(hidKeysDown() & KEY_START)
+        if(!m_recovery && (hidKeysDown() & KEY_START))
             break;
         if (!m_currstate) break;
         auto newstate = m_currstate->HandleEvent();
         if(newstate.has_value()){
+            if(m_recovery && newstate.value()==ui::MainMenu)break;
             ChangeState(newstate.value());
         }
         if (C3D_FrameBegin(C3D_FRAME_SYNCDRAW)) {

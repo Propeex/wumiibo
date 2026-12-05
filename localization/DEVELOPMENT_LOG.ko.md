@@ -93,3 +93,8 @@
 ## 통합 개발 — DB 묶음 및 GitHub 업데이트 기반
 - database.json 스키마 1 버전 1: 46 게임 그룹/160 ID 및 594 amiibo ID, 581 한국어 표시명, 기존 확인된 한국어 게임 제목 16개. 기존 미검증 13개는 영어 유지. SMDH fallback 및 16개 제목 override를 적용. 기존 개별 SD JSON 캐시 대신 번들/검증된 DB 슬롯 사용(구형 캐시는 삭제하지 않지만 읽지 않음).
 - 독립 DB GitHub 채널(버전 0, 아직 공개 릴리스 없음), TLS 검증/CA bundle, 제한 다운로드/해시/스키마 검증, 비활성 슬롯 쓰기 후 활성 선택(높은 유효 버전), 기존 슬롯 유지. 프로그램 업데이트는 버전별 검증 staging 및 pending 준비까지만 이 커밋에 포함. 실기/CI 미확인.
+
+## 통합 개발 — 업데이트 설치/복구 화면
+- MainMenu 프로그램/DB 업데이트 분리, 명시 A로 다운로드 시작/B 취소, 메인 스레드 렌더링. 0.7.0 복구 CIA(Title ID 0004000000DF1200, 기존 주 앱 0004000000DF1100과 별개) 생성. 프로그램 설치는 복구 앱의 실제 실행 Title ID 확인 후에만 진행.
+- 현재 설치 CIA의 버전/TitleID/manifest 해시 일치한 패키지 필수. 초기에는 SD:/cias/wumiibohelper.cia 및 program-manifest.json 유지, 이후 설치 버전별 staging에 보존. 활성/비활성 CXI 및 선택적 기존 3DSX 백업. 검증 백업+체크섬 journal 작성 후 교체/AM 설치. 오류 시 기존 파일/버전 복구 시도, 실패 시 journal/백업 유지. 전원 차단/AM 다운그레이드 실패 또는 설치 앱 자체 실행 불가 시 수동 FBI 복구 필요; 완전 롤백 보장 아님. 아직 CI/실기 전.
+- CI candidate manifests 생성. GitHub 채널 version 0 유지(미검증 빌드 자동 배포하지 않음). 프로그램/DB 각각 versioned release 관리. 복구 CIA 최초 설치 필요. Native applet 언어/네트워크/TLS/AM 권한 실기 검증 필수.
