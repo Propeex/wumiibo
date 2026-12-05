@@ -51,3 +51,5 @@ CI 47528670345, 설치 artifact 15936685610, debug artifact 15936496575 (보존 
 [개발 이력](DEVELOPMENT_LOG.ko.md), [기존 한글화 자료](README.ko.md), [게임 ID](korean-game-id-audit.json), [게임 탐색 진단](title-discovery-diagnostics.md), [초기 크래시](first-hardware-crash.md), [미번역 목록](untranslated-amiibos.json), [동숲 검토](animal-crossing-review.json).
 
 작은 단위 커밋, CI와 실기 결과 분리 기록. 정상 설치 덮어쓰기는 검증 후에만 안내.
+
+[업데이트·게임 내 조작 설계 및 실기 검증 체크리스트](NEXT_FEATURES.ko.md)
