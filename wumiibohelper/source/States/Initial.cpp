@@ -11,7 +11,7 @@ Initial::~Initial(){
 
 void Initial::OnStateEnter(App *app){
     m_textbuf = C2D_TextBufNew(1000);
-    std::string str = "Initial State";
+    std::string str = "초기화 중";
     SetString(str);
     m_broken = false;
     worker.CreateThread([](Initial& initial, App *app) -> void{
@@ -19,14 +19,14 @@ void Initial::OnStateEnter(App *app){
         auto& titlemanager = app->GetTitleManager();
         auto& downloadmanager = app->GetDownloadManager();
 
-        std::string str = "Checking if Internet is connected.";
+        std::string str = "인터넷 연결 확인 중";
         if(app->IsConnected()){
-            str = "Connected.\nRetrieving data from github..";
+            str = "연결되었습니다.\n데이터를 받는 중입니다.";
             initial.SetString(str);
             downloadmanager.DownloadAmiibosJson();
             downloadmanager.DownloadGamesIDJson();
         }
-        str = "Loading Data..";
+        str = "데이터 불러오는 중";
         initial.SetString(str);
         jsonmanager.ReadAmiibosJson();
         jsonmanager.ReadGamesIDJson();
@@ -36,7 +36,7 @@ void Initial::OnStateEnter(App *app){
         jsonmanager.PopulateAmiiboMap(titles, titlelistsize);
         auto filteredtitles = jsonmanager.GetCompatibleTitles();
         auto filteredtitlescount = jsonmanager.GetCompatibleTitlesCount();
-        str = "Titles found:" + std::to_string(filteredtitlescount);
+        str = "찾은 게임: " + std::to_string(filteredtitlescount);
         initial.SetString(str);
         titlemanager.PopulateIcons(filteredtitles, filteredtitlescount);
     }, *this, app);
@@ -82,7 +82,7 @@ void Initial::RenderLoop(){
 void Initial::SetString(const std::string &str){
     LightLock_Lock(&m_lock);
     m_message = str;
-    C2D_TextParse(&m_text, m_textbuf, m_message.c_str());
+    ui::ParseText(&m_text, m_textbuf, m_message.c_str());
     C2D_TextOptimize(&m_text);
     LightLock_Unlock(&m_lock);
 }

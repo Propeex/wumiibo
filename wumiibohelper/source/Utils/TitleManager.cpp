@@ -26,9 +26,9 @@ FS_Path fs_make_path_binary(const void* data, u32 size) {
 }
 
 void u16tou8(std::string &buf, const u16 *input, size_t bufsize) {
-    char *data = new char[bufsize];
+    char *data = new char[bufsize + 1];
     ssize_t units = utf16_to_utf8((u8*)data, input, bufsize);
-    if (units < 0)
+    if (units < 0 || static_cast<size_t>(units) > bufsize)
         units = 0;
     data[units] = 0;
     buf = data;
@@ -58,7 +58,13 @@ void Utils::TitleManager::PopulateIcons(uint64_t *titles, uint32_t count)
             {
                 if(smdh.magic[0] == 'S' && smdh.magic[1] == 'M' && smdh.magic[2] == 'D' && smdh.magic[3] == 'H')
                 {
-                    u16tou8(descstr, smdh.titles[1].shortdescription, 0x80);
+                    // SMDH language slot 7 is Korean. Use publisher-supplied Korean title, not a translation.
+                    const u16* title = smdh.titles[7].shortdescription;
+                    if (!title[0]) title = smdh.titles[1].shortdescription;
+                    if (!title[0]) title = smdh.titles[0].shortdescription;
+                    u16 terminated[0x41] = {};
+                    memcpy(terminated, title, 0x40 * sizeof(u16));
+                    u16tou8(descstr, terminated, 0x100);
                     for(int i = 0; i < 0x480; i++)
                         data.push_back(smdh.smallicon[i]);
                     m_smdhvector.push_back(data);

@@ -18,22 +18,22 @@ void Download::OnStateEnter(App *app){
         m_rebootrequired = false;
         auto havewumiibo = Utils::Misc::CheckWumiibo();
         if(havewumiibo)
-            s = "Download Complete. Press B to Exit the app.\n" \
-            "Note: Your Real figurines will not work\n with wumiibo enabled.\n" \
-            "You can disable wumiibo to\n continue using your real figurines.";
+            s = "설치 완료. B 버튼: 종료\n" \
+            "워미보가 활성화되면\n실물 아미보를 사용할 수 없습니다.\n" \
+            "실물 아미보를 사용하려면\n워미보를 비활성화하세요.";
         else
-            s = "Verification failed.\nPlease manually install the app.\nPress B to exit.";
+            s = "설치 확인 실패.\n수동으로 설치하세요.\nB 버튼: 종료";
         SetString(s);
         return;
     }
     if(!app->IsConnected()){
         m_rebootrequired = false;
         m_fullreboot = false;
-        s = "Not connected to Internet. Press B.";
+        s = "인터넷 연결이 없습니다. B 버튼: 돌아가기";
         SetString(s);
         return;
     }
-    s = "Downloading Latest Release...";
+    s = "최신 버전 다운로드 중...";
     SetString(s);
     worker.CreateThread([](Download &download, App *app) -> void {
         auto& downloadmanager = app->GetDownloadManager();
@@ -43,7 +43,7 @@ void Download::OnStateEnter(App *app){
         auto url = jsonmanager.ParseAndGetLatest(tmp);
         downloadmanager.DownloadTo(url, "/luma/sysmodules", "0004013000004002.cxi");
         Utils::Misc::EnableGamePatching();
-        std::string s = "Download Complete. Rebooting...";
+        std::string s = "다운로드 완료. 재부팅 중...";
         download.SetString(s);
         svcSleepThread(2e+9); // 2 secs
     }, *this, app, 1024 * 1024 * 2); /* 2 MB should be enough */
@@ -102,7 +102,7 @@ void Download::RenderLoop(){
 void Download::SetString(const std::string &str){
     LightLock_Lock(&m_lock);
     m_message = str;
-    C2D_TextParse(&m_text, m_textbuf, m_message.c_str());
+    ui::ParseText(&m_text, m_textbuf, m_message.c_str());
     C2D_TextOptimize(&m_text);
     LightLock_Unlock(&m_lock);
 }

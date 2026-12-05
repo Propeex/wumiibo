@@ -3,13 +3,13 @@
 MainMenu::MainMenu(){
     m_selected = 0;
 
-    m_options.push_back("Download Wumiibo");
-    m_options.push_back("Generate amiibos for game");
-    m_options.push_back("Toggle Wumiibo State");
+    m_options.push_back("워미보 설치");
+    m_options.push_back("게임별 아미보 생성");
+    m_options.push_back("워미보 켜기/끄기");
 
-    m_descriptions.push_back("Description: Downloads and installs latest wumiibo.");
-    m_descriptions.push_back("Description: Generate compatible amiibos for a game.");
-    m_descriptions.push_back("Description: Enable/Disable Wumiibo");
+    m_descriptions.push_back("최신 워미보를 설치합니다.");
+    m_descriptions.push_back("게임에서 사용할 아미보를 생성합니다.");
+    m_descriptions.push_back("워미보 기능을 켜거나 끕니다.");
 }
 
 MainMenu::~MainMenu() {}
@@ -21,16 +21,16 @@ void MainMenu::OnStateEnter(App *app){
     m_optiontexts.resize(m_options.size());
     m_descriptiontexts.resize(m_descriptions.size());
     for(int i = 0; i < (int)m_options.size(); i++){
-        C2D_TextParse(&m_optiontexts[i], m_textbuf, m_options[i].c_str());
+        ui::ParseText(&m_optiontexts[i], m_textbuf, m_options[i].c_str());
         C2D_TextOptimize(&m_optiontexts[i]);
     }
     for(int i = 0; i < (int)m_descriptions.size(); i++){
-        C2D_TextParse(&m_descriptiontexts[i], m_textbuf, m_descriptions[i].c_str());
+        ui::ParseText(&m_descriptiontexts[i], m_textbuf, m_descriptions[i].c_str());
         C2D_TextOptimize(&m_descriptiontexts[i]);
     }
 
     std::string versionStr = "v" APP_VERSION;
-    C2D_TextParse(&m_versiontext, m_textbuf, versionStr.c_str());
+    ui::ParseText(&m_versiontext, m_textbuf, versionStr.c_str());
     C2D_TextOptimize(&m_versiontext);
 
 }

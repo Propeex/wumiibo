@@ -65,6 +65,7 @@ namespace ui
     }
 
     Result Intialize();
+    void ParseText(C2D_Text* text, C2D_TextBuf buf, const char* str);
 
     class RenderTargets{
         public:

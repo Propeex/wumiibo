@@ -1,5 +1,7 @@
 #include "JsonManager.hpp"
 #include "ArduinoJson.h"
+#include "../KoreanNames.hpp"
+#include <algorithm>
 
 void Utils::JsonManager::ReadGamesIDJson(){
     if(m_gamesidjsondata) return;
@@ -45,7 +47,16 @@ void Utils::JsonManager::PopulateAmiiboMap(const uint64_t *tids, size_t count){
                     JsonArray amiibos = doc2[x.key().c_str()];
                     std::vector <std::pair<std::string, std::string>> vec;
                     for(int j = 0; j < (int)amiibos.size(); j++)
-                        vec.push_back(std::make_pair(amiibos[j][0].as<char*>(), amiibos[j][1].as<char*>()));
+                        {
+                        const char* name = amiibos[j][0].as<const char*>();
+                        const char* amiiboId = amiibos[j][1].as<const char*>();
+                        if (name && amiiboId) vec.emplace_back(KoreanNames::lookup(name, amiiboId), amiiboId);
+                    }
+                    std::stable_sort(vec.begin(), vec.end(), [](const auto& a, const auto& b) {
+                        const bool ak = !a.first.empty() && (unsigned char)a.first[0] >= 0x80;
+                        const bool bk = !b.first.empty() && (unsigned char)b.first[0] >= 0x80;
+                        return ak != bk ? ak : a.first < b.first;
+                    });
                     m_amiibomap[id] = vec;
                     break;
                 }

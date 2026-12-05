@@ -23,24 +23,24 @@ void GameSelection::OnStateEnter(App *app){
     m_amiibostexts.resize(descs.size());
 
     for(int i = 0; i < (int)descs.size(); i++){
-        descs[i] = "Current Title: " + descs[i];
-        C2D_TextParse(&m_descriptiontexts[i], m_textbuf, descs[i].c_str());
+        descs[i] = "현재 게임: " + descs[i];
+        ui::ParseText(&m_descriptiontexts[i], m_textbuf, descs[i].c_str());
         C2D_TextOptimize(&m_descriptiontexts[i]);
 
         auto n = app->GetJsonManager().GetNumberofCompatibleAmiibos(titles[i]);
-        std::string s = "Number of compatible figures:" + std::to_string(n);
-        C2D_TextParse(&m_amiibostexts[i], m_textbuf, s.c_str());
+        std::string s = "호환 아미보 수: " + std::to_string(n);
+        ui::ParseText(&m_amiibostexts[i], m_textbuf, s.c_str());
         C2D_TextOptimize(&m_amiibostexts[i]);
     }
 
     if(descs.size() <= 0){
         m_descriptiontexts.resize(1);
         m_amiibostexts.resize(1);
-        auto str = "No Compatible Titles Found.";
-        C2D_TextParse(&m_descriptiontexts[0], m_textbuf, str);
+        auto str = "호환되는 게임이 없습니다.";
+        ui::ParseText(&m_descriptiontexts[0], m_textbuf, str);
         C2D_TextOptimize(&m_descriptiontexts[0]);
-        str = "Press B to go back.";
-        C2D_TextParse(&m_amiibostexts[0], m_textbuf, str);
+        str = "B 버튼: 돌아가기";
+        ui::ParseText(&m_amiibostexts[0], m_textbuf, str);
         C2D_TextOptimize(&m_amiibostexts[0]);
         m_broken = true;
     }

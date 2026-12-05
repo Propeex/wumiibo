@@ -42,7 +42,7 @@ static void CreateBinThread(AmiiboSelection& amiiboselection, App *app){
         auto& queue = amiiboselection.GetQueue();
         if(queue.Size() == 0){
             if(done){
-                amiiboselection.SetString("Generated!");
+                amiiboselection.SetString("생성 완료!");
                 svcSleepThread(0.5e+9);
                 amiiboselection.SetString(" ");
                 done = false;
@@ -52,7 +52,7 @@ static void CreateBinThread(AmiiboSelection& amiiboselection, App *app){
             auto name = std::get<0>(amiibos[selected]);
             auto id = std::get<1>(amiibos[selected]).substr(2);
             auto loc = "/wumiibo";
-            std::string s = "Generating bin for " + name + " ...";
+            std::string s = "생성 중: " + name + " ...";
             amiiboselection.SetString(s);
             char hex[20];
             sprintf(hex, "%016llX", tid);
@@ -87,36 +87,36 @@ void AmiiboSelection::OnStateEnter(App *app){
     m_optiontexts.resize(m_amiibos.size());
     for(int i = 0; i < (int)m_amiibos.size(); i++){
         std::string amiiboname = std::get<0>(m_amiibos[i]);
-        C2D_TextParse(&m_optiontexts[i], m_textbuf, amiiboname.c_str());
+        ui::ParseText(&m_optiontexts[i], m_textbuf, amiiboname.c_str());
         C2D_TextOptimize(&m_optiontexts[i]);
     }
     /* This is probably better to do every frame but idc */
     m_pagestexts.resize((m_amiibos.size() / 14) + 1);
     int i = 0;
     do{
-        std::string page = "Page: " + std::to_string(i + 1) + "/" + std::to_string(m_pagestexts.size());
-        C2D_TextParse(&m_pagestexts[i], m_textbuf, page.c_str());
+        std::string page = "페이지: " + std::to_string(i + 1) + "/" + std::to_string(m_pagestexts.size());
+        ui::ParseText(&m_pagestexts[i], m_textbuf, page.c_str());
         C2D_TextOptimize(&m_pagestexts[i]);
         i++;
     }while(i < m_pagestexts.size());
 
     /* Select an amiibo + Amiibo Name + Type + Series */
     m_extrastexts.resize(4);
-    std::string s = "Select an amiibo:";
-    C2D_TextParse(&m_extrastexts[0], m_textbuf, s.c_str());
+    std::string s = "아미보 선택";
+    ui::ParseText(&m_extrastexts[0], m_textbuf, s.c_str());
     C2D_TextOptimize(&m_extrastexts[0]);
 
     /* -- */
     m_gameseriestext.resize(g_gamesseriesmap.size());
     for(int i = 0; i < g_gamesseriesmap.size(); i++){
-        s = "Game Series: " + g_gamesseriesmap[i];
-        C2D_TextParse(&m_gameseriestext[i], m_textbuf, s.c_str());
+        s = "시리즈: " + g_gamesseriesmap[i];
+        ui::ParseText(&m_gameseriestext[i], m_textbuf, s.c_str());
         C2D_TextOptimize(&m_gameseriestext[i]);
     }
     m_amiibotypetext.resize(g_type.size());
     for(int i = 0; i < g_type.size(); i++){
-        s = "Type: " + g_type[i];
-        C2D_TextParse(&m_amiibotypetext[i], m_textbuf, s.c_str());
+        s = "종류: " + g_type[i];
+        ui::ParseText(&m_amiibotypetext[i], m_textbuf, s.c_str());
         C2D_TextOptimize(&m_amiibotypetext[i]);
     }
 
@@ -222,7 +222,7 @@ void AmiiboSelection::RenderLoop(){
 void AmiiboSelection::SetString(const std::string &str){
     LightLock_Lock(&m_lock);
     m_message = str;
-    C2D_TextParse(&m_extrastexts[2], m_textbuf, m_message.c_str());
+    ui::ParseText(&m_extrastexts[2], m_textbuf, m_message.c_str());
     C2D_TextOptimize(&m_extrastexts[2]);
     LightLock_Unlock(&m_lock);
 }

@@ -1,10 +1,16 @@
 #include "ui.hpp"
 
 ui::RenderTargets ui::g_RenderTarget;
+static C2D_Font koreanFont = nullptr;
+void ui::ParseText(C2D_Text* text, C2D_TextBuf buf, const char* str) {
+    if (koreanFont) C2D_TextFontParse(text, koreanFont, buf, str);
+    else C2D_TextParse(text, buf, str);
+}
 Result ui::Intialize(){
     C3D_Init(C3D_DEFAULT_CMDBUF_SIZE);
     C2D_Init(C2D_DEFAULT_MAX_OBJECTS);
     C2D_Prepare();
+    koreanFont = C2D_FontLoadSystem(CFG_REGION_KOR);
     ui::g_RenderTarget.CreateRenderTargets();
     ui::Elements::Icon::GetInstance().Intialize();
     return 0;

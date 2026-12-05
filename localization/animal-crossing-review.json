@@ -1,0 +1,2288 @@
+[
+  {
+    "id": "0x0200000100a10502",
+    "en": "Cyrano",
+    "ko": "사지마",
+    "status": "first-series-cross-check"
+  },
+  {
+    "id": "0x02010001016a0502",
+    "en": "Antonio",
+    "ko": "퍼머거",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x0202000101030502",
+    "en": "Pango",
+    "ko": "패트라",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x02030001019a0502",
+    "en": "Anabelle",
+    "ko": "아롱이",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x0206000103120502",
+    "en": "Snooty",
+    "ko": "스누티",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x0208000100960502",
+    "en": "Annalisa",
+    "ko": "설백",
+    "status": "first-series-cross-check"
+  },
+  {
+    "id": "0x02090001019f0502",
+    "en": "Olaf",
+    "ko": "안토니오",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x0214000100e40502",
+    "en": "Teddy",
+    "ko": "병태",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x0215000101820502",
+    "en": "Pinky",
+    "ko": "링링",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x0216000100570502",
+    "en": "Curt",
+    "ko": "뚝심",
+    "status": "first-series-cross-check"
+  },
+  {
+    "id": "0x0217000101b30502",
+    "en": "Chow",
+    "ko": "츄양",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x02190001007e0502",
+    "en": "Nate",
+    "ko": "박하스",
+    "status": "first-series-cross-check"
+  },
+  {
+    "id": "0x021a000100da0502",
+    "en": "Groucho",
+    "ko": "거무틱",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x021b000100800502",
+    "en": "Tutu",
+    "ko": "연유",
+    "status": "first-series-cross-check"
+  },
+  {
+    "id": "0x021c000102f70502",
+    "en": "Ursala",
+    "ko": "네이아",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x021d000101cd0502",
+    "en": "Grizzly",
+    "ko": "무뚝",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x021e000101230502",
+    "en": "Paula",
+    "ko": "레이첼",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x021f000103170502",
+    "en": "Ike",
+    "ko": "대공",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x0220000100fd0502",
+    "en": "Charlise",
+    "ko": "챠미",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x02210001013c0502",
+    "en": "Beardo",
+    "ko": "베어드",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x0222000101440502",
+    "en": "Klaus",
+    "ko": "곰도로스",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x022d000100f20502",
+    "en": "Jay",
+    "ko": "참돌이",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x022e000101d30502",
+    "en": "Robin",
+    "ko": "파틱",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x022f0001011e0502",
+    "en": "Anchovy",
+    "ko": "안쵸비",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x0230000101d20502",
+    "en": "Twiggy",
+    "ko": "핀틱",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x02310001006a0502",
+    "en": "Jitters",
+    "ko": "딩요",
+    "status": "first-series-cross-check"
+  },
+  {
+    "id": "0x0232000102ea0502",
+    "en": "Piper",
+    "ko": "파이프",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x0233000103060502",
+    "en": "Admiral",
+    "ko": "일섭",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x0235000100840502",
+    "en": "Midge",
+    "ko": "핑글이",
+    "status": "first-series-cross-check"
+  },
+  {
+    "id": "0x0238000102f80502",
+    "en": "Jacob",
+    "ko": "야곱",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x023c000100bd0502",
+    "en": "Lucha",
+    "ko": "마스카라스",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x023d000101b50502",
+    "en": "Jacques",
+    "ko": "쪼끼",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x023e000100d10502",
+    "en": "Peck",
+    "ko": "문대",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x023f000101660502",
+    "en": "Sparro",
+    "ko": "춘섭",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x024a000101d10502",
+    "en": "Angus",
+    "ko": "반데스",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x024b000101260502",
+    "en": "Rodeo",
+    "ko": "로데오",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x024d000102f60502",
+    "en": "Stu",
+    "ko": "모리스",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x024f000100810502",
+    "en": "T-Bone",
+    "ko": "티본",
+    "status": "first-series-cross-check"
+  },
+  {
+    "id": "0x0251000100c10502",
+    "en": "Coach",
+    "ko": "철소",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x0252000100fe0502",
+    "en": "Vic",
+    "ko": "노르망",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x025d000100550502",
+    "en": "Bob",
+    "ko": "히죽",
+    "status": "first-series-cross-check"
+  },
+  {
+    "id": "0x025e000101250502",
+    "en": "Mitzi",
+    "ko": "마르",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x025f000101c50502",
+    "en": "Rosie",
+    "ko": "부케",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x0260000100d20502",
+    "en": "Olivia",
+    "ko": "올리비아",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x0261000100650502",
+    "en": "Kiki",
+    "ko": "캐비어",
+    "status": "first-series-cross-check"
+  },
+  {
+    "id": "0x0262000101370502",
+    "en": "Tangy",
+    "ko": "백프로",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x0263000100750502",
+    "en": "Punchy",
+    "ko": "빙티",
+    "status": "first-series-cross-check"
+  },
+  {
+    "id": "0x0264000101ac0502",
+    "en": "Purrl",
+    "ko": "타마",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x0265000101540502",
+    "en": "Moe",
+    "ko": "진상",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x0266000100680502",
+    "en": "Kabuki",
+    "ko": "가북희",
+    "status": "first-series-cross-check"
+  },
+  {
+    "id": "0x0267000101080502",
+    "en": "Kid Cat",
+    "ko": "1호",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x02680001007d0502",
+    "en": "Monique",
+    "ko": "제인",
+    "status": "first-series-cross-check"
+  },
+  {
+    "id": "0x02690001011f0502",
+    "en": "Tabby",
+    "ko": "호냥이",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x026a000101460502",
+    "en": "Stinky",
+    "ko": "땀띠",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x026b000100e90502",
+    "en": "Kitty",
+    "ko": "쇼콜라",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x026c000100c30502",
+    "en": "Tom",
+    "ko": "밴덤",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x026d0001013f0502",
+    "en": "Merry",
+    "ko": "유네찌",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x026e000100ba0502",
+    "en": "Felicity",
+    "ko": "예링",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x026f000101900502",
+    "en": "Lolly",
+    "ko": "사이다",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x0270000100ff0502",
+    "en": "Ankha",
+    "ko": "클레오",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x02710001019b0502",
+    "en": "Rudy",
+    "ko": "찰스",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x0272000101860502",
+    "en": "Katt",
+    "ko": "쵸이",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x027d000100630502",
+    "en": "Bluebear",
+    "ko": "글루민",
+    "status": "first-series-cross-check"
+  },
+  {
+    "id": "0x027e000101690502",
+    "en": "Maple",
+    "ko": "메이첼",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x027f000100b90502",
+    "en": "Poncho",
+    "ko": "봉추",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x0280000100830502",
+    "en": "Pudge",
+    "ko": "우띠",
+    "status": "first-series-cross-check"
+  },
+  {
+    "id": "0x0281000101200502",
+    "en": "Kody",
+    "ko": "아이다호",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x0282000101810502",
+    "en": "Stitches",
+    "ko": "패치",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x0283000100c70502",
+    "en": "Vladimir",
+    "ko": "곰비",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x0284000102fe0502",
+    "en": "Murphy",
+    "ko": "머피",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x0286000103130502",
+    "en": "Olive",
+    "ko": "올리브",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x02870001005a0502",
+    "en": "Cheri",
+    "ko": "아세로라",
+    "status": "first-series-cross-check"
+  },
+  {
+    "id": "0x028a000102e90502",
+    "en": "June",
+    "ko": "메이",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x028b000100e30502",
+    "en": "Pekoe",
+    "ko": "재스민",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x028c0001013e0502",
+    "en": "Chester",
+    "ko": "팬타",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x028d000101bd0502",
+    "en": "Barold",
+    "ko": "곰시",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x028e0001019e0502",
+    "en": "Tammy",
+    "ko": "아네사",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x0299000100950502",
+    "en": "Goose",
+    "ko": "건태",
+    "status": "first-series-cross-check"
+  },
+  {
+    "id": "0x029a000100ee0502",
+    "en": "Benedict",
+    "ko": "페니실린",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x029b000100cb0502",
+    "en": "Egbert",
+    "ko": "김희",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x029e0001013d0502",
+    "en": "Ava",
+    "ko": "에바",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x02a2000101ba0502",
+    "en": "Becky",
+    "ko": "아리아",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x02a3000102ff0502",
+    "en": "Plucky",
+    "ko": "파타야",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x02a4000100720502",
+    "en": "Knox",
+    "ko": "금끼오",
+    "status": "first-series-cross-check"
+  },
+  {
+    "id": "0x02a50001018c0502",
+    "en": "Broffina",
+    "ko": "히킨",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x02a6000101240502",
+    "en": "Ken",
+    "ko": "오골",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x02b1000100690502",
+    "en": "Patty",
+    "ko": "밀크",
+    "status": "first-series-cross-check"
+  },
+  {
+    "id": "0x02b2000100c40502",
+    "en": "Tipper",
+    "ko": "마틸다",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x02b70001030f0502",
+    "en": "Norma",
+    "ko": "미자",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x02b80001019c0502",
+    "en": "Naomi",
+    "ko": "화자",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x02c3000100dc0502",
+    "en": "Alfonso",
+    "ko": "알베르트",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x02c4000100670502",
+    "en": "Alli",
+    "ko": "크로크",
+    "status": "first-series-cross-check"
+  },
+  {
+    "id": "0x02c5000103080502",
+    "en": "Boots",
+    "ko": "풍작",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x02c7000101220502",
+    "en": "Del",
+    "ko": "파도맨",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x02c9000100cd0502",
+    "en": "Sly",
+    "ko": "하이드",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x02ca000101ca0502",
+    "en": "Gayle",
+    "ko": "앨리",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x02cb000101360502",
+    "en": "Drago",
+    "ko": "용남이",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x02d6000100560502",
+    "en": "Fauna",
+    "ko": "솔미",
+    "status": "first-series-cross-check"
+  },
+  {
+    "id": "0x02d7000101300502",
+    "en": "Bam",
+    "ko": "록키",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x02d8000100e20502",
+    "en": "Zell",
+    "ko": "넬슨",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x02d9000101c80502",
+    "en": "Bruce",
+    "ko": "브루스",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x02da000101330502",
+    "en": "Deirdre",
+    "ko": "나디아",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x02db0001005e0502",
+    "en": "Lopez",
+    "ko": "톰슨",
+    "status": "first-series-cross-check"
+  },
+  {
+    "id": "0x02dc000100be0502",
+    "en": "Fuchsia",
+    "ko": "제시카",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x02dd000100ea0502",
+    "en": "Beau",
+    "ko": "피터",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x02de0001009c0502",
+    "en": "Diana",
+    "ko": "나탈리",
+    "status": "first-series-cross-check"
+  },
+  {
+    "id": "0x02df000101910502",
+    "en": "Erik",
+    "ko": "자끄",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x02ea000101800502",
+    "en": "Goldie",
+    "ko": "카라멜",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x02eb000100de0502",
+    "en": "Butch",
+    "ko": "존",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x02ec000101c40502",
+    "en": "Lucky",
+    "ko": "럭키",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x02ed0001015a0502",
+    "en": "Biskit",
+    "ko": "로빈",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x02ee000101990502",
+    "en": "Bones",
+    "ko": "토미",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x02ef000100580502",
+    "en": "Portia",
+    "ko": "블랜더",
+    "status": "first-series-cross-check"
+  },
+  {
+    "id": "0x02f0000100a70502",
+    "en": "Walker",
+    "ko": "벤",
+    "status": "first-series-cross-check"
+  },
+  {
+    "id": "0x02f1000101450502",
+    "en": "Daisy",
+    "ko": "바닐라",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x02f2000100cc0502",
+    "en": "Cookie",
+    "ko": "베리",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x02f3000102f90502",
+    "en": "Maddie",
+    "ko": "마롱",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x02f4000103050502",
+    "en": "Bea",
+    "ko": "베이글",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x02f8000101380502",
+    "en": "Mac",
+    "ko": "챔프",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x02f9000101020502",
+    "en": "Marcel",
+    "ko": "에드워드",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x02fa000100970502",
+    "en": "Benjamin",
+    "ko": "땡칠이",
+    "status": "first-series-cross-check"
+  },
+  {
+    "id": "0x02fb000100900502",
+    "en": "Cherry",
+    "ko": "한나",
+    "status": "first-series-cross-check"
+  },
+  {
+    "id": "0x02fc0001018f0502",
+    "en": "Shep",
+    "ko": "밥",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x0307000100640502",
+    "en": "Bill",
+    "ko": "코코아",
+    "status": "first-series-cross-check"
+  },
+  {
+    "id": "0x03080001014d0502",
+    "en": "Joey",
+    "ko": "리처드",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x0309000100c60502",
+    "en": "Pate",
+    "ko": "나키",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x030a000101c70502",
+    "en": "Maelle",
+    "ko": "앤",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x030b000100790502",
+    "en": "Deena",
+    "ko": "마리모",
+    "status": "first-series-cross-check"
+  },
+  {
+    "id": "0x030c000101b80502",
+    "en": "Pompom",
+    "ko": "주디",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x030d000101840502",
+    "en": "Mallary",
+    "ko": "스미모",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x030e0001012f0502",
+    "en": "Freckles",
+    "ko": "다랑어",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x030f0001016d0502",
+    "en": "Derwin",
+    "ko": "봉",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x0310000100f80502",
+    "en": "Drake",
+    "ko": "푸아그라",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x0311000100d60502",
+    "en": "Scoot",
+    "ko": "지키미",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x0312000103090502",
+    "en": "Weber",
+    "ko": "아잠만",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x0313000101210502",
+    "en": "Miranda",
+    "ko": "미란다",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x0314000102f40502",
+    "en": "Ketchup",
+    "ko": "케첩",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x0316000101c00502",
+    "en": "Gloria",
+    "ko": "마릴린",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x0317000100a60502",
+    "en": "Molly",
+    "ko": "귀오미",
+    "status": "first-series-cross-check"
+  },
+  {
+    "id": "0x03180001006c0502",
+    "en": "Quillson",
+    "ko": "덕근",
+    "status": "first-series-cross-check"
+  },
+  {
+    "id": "0x0323000100760502",
+    "en": "Opal",
+    "ko": "오팔",
+    "status": "first-series-cross-check"
+  },
+  {
+    "id": "0x0324000101890502",
+    "en": "Dizzy",
+    "ko": "휴지",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x03250001010a0502",
+    "en": "Big Top",
+    "ko": "3호",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x0326000101390502",
+    "en": "Eloise",
+    "ko": "엘레핀",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x0327000101c30502",
+    "en": "Margie",
+    "ko": "샐리",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x0328000102eb0502",
+    "en": "Paolo",
+    "ko": "파올로",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x03290001009d0502",
+    "en": "Axel",
+    "ko": "엑스엘리",
+    "status": "first-series-cross-check"
+  },
+  {
+    "id": "0x032a000103070502",
+    "en": "Ellie",
+    "ko": "에끌레르",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x032c000101480502",
+    "en": "Tucker",
+    "ko": "맘모",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x032d000100bc0502",
+    "en": "Tia",
+    "ko": "티나",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x03380001011d0502",
+    "en": "Lily",
+    "ko": "레이니",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x0339000101b10502",
+    "en": "Ribbot",
+    "ko": "철컥",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x033a000101cc0502",
+    "en": "Frobert",
+    "ko": "구리구리",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x033b000100fa0502",
+    "en": "Camofrog",
+    "ko": "충성",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x033c000101000502",
+    "en": "Drift",
+    "ko": "덕",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x033d0001013a0502",
+    "en": "Wart Jr.",
+    "ko": "샘",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x033e000101a20502",
+    "en": "Puddles",
+    "ko": "가위",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x033f0001008f0502",
+    "en": "Jeremiah",
+    "ko": "드리미",
+    "status": "first-series-cross-check"
+  },
+  {
+    "id": "0x03410001030e0502",
+    "en": "Tad",
+    "ko": "텀보",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x0342000101280502",
+    "en": "Cousteau",
+    "ko": "왕서방",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x0343000102ef0502",
+    "en": "Huck",
+    "ko": "스트로",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x0344000100c50502",
+    "en": "Prince",
+    "ko": "카일",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x03450001005f0502",
+    "en": "Jambette",
+    "ko": "에스메랄다",
+    "status": "first-series-cross-check"
+  },
+  {
+    "id": "0x0347000103020502",
+    "en": "Raddle",
+    "ko": "개군",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x03480001006b0502",
+    "en": "Gigi",
+    "ko": "린다",
+    "status": "first-series-cross-check"
+  },
+  {
+    "id": "0x03490001018d0502",
+    "en": "Croque",
+    "ko": "투투",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x034a000101430502",
+    "en": "Diva",
+    "ko": "아이다",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x034b0001009f0502",
+    "en": "Henry",
+    "ko": "헨리",
+    "status": "first-series-cross-check"
+  },
+  {
+    "id": "0x0356000101350502",
+    "en": "Chevre",
+    "ko": "윤이",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x0357000100eb0502",
+    "en": "Nan",
+    "ko": "순이",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x0358000102fa0502",
+    "en": "Billy",
+    "ko": "힘드러",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x035a000100850502",
+    "en": "Gruff",
+    "ko": "빌리",
+    "status": "first-series-cross-check"
+  },
+  {
+    "id": "0x035c000101290502",
+    "en": "Velma",
+    "ko": "벨마",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x035d000100c90502",
+    "en": "Kidd",
+    "ko": "염두리",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x035e0001018e0502",
+    "en": "Pashmina",
+    "ko": "바바라",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x0369000100d30502",
+    "en": "Cesar",
+    "ko": "앨런",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x036a0001019d0502",
+    "en": "Peewee",
+    "ko": "덤벨",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x036b0001018b0502",
+    "en": "Boone",
+    "ko": "만복이",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x036d000103040502",
+    "en": "Louie",
+    "ko": "머슬",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x036e000102fb0502",
+    "en": "Boyd",
+    "ko": "보이드",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x03700001015d0502",
+    "en": "Violet",
+    "ko": "줌마",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x03710001005c0502",
+    "en": "Al",
+    "ko": "우락",
+    "status": "first-series-cross-check"
+  },
+  {
+    "id": "0x03720001010b0502",
+    "en": "Rocket",
+    "ko": "4호",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x0373000101340502",
+    "en": "Hans",
+    "ko": "스나일",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x037e000101560502",
+    "en": "Hamlet",
+    "ko": "햄스틴",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x037f000101aa0502",
+    "en": "Apple",
+    "ko": "애플",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x0380000101870502",
+    "en": "Graham",
+    "ko": "글라햄",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x0381000100d50502",
+    "en": "Rodney",
+    "ko": "지미",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x03820001016b0502",
+    "en": "Soleil",
+    "ko": "샨티",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x03830001009b0502",
+    "en": "Clay",
+    "ko": "햄둥",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x0384000100860502",
+    "en": "Flurry",
+    "ko": "뽀야미",
+    "status": "first-series-cross-check"
+  },
+  {
+    "id": "0x0385000101060502",
+    "en": "Hamphrey",
+    "ko": "햄쥐",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x0390000101850502",
+    "en": "Rocco",
+    "ko": "곤잘레스",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x0392000101270502",
+    "en": "Bubbles",
+    "ko": "차코",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x0393000100a00502",
+    "en": "Bertha",
+    "ko": "베티",
+    "status": "first-series-cross-check"
+  },
+  {
+    "id": "0x0394000100890502",
+    "en": "Biff",
+    "ko": "가브리엘",
+    "status": "first-series-cross-check"
+  },
+  {
+    "id": "0x0395000102fc0502",
+    "en": "Bitty",
+    "ko": "비티",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x0398000100bf0502",
+    "en": "Harry",
+    "ko": "올리버",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x0399000101c20502",
+    "en": "Hippeux",
+    "ko": "데이빗",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x03a40001014f0502",
+    "en": "Buck",
+    "ko": "바야시코프",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x03a50001015b0502",
+    "en": "Victoria",
+    "ko": "센트엘로",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x03a6000100c80502",
+    "en": "Savannah",
+    "ko": "사반나",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x03a7000101a10502",
+    "en": "Elmer",
+    "ko": "샤브렌",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x03a9000100710502",
+    "en": "Winnie",
+    "ko": "카로틴",
+    "status": "first-series-cross-check"
+  },
+  {
+    "id": "0x03aa000100e60502",
+    "en": "Ed",
+    "ko": "꺼벙",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x03ab000103160502",
+    "en": "Cleo",
+    "ko": "아이소토프",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x03ac000101880502",
+    "en": "Peaches",
+    "ko": "말자",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x03ad000101b20502",
+    "en": "Annalise",
+    "ko": "실부플레",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x03ae000100870502",
+    "en": "Clyde",
+    "ko": "마철이",
+    "status": "first-series-cross-check"
+  },
+  {
+    "id": "0x03af0001012c0502",
+    "en": "Colton",
+    "ko": "안소니",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x03b0000101a90502",
+    "en": "Papi",
+    "ko": "마사마",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x03b1000100f00502",
+    "en": "Julian",
+    "ko": "유니오",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x03bc0001008a0502",
+    "en": "Yuka",
+    "ko": "유카리",
+    "status": "first-series-cross-check"
+  },
+  {
+    "id": "0x03bd000100f90502",
+    "en": "Alice",
+    "ko": "멜버른",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x03be000101980502",
+    "en": "Melba",
+    "ko": "아델레이드",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x03bf000101bc0502",
+    "en": "Sydney",
+    "ko": "시드니",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x03c0000103100502",
+    "en": "Gonzo",
+    "ko": "근성",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x03c1000100bb0502",
+    "en": "Ozzie",
+    "ko": "동동이",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x03c40001012b0502",
+    "en": "Canberra",
+    "ko": "캔버라",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x03c50001015c0502",
+    "en": "Lyman",
+    "ko": "오즈먼드",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x03c6000100930502",
+    "en": "Eugene",
+    "ko": "코알",
+    "status": "first-series-cross-check"
+  },
+  {
+    "id": "0x03d1000100c20502",
+    "en": "Kitt",
+    "ko": "애플리케",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x03d2000100e50502",
+    "en": "Mathilda",
+    "ko": "안젤라",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x03d3000102f30502",
+    "en": "Carrie",
+    "ko": "마미",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x03d6000101570502",
+    "en": "Astrid",
+    "ko": "펑키맘",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x03d7000101b40502",
+    "en": "Sylvia",
+    "ko": "실비아",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x03d9000101a50502",
+    "en": "Walt",
+    "ko": "관록",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x03da000101510502",
+    "en": "Rooney",
+    "ko": "마이크",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x03db0001006d0502",
+    "en": "Marcie",
+    "ko": "마리아",
+    "status": "first-series-cross-check"
+  },
+  {
+    "id": "0x03e6000100ec0502",
+    "en": "Bud",
+    "ko": "선글",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x03e70001012a0502",
+    "en": "Elvis",
+    "ko": "킹",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x03e8000102f50502",
+    "en": "Rex",
+    "ko": "렉스",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x03ea0001030b0502",
+    "en": "Leopold",
+    "ko": "티처",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x03ec000101830502",
+    "en": "Mott",
+    "ko": "릭",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x03ed000101a30502",
+    "en": "Rory",
+    "ko": "아더",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x03ee0001008b0502",
+    "en": "Lionel",
+    "ko": "라이오넬",
+    "status": "first-series-cross-check"
+  },
+  {
+    "id": "0x03fa000100d00502",
+    "en": "Nana",
+    "ko": "키키",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x03fb000101cf0502",
+    "en": "Simon",
+    "ko": "시몬",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x03fc000101470502",
+    "en": "Tammi",
+    "ko": "에이프릴",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x03fd000101580502",
+    "en": "Monty",
+    "ko": "몽티",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x03fe000101a40502",
+    "en": "Elise",
+    "ko": "몽자",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x03ff000100f40502",
+    "en": "Flip",
+    "ko": "원승",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x04000001006f0502",
+    "en": "Shari",
+    "ko": "젤리",
+    "status": "first-series-cross-check"
+  },
+  {
+    "id": "0x0401000100660502",
+    "en": "Deli",
+    "ko": "델리",
+    "status": "first-series-cross-check"
+  },
+  {
+    "id": "0x040c000101590502",
+    "en": "Dora",
+    "ko": "티미",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x040d000100780502",
+    "en": "Limberg",
+    "ko": "단무지",
+    "status": "first-series-cross-check"
+  },
+  {
+    "id": "0x040e000100880502",
+    "en": "Bella",
+    "ko": "이자벨",
+    "status": "first-series-cross-check"
+  },
+  {
+    "id": "0x040f000101500502",
+    "en": "Bree",
+    "ko": "사라",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x04100001007f0502",
+    "en": "Samson",
+    "ko": "피스",
+    "status": "first-series-cross-check"
+  },
+  {
+    "id": "0x0411000101ab0502",
+    "en": "Rod",
+    "ko": "쟝",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x04140001030a0502",
+    "en": "Candi",
+    "ko": "사탕",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x0415000101bb0502",
+    "en": "Rizzo",
+    "ko": "조르쥐",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x0416000100fb0502",
+    "en": "Anicotti",
+    "ko": "라자냐",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x0418000100d80502",
+    "en": "Broccolo",
+    "ko": "브로콜리",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x041a000100e00502",
+    "en": "Moose",
+    "ko": "핑",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x041b000100f10502",
+    "en": "Bettina",
+    "ko": "마르카",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x041c000101410502",
+    "en": "Greta",
+    "ko": "복자",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x041d0001018a0502",
+    "en": "Penelope",
+    "ko": "찍순이",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x041e0001015f0502",
+    "en": "Chadder",
+    "ko": "치즈",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x0429000100700502",
+    "en": "Octavian",
+    "ko": "문복",
+    "status": "first-series-cross-check"
+  },
+  {
+    "id": "0x042a0001012d0502",
+    "en": "Marina",
+    "ko": "문리나",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x042b000101af0502",
+    "en": "Zucker",
+    "ko": "탁호",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x0436000101940502",
+    "en": "Queenie",
+    "ko": "택주",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x0437000101050502",
+    "en": "Gladys",
+    "ko": "빅토리아",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x0438000103000502",
+    "en": "Sandy",
+    "ko": "샌디",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x0439000103110502",
+    "en": "Sprocket",
+    "ko": "헤르츠",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x043b000103030502",
+    "en": "Julia",
+    "ko": "줄리아",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x043c000101cb0502",
+    "en": "Cranston",
+    "ko": "타키",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x043d0001007c0502",
+    "en": "Phil",
+    "ko": "케인",
+    "status": "first-series-cross-check"
+  },
+  {
+    "id": "0x043e000101490502",
+    "en": "Blanche",
+    "ko": "신옥",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x043f000101550502",
+    "en": "Flora",
+    "ko": "플라라",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x0440000100ca0502",
+    "en": "Phoebe",
+    "ko": "휘니",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x044b0001016c0502",
+    "en": "Apollo",
+    "ko": "아폴로",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x044c0001008e0502",
+    "en": "Amelia",
+    "ko": "안데스",
+    "status": "first-series-cross-check"
+  },
+  {
+    "id": "0x044d000101930502",
+    "en": "Pierce",
+    "ko": "세바스찬",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x044e000103150502",
+    "en": "Buzz",
+    "ko": "근엄",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x0450000100cf0502",
+    "en": "Avery",
+    "ko": "쿠스케처",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x04510001015e0502",
+    "en": "Frank",
+    "ko": "헐크",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x0452000100730502",
+    "en": "Sterling",
+    "ko": "은수리",
+    "status": "first-series-cross-check"
+  },
+  {
+    "id": "0x0453000101040502",
+    "en": "Keaton",
+    "ko": "프랭크",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x0454000101ae0502",
+    "en": "Celia",
+    "ko": "티파니",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x045f000101a80502",
+    "en": "Aurora",
+    "ko": "오로라",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x0460000100a50502",
+    "en": "Roald",
+    "ko": "펭수",
+    "status": "first-series-cross-check"
+  },
+  {
+    "id": "0x0461000101610502",
+    "en": "Cube",
+    "ko": "빙수",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x0462000100f60502",
+    "en": "Hopper",
+    "ko": "달만이",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x0463000101310502",
+    "en": "Friga",
+    "ko": "사브리나",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x0464000100c00502",
+    "en": "Gwen",
+    "ko": "폴라",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x04650001006e0502",
+    "en": "Puck",
+    "ko": "하키",
+    "status": "first-series-cross-check"
+  },
+  {
+    "id": "0x0468000102f20502",
+    "en": "Wade",
+    "ko": "호떡",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x0469000101640502",
+    "en": "Boomer",
+    "ko": "팽기",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x046a000101d00502",
+    "en": "Iggly",
+    "ko": "김말이",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x046b000101970502",
+    "en": "Tex",
+    "ko": "볼트",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x046c0001008c0502",
+    "en": "Flo",
+    "ko": "레이라",
+    "status": "first-series-cross-check"
+  },
+  {
+    "id": "0x046d000100f30502",
+    "en": "Sprinkle",
+    "ko": "크리미",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x0478000101630502",
+    "en": "Curly",
+    "ko": "햄까스",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x0479000100920502",
+    "en": "Truffles",
+    "ko": "탱고",
+    "status": "first-series-cross-check"
+  },
+  {
+    "id": "0x047a000100600502",
+    "en": "Rasher",
+    "ko": "글레이",
+    "status": "first-series-cross-check"
+  },
+  {
+    "id": "0x047b000100f50502",
+    "en": "Hugh",
+    "ko": "먹고파",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x047c000101a00502",
+    "en": "Lucy",
+    "ko": "루시",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x04800001008d0502",
+    "en": "Cobb",
+    "ko": "박사",
+    "status": "first-series-cross-check"
+  },
+  {
+    "id": "0x0481000102f10502",
+    "en": "Boris",
+    "ko": "보리",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x0482000102fd0502",
+    "en": "Maggie",
+    "ko": "마가렛",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x0483000101b00502",
+    "en": "Peggy",
+    "ko": "체리",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x04850001014c0502",
+    "en": "Gala",
+    "ko": "꽃지",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x0486000100fc0502",
+    "en": "Chops",
+    "ko": "돈후앙",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x0487000101bf0502",
+    "en": "Kevin",
+    "ko": "멧지",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x0488000100980502",
+    "en": "Pancetti",
+    "ko": "브리트니",
+    "status": "first-series-cross-check"
+  },
+  {
+    "id": "0x0489000100ef0502",
+    "en": "Agnes",
+    "ko": "아그네스",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x04940001009a0502",
+    "en": "Bunnie",
+    "ko": "릴리안",
+    "status": "first-series-cross-check"
+  },
+  {
+    "id": "0x0495000101920502",
+    "en": "Dotty",
+    "ko": "서머",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x0496000100d90502",
+    "en": "Coco",
+    "ko": "이요",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x04970001007a0502",
+    "en": "Snake",
+    "ko": "닌토",
+    "status": "first-series-cross-check"
+  },
+  {
+    "id": "0x04980001014a0502",
+    "en": "Gaston",
+    "ko": "대길",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x0499000100df0502",
+    "en": "Gabi",
+    "ko": "패티카",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x049a0001014e0502",
+    "en": "Pippy",
+    "ko": "로타",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x049b000100610502",
+    "en": "Tiffany",
+    "ko": "바슬레",
+    "status": "first-series-cross-check"
+  },
+  {
+    "id": "0x049c000101400502",
+    "en": "Genji",
+    "ko": "토시",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x049d000100ed0502",
+    "en": "Ruby",
+    "ko": "루나",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x049e000101b70502",
+    "en": "Doc",
+    "ko": "토니",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x049f000103010502",
+    "en": "Claude",
+    "ko": "비니거",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x04a00001016e0502",
+    "en": "Francine",
+    "ko": "프랑소와",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x04a10001016f0502",
+    "en": "Chrissy",
+    "ko": "크리스틴",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x04a2000102e80502",
+    "en": "Hopkins",
+    "ko": "홉킨스",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x04a4000100d40502",
+    "en": "Carmen",
+    "ko": "초코",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x04a5000100740502",
+    "en": "Bonbon",
+    "ko": "미미",
+    "status": "first-series-cross-check"
+  },
+  {
+    "id": "0x04a6000100a30502",
+    "en": "Cole",
+    "ko": "아마민",
+    "status": "first-series-cross-check"
+  },
+  {
+    "id": "0x04a7000101a60502",
+    "en": "Mira",
+    "ko": "미랑",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x04b2000101b90502",
+    "en": "Tank",
+    "ko": "탱크",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x04b3000100dd0502",
+    "en": "Rhonda",
+    "ko": "론다",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x04b40001030c0502",
+    "en": "Spike",
+    "ko": "스쿼트",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x04b6000102ec0502",
+    "en": "Hornsby",
+    "ko": "뿌람",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x04b9000101600502",
+    "en": "Merengue",
+    "ko": "스트로베리",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x04ba0001005d0502",
+    "en": "Renée",
+    "ko": "뿔님이",
+    "status": "first-series-cross-check"
+  },
+  {
+    "id": "0x04c5000101010502",
+    "en": "Vesta",
+    "ko": "메리어스",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x04c6000101670502",
+    "en": "Baabara",
+    "ko": "트로와",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x04c7000100940502",
+    "en": "Eunice",
+    "ko": "곱슬이",
+    "status": "first-series-cross-check"
+  },
+  {
+    "id": "0x04c8000102ed0502",
+    "en": "Stella",
+    "ko": "아크릴",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x04c90001030d0502",
+    "en": "Cashmere",
+    "ko": "캐시미어",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x04cc000100a40502",
+    "en": "Willow",
+    "ko": "마리",
+    "status": "first-series-cross-check"
+  },
+  {
+    "id": "0x04cd000101520502",
+    "en": "Curlos",
+    "ko": "카를로스",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x04ce000100db0502",
+    "en": "Wendy",
+    "ko": "눈송이",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x04cf000100e10502",
+    "en": "Timbra",
+    "ko": "잔디",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x04d0000101960502",
+    "en": "Frita",
+    "ko": "웬디",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x04d10001009e0502",
+    "en": "Muffy",
+    "ko": "프릴",
+    "status": "first-series-cross-check"
+  },
+  {
+    "id": "0x04d2000101a70502",
+    "en": "Pietro",
+    "ko": "피엘",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x04dd000100a20502",
+    "en": "Peanut",
+    "ko": "핑키",
+    "status": "first-series-cross-check"
+  },
+  {
+    "id": "0x04de000100ce0502",
+    "en": "Blaire",
+    "ko": "실루엣",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x04df000100e80502",
+    "en": "Filbert",
+    "ko": "리키",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x04e0000100f70502",
+    "en": "Pecan",
+    "ko": "레베카",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x04e1000101be0502",
+    "en": "Nibbles",
+    "ko": "그리미",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x04e2000101090502",
+    "en": "Agent S",
+    "ko": "2호",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x04e3000101650502",
+    "en": "Caroline",
+    "ko": "캐롤라인",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x04e4000101b60502",
+    "en": "Sally",
+    "ko": "라라미",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x04e5000101ad0502",
+    "en": "Static",
+    "ko": "스파크",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x04e6000100820502",
+    "en": "Mint",
+    "ko": "민트",
+    "status": "first-series-cross-check"
+  },
+  {
+    "id": "0x04e7000101320502",
+    "en": "Ricky",
+    "ko": "갈가리",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x04e8000101ce0502",
+    "en": "Cally",
+    "ko": "파슬리",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x04ea000103180502",
+    "en": "Tasha",
+    "ko": "나타샤",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x04eb000102f00502",
+    "en": "Sylvana",
+    "ko": "실바나",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x04ec000100770502",
+    "en": "Poppy",
+    "ko": "다람",
+    "status": "first-series-cross-check"
+  },
+  {
+    "id": "0x04ed000100620502",
+    "en": "Sheldon",
+    "ko": "크리스",
+    "status": "first-series-cross-check"
+  },
+  {
+    "id": "0x04ee0001014b0502",
+    "en": "Marshal",
+    "ko": "쭈니",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x04ef0001013b0502",
+    "en": "Hazel",
+    "ko": "아이리스",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x04fa000101680502",
+    "en": "Rolf",
+    "ko": "호랭이",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x04fb000101c60502",
+    "en": "Rowan",
+    "ko": "고메스",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x04fc000102ee0502",
+    "en": "Tybalt",
+    "ko": "티볼트",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x04fd0001007b0502",
+    "en": "Bangle",
+    "ko": "루주",
+    "status": "first-series-cross-check"
+  },
+  {
+    "id": "0x04fe000100590502",
+    "en": "Leonardo",
+    "ko": "범호",
+    "status": "first-series-cross-check"
+  },
+  {
+    "id": "0x04ff000101620502",
+    "en": "Claudia",
+    "ko": "신디",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x0500000100e70502",
+    "en": "Bianca",
+    "ko": "백희",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x050b000100990502",
+    "en": "Chief",
+    "ko": "대장",
+    "status": "first-series-cross-check"
+  },
+  {
+    "id": "0x050c000101c10502",
+    "en": "Lobo",
+    "ko": "늑태",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x050d000101420502",
+    "en": "Wolfgang",
+    "ko": "로보",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x050e000100d70502",
+    "en": "Whitney",
+    "ko": "비앙카",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x050f000103140502",
+    "en": "Dobie",
+    "ko": "켄",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x0510000101070502",
+    "en": "Freya",
+    "ko": "산드라",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x0511000101950502",
+    "en": "Fang",
+    "ko": "시베리아",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x0513000102e70502",
+    "en": "Vivian",
+    "ko": "바네사",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x0514000101530502",
+    "en": "Skye",
+    "ko": "릴리",
+    "status": "pending-new-leaf-verification"
+  },
+  {
+    "id": "0x05150001005b0502",
+    "en": "Kyle",
+    "ko": "리카르도",
+    "status": "first-series-cross-check"
+  },
+  {
+    "id": "0x0x0214000100e40502",
+    "en": "Teddy",
+    "ko": "병태",
+    "status": "pending-new-leaf-verification"
+  }
+]

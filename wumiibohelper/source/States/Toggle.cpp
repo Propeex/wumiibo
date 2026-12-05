@@ -13,9 +13,9 @@ void Toggle::OnStateEnter(App *app){
     auto havewumiibo = Utils::Misc::CheckWumiibo();
     Utils::Misc::SetWumiiboState(!havewumiibo);
     if(havewumiibo){
-        SetString("Disabled. Press B to Reboot.");
+        SetString("비활성화되었습니다. B 버튼: 재부팅");
     } else {
-        SetString("Enabled. Press B to Reboot.");
+        SetString("활성화되었습니다. B 버튼: 재부팅");
     }
 }
 
@@ -50,6 +50,6 @@ void Toggle::RenderLoop(){
 
 void Toggle::SetString(const std::string &str){
     m_message = str;
-    C2D_TextParse(&m_text, m_textbuf, m_message.c_str());
+    ui::ParseText(&m_text, m_textbuf, m_message.c_str());
     C2D_TextOptimize(&m_text);
 }
