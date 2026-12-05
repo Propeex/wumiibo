@@ -1,0 +1,27 @@
+name: Publish lightweight 0.9.0 test
+on:
+  push:
+    branches: [korean-localization]
+    paths: ['.github/workflows/publish-lightweight-test.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+jobs:
+  publish:
+    if: github.repository == 'Propeex/wumiibo' && github.ref_name == 'korean-localization'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    concurrency:
+      group: wumiibo-update-test-publish
+      cancel-in-progress: false
+    steps:
+    - uses: actions/checkout@v4
+      with:
+        ref: ${{ github.sha }}
+        token: ${{ secrets.WUMIIBO_RELEASE_TOKEN }}
+    - name: Publish exact verified lightweight build
+      env:
+        GH_TOKEN: ${{ secrets.WUMIIBO_RELEASE_TOKEN }}
+        EXPECTED_HEAD: ${{ github.sha }}
+      run: bash scripts/publish_lightweight_test.sh
