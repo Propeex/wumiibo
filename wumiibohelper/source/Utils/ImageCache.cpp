@@ -116,8 +116,10 @@ bool Sync(const Updates::Cancel& cancel,const Updates::Status& status,bool onlin
     const bool knownComplete=ReadFile(Complete,localMark,128)&&localMark==expected;
     // v1 is the original, unchanged resource set. Existing names are
     // sufficient even if an earlier interrupted pass lost its receipts.
+    struct stat remoteStat{};
+    std::string oldRemote;
     const bool original=expected==marker&&marker=="273458f9e65bf09c5e8c71b07c72d0695d74326528e178776d87dac809526254"&&
-        !([&]{struct stat st{};return stat(Remote,&st)==0;}());
+        (stat(Remote,&remoteStat)!=0||(ReadFile(Remote,oldRemote,256*1024)&&Digest(oldRemote)==marker));
     if((knownComplete||original)&&AllPresent(rows,present)){
         if(!knownComplete)Save(Complete,expected);
         return true;

@@ -1,4 +1,4 @@
-name: Publish efficiency 0.9.1 test
+name: Publish isolated image maintenance 0.9.2
 on:
   push:
     branches: [korean-localization]
@@ -29,3 +29,5 @@ jobs:
 # Build environment path fix: publish only the exact current verified CI run.
 
 # v145 program-only update; independent image and database channels unchanged.
+
+# Only a passing exact build with the unchanged module may publish v146.
