@@ -158,7 +158,7 @@ u64 DirectoryLister::EntryId(size_t i) {
     if(m_ids[i])return m_ids[i];
     m_ids[i]=kBadId;
     char pathbuf[WUMIIBO_PATH_BYTES];
-    if(snprintf(pathbuf,sizeof(pathbuf),"%s/%s",m_filename,m_entries[i].name)>=(int)sizeof(pathbuf))return kBadId;
+    if(snprintf(pathbuf,sizeof(pathbuf),"%s/%s",m_filename,(const char*)m_entries[i].name)>=(int)sizeof(pathbuf))return kBadId;
     u16 storage[WUMIIBO_PATH_BYTES];FS_Path path;
     if(!MakeUtf8Path(pathbuf,storage,path))return kBadId;
     Handle f=0;

@@ -15,6 +15,7 @@ void GameSelection::OnStateEnter(App *app){
     m_selected = 0;
     m_page = 0;
     m_broken = false;
+    hidSetRepeatParameters(18,4);
     m_textbuf = C2D_TextBufNew(2000);
 
     auto descs = app->GetTitleManager().GetTitleDescription();
@@ -69,6 +70,9 @@ void GameSelection::OnStateExit(App *app){
 
 std::optional<ui::States> GameSelection::HandleEvent(){
     uint32_t kDown = hidKeysDown();
+    if(m_broken && !(kDown & KEY_B)) return {};
+    const uint32_t repeat = hidKeysDownRepeat() & (KEY_LEFT|KEY_RIGHT|KEY_UP|KEY_DOWN);
+    kDown |= repeat;
 
     if(kDown & KEY_RIGHT)
         m_selected++;
@@ -82,17 +86,14 @@ std::optional<ui::States> GameSelection::HandleEvent(){
     if(kDown & KEY_B)
         return ui::States::MainMenu;
 
-    if((kDown & KEY_X) && !m_broken)
-        return ui::States::RegistryCheck;
-    if((kDown & KEY_A) && !m_broken)
-        return ui::States::AmiiboSelection;
-
     if(m_selected < 0)
         m_selected = m_descriptiontexts.size() - 1;
     else if(m_selected > (int)m_descriptiontexts.size() - 1)
         m_selected = 0;
 
     m_page = m_selected / NO_OF_ICONS_PER_PAGE;
+    if((kDown & KEY_X) && !m_broken) return ui::States::RegistryCheck;
+    if((kDown & KEY_A) && !m_broken) return ui::States::AmiiboSelection;
     return {};
 }
 
