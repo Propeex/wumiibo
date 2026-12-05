@@ -14,6 +14,9 @@ public:
     void RenderLoop() override;
 private:
     void BuildView();
+    void BuildFolders();
+    void OpenFolder();
+    void Jump(int group);
     void LoadSelectedImage();
     void UpdateStatus();
     void Search();
@@ -22,10 +25,15 @@ private:
     std::vector<std::pair<std::string,std::string>> m_amiibos;
     std::vector<int> m_view;
     int m_selected = 0, m_top = 0, m_imageIndex = -2;
-    int m_type = -1, m_series = -1;
+    int m_series = -1, m_indexPage = 0;
+    bool m_folderMode = true;
+    std::vector<int> m_folders;
+    std::vector<C2D_Text> m_folderTexts;
+    C2D_Text m_indexTexts[41]{},m_indexHeader[3]{};
+    C2D_TextBuf m_indexBuf = nullptr;
     std::string m_query, m_status;
     bool m_touching = false;
-    int m_lastY = 0, m_drag = 0, m_speed = 0, m_momentum = 0, m_frame = 0;
+    int m_folderCursor = 0;
     u64 m_lastMove = 0;
     C2D_TextBuf m_names = nullptr, m_info = nullptr;
     std::vector<C2D_Text> m_optiontexts;
