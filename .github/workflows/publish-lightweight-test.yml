@@ -1,4 +1,4 @@
-name: Publish lightweight 0.9.0 test
+name: Publish efficiency 0.9.1 test
 on:
   push:
     branches: [korean-localization]
@@ -27,3 +27,5 @@ jobs:
       run: bash scripts/publish_lightweight_test.sh
 
 # Build environment path fix: publish only the exact current verified CI run.
+
+# v145 program-only update; independent image and database channels unchanged.

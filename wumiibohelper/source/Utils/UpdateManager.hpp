@@ -5,7 +5,7 @@
 #include "DatabaseSchema.hpp"
 namespace Utils::Updates {
 constexpr const char* kRoot = "/3ds/wumiibo/update";
-constexpr uint32_t kAppVersion = 144; // CIA TMD 0.9.0
+constexpr uint32_t kAppVersion = 145; // CIA TMD 0.9.1
 constexpr uint64_t kTitle = 0x0004000000DF1100ULL;
 using Cancel = std::function<bool()>;
 using Status = std::function<void(const std::string&)>;

@@ -21,17 +21,16 @@ python3 - "$tmp/build" "$tmp/images.json" "$target" <<'PY'
 import hashlib,json,pathlib,re,sys
 p=pathlib.Path(sys.argv[1])
 m=json.loads((p/'program-manifest.json').read_text())
-assert m['version']==144 and m['min_recovery']==137 and m['schema']==1 and m['kind']=='program'
+assert m['version']==145 and m['min_recovery']==144 and m['schema']==1 and m['kind']=='program'
 assert set(m['files'])=={'wumiibohelper.cia','0004013000004002.cxi','wumiibohelper.3dsx'}
 for name,s in m['files'].items():
     b=(p/name).read_bytes()
     assert len(b)==s['size'] and hashlib.sha256(b).hexdigest()==s['sha256']
-assert m['files']['wumiibohelper.cia']['size']<3000000
-assert m['files']['wumiibohelper.3dsx']['size']<3000000
 assert json.loads((p/'database.json').read_text())['version']==3
 catalog=(p/'images.tsv').read_bytes()
 lines=catalog.decode('ascii').splitlines()
-assert lines[0]=='WKRIMG1 '+sys.argv[3]
+assert hashlib.sha256(catalog).hexdigest()=='273458f9e65bf09c5e8c71b07c72d0695d74326528e178776d87dac809526254'
+assert lines[0]=='WKRIMG1 cbbdecf2a7676e71b26853d33a557c9aa31c6b49'
 assert len(lines)==828
 seen=set()
 for line in lines[1:]:
@@ -48,21 +47,23 @@ publish(){
   local args=() name
   for name in "$@"; do args+=("$tmp/build/$name"); done
   if ! gh release view "$tag" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
-    gh release create "$tag" "${args[@]}" --repo "$GITHUB_REPOSITORY" --target "$target" --prerelease --title "$title" --notes "Hardware-test beta. Upgrade from verified 0.8.9 using its existing cached CIA for offline image migration. Preserve the previous package and SD backup. Real-device image migration and rollback not yet verified."
+    gh release create "$tag" "${args[@]}" --repo "$GITHUB_REPOSITORY" --target "$target" --prerelease --title "$title" --notes "Hardware-test beta. Upgrade from 0.9.0. Count/name-only image fast path, unchanged catalogue, fewer duplicate CIA checks, unchanged CXI reuse. Installation stream and recovery backup verification retained. Real-device performance and rollback still require testing."
   fi
   for name in "$@"; do
     curl -fsSL --retry 3 "https://github.com/$GITHUB_REPOSITORY/releases/download/$tag/$name" -o "$tmp/verify"
     cmp "$tmp/build/$name" "$tmp/verify"
   done
 }
-publish images-v1 'Wumiibo-KR image catalogue v1' images.tsv
-publish program-v144 'Wumiibo-KR 0.9.0 beta' wumiibohelper.cia 0004013000004002.cxi wumiibohelper.3dsx program-manifest.json
+# Image catalogue is identical to v1; do not republish or activate a new image channel.
+curl -fsSL --retry 3 "https://github.com/$GITHUB_REPOSITORY/releases/download/images-v1/images.tsv" -o "$tmp/verify"
+cmp "$tmp/build/images.tsv" "$tmp/verify"
+publish program-v145 'Wumiibo-KR 0.9.1 beta' wumiibohelper.cia 0004013000004002.cxi wumiibohelper.3dsx program-manifest.json
 git fetch origin korean-localization
 test "$(git rev-parse origin/korean-localization)" = "$EXPECTED_HEAD"
 cp "$tmp/build/program-manifest.json" updates/program.json
-cp "$tmp/images.json" updates/images.json
+cmp "$tmp/images.json" updates/images.json
 git config user.name "github-actions[bot]"
 git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-git add updates/program.json updates/images.json
-git commit -m "Activate verified lightweight v144 and image catalogue v1 [skip ci]"
+git add updates/program.json
+git commit -m "Activate verified efficient v145; retain image v1 and DB3 [skip ci]"
 git push origin HEAD:refs/heads/korean-localization

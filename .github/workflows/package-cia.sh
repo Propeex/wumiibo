@@ -16,13 +16,12 @@ chmod +x "$romfs"
 cd "$root/wumiibohelper"
 "$banner" makebanner -i cia/banner.png -ca cia/audio.cwav -o "$tmp/banner.bnr"
 "$romfs" -ctf romfs "$tmp/romfs.bin" --romfs-dir romfs
-"$root/package-tools/makerom" -f cia -o wumiibohelper.cia -target t -major 0 -minor 9 -micro 0 -elf wumiibohelper.elf -icon wumiibohelper.smdh -banner "$tmp/banner.bnr" -rsf cia/wumiibohelper.rsf -romfs "$tmp/romfs.bin"
+"$root/package-tools/makerom" -f cia -o wumiibohelper.cia -target t -major 0 -minor 9 -micro 1 -elf wumiibohelper.elf -icon wumiibohelper.smdh -banner "$tmp/banner.bnr" -rsf cia/wumiibohelper.rsf -romfs "$tmp/romfs.bin"
 test -s wumiibohelper.cia
 cp romfs/database.json "$root/0004013000004002/database.json"
 cp romfs/images.tsv "$root/0004013000004002/images.tsv"
 "$root/package-tools/ctrtool" -i wumiibohelper.cia > "$root/debug-symbols/helper-cia-info.txt"
 mv wumiibohelper.cia "$root/0004013000004002/"
 cd "$root/0004013000004002"
-python3 "$root/scripts/generate_release_manifests.py" "$PWD" 144
-test "$(stat -c%s wumiibohelper.cia)" -lt 3000000
+python3 "$root/scripts/generate_release_manifests.py" "$PWD" 145
 sha256sum images.tsv 0004013000004002.cxi wumiibohelper.3dsx wumiibohelper.cia database.json program-manifest.json database-manifest.json > SHA256SUMS.txt

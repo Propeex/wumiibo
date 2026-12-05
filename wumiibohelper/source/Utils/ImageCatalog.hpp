@@ -10,6 +10,11 @@ inline bool Hex(const std::string& s,size_t length){
     return s.size()==length&&s.find_first_not_of("0123456789abcdef")==std::string::npos;
 }
 inline bool Name(const std::string& s){return s.size()==20&&s.substr(16)==".t3x"&&Hex(s.substr(0,16),16);}
+inline bool AllPresent(const std::vector<Entry>& rows,const std::set<std::string>& names){
+    if(names.size()<rows.size())return false;
+    for(const auto& e:rows)if(!names.count(e.name))return false;
+    return true;
+}
 inline bool Parse(const std::string& data,std::string& ref,std::vector<Entry>& rows){
     if(data.size()>256*1024)return false;
     std::istringstream in(data);

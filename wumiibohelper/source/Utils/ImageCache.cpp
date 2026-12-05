@@ -4,6 +4,8 @@
 #include <cstdio>
 #include <cerrno>
 #include <sys/stat.h>
+#include <dirent.h>
+#include <set>
 #include <map>
 #include <algorithm>
 namespace Utils::Images {
@@ -12,12 +14,27 @@ using namespace Updates;
 constexpr const char* Receipt="/3ds/wumiibo/images/.verified";
 constexpr const char* Marker="/3ds/wumiibo/images/.migration";
 constexpr const char* Remote="/3ds/wumiibo/images/.catalog";
+constexpr const char* Complete="/3ds/wumiibo/images/.complete-v2";
 constexpr const char* OldCia="/3ds/wumiibo/update/program-137/wumiibohelper.cia";
 constexpr const char* RollbackCia="/3ds/wumiibo/update/rollback/wumiibohelper.cia";
 bool Directory(const char* path){struct stat st{};return mkdir(path,0777)==0||(stat(path,&st)==0&&S_ISDIR(st.st_mode));}
 bool Info(const std::string& p,uint64_t size,int64_t& time){
     struct stat st{};if(stat(p.c_str(),&st)!=0||!S_ISREG(st.st_mode)||st.st_size<0||uint64_t(st.st_size)!=size)return false;
     time=st.st_mtime;return true;
+}
+// One directory traversal; never stat/open/hash every unchanged texture.
+bool ListNames(std::set<std::string>& names,const Cancel& cancel){
+    DIR* d=opendir(Root);if(!d)return false;
+    bool ok=true;
+    for(;;){
+        if(cancel&&cancel()){ok=false;break;}
+        errno=0;auto* e=readdir(d);
+        if(!e){if(errno)ok=false;break;}
+        const std::string n=e->d_name;
+        if(Name(n))names.insert(n);
+    }
+    if(closedir(d)!=0)ok=false;
+    return ok;
 }
 struct ReceiptRow {std::string hash;int64_t time=0;};
 using Receipts=std::map<std::string,ReceiptRow>;
@@ -51,13 +68,17 @@ bool Sync(const Updates::Cancel& cancel,const Updates::Status& status,bool onlin
     std::vector<Entry> rows;
     if(!ReadFile("romfs:/images.tsv",bundled,256*1024)||!Parse(bundled,ref,rows))return false;
     const auto marker=Digest(bundled);
-    if(!online&&ReadFile(Marker,localMark,128)&&localMark==marker)return true;
-    // Network only during explicit program/DB update. A cached catalogue
-    // can be reused without retrieving every image.
+    // Ordinary boot never walks the image directory. The v1 migration marker
+    // is accepted for compatibility; the next explicit check detects gaps.
+    if(!online&&((ReadFile(Complete,localMark,128)&&localMark==marker)||
+        (ReadFile(Marker,localMark,128)&&localMark==marker)))return true;
+    bool channelOk=true;
+    std::string expected=marker;
     if(online){
         const std::string meta=std::string(Root)+"/.channel.tmp";
         std::string text;
         DynamicJsonDocument d(2048);
+        channelOk=false;
         if(Fetch("https://raw.githubusercontent.com/Propeex/wumiibo/korean-localization/updates/images.json",meta,4096,cancel)&&
             ReadFile(meta,text,4096)&&!deserializeJson(d,text)&&d["schema"].as<int>()==1&&d["version"].is<uint32_t>()){
             const uint32_t v=d["version"].as<uint32_t>();
@@ -65,36 +86,58 @@ bool Sync(const Updates::Cancel& cancel,const Updates::Status& status,bool onlin
             const std::string hash=d["sha256"]|"";
             std::string catalog,remoteRef;std::vector<Entry> remoteRows;
             if(v&&size&&size<=256*1024&&ValidHash(hash)){
-                bool ok=VerifyFile(Remote,size,hash,{},cancel);
-                const auto tmp=std::string(Remote)+".tmp";
-                if(!ok&&Fetch("https://github.com/Propeex/wumiibo/releases/download/images-v"+std::to_string(v)+"/images.tsv",tmp,size,cancel)&&VerifyFile(tmp,size,hash,{},cancel)&&ReadFile(tmp,catalog,256*1024)&&Parse(catalog,remoteRef,remoteRows)){
-                    ok=Save(Remote,catalog);
+                if(hash==marker&&size==bundled.size())channelOk=true; // already bundled: zero transfer
+                else {
+                    bool ok=ReadFile(Remote,catalog,256*1024)&&catalog.size()==size&&Digest(catalog)==hash&&Parse(catalog,remoteRef,remoteRows);
+                    const auto tmp=std::string(Remote)+".tmp";
+                    if(!ok&&Fetch("https://github.com/Propeex/wumiibo/releases/download/images-v"+std::to_string(v)+"/images.tsv",tmp,size,cancel)&&
+                        ReadFile(tmp,catalog,256*1024)&&catalog.size()==size&&Digest(catalog)==hash&&Parse(catalog,remoteRef,remoteRows)){
+                        ok=Save(Remote,catalog);
+                    }
+                    remove(tmp.c_str());
+                    if(ok){rows=std::move(remoteRows);ref=remoteRef;expected=hash;channelOk=true;}
                 }
-                remove(tmp.c_str());
-                if(ok&&ReadFile(Remote,catalog,256*1024)&&Parse(catalog,remoteRef,remoteRows)){rows=std::move(remoteRows);ref=remoteRef;}
             }
         }
         remove(meta.c_str());
+        // A failed channel lookup must not revert newer local images to
+        // the embedded older catalogue. Program/DB updating may proceed.
+        if(!channelOk)return false;
     }
     if(cancel&&cancel())return false;
+    std::set<std::string> present;
+    if(status)status("이미지 파일 개수 확인 중");
+    if(!ListNames(present,cancel))return false;
+    // Same expected catalogue and all names present: no individual file
+    // operations or receipt rewriting. Count alone cannot detect swaps;
+    // comparing names from the SAME readdir pass costs no extra SD calls.
+    if(ReadFile(Complete,localMark,128)&&localMark==expected&&AllPresent(rows,present))return true;
     auto receipts=LoadReceipts();
-    FILE* cia=fopen(OldCia,"rb");
-    if(!cia)cia=fopen(RollbackCia,"rb");
+    FILE* cia=nullptr;
+    bool triedCia=false,changed=false,networkFailed=false;
     size_t done=0,missing=0,downloaded=0,extracted=0;
     for(const auto& e:rows){
         if(cancel&&cancel())break;
         const auto target=std::string(Root)+"/"+e.name,temp=target+".part";
         int64_t stamp=0;
         auto found=receipts.find(e.name);
-        bool ok=Info(target,e.size,stamp)&&found!=receipts.end()&&found->second.hash==e.hash&&found->second.time==stamp;
-        if(!ok&&Info(target,e.size,stamp))ok=VerifyFile(target,e.size,e.hash,{},cancel);
+        const bool exists=present.count(e.name)!=0;
+        // Receipts are written only after successful content verification.
+        // Trust the previously verified hash while the filename remains.
+        if(exists&&found!=receipts.end()&&found->second.hash==e.hash){++done;continue;}
+        bool ok=exists&&Info(target,e.size,stamp)&&VerifyFile(target,e.size,e.hash,{},cancel);
         if(!ok){
             if(status)status("아미보 이미지 확인 "+std::to_string(done+1)+"/"+std::to_string(rows.size())+"\n추출 "+std::to_string(extracted)+" / 다운로드 "+std::to_string(downloaded));
+            if(!triedCia){
+                triedCia=true;cia=fopen(OldCia,"rb");
+                if(!cia)cia=fopen(RollbackCia,"rb");
+            }
             bool ready=Extract(cia,e,temp,cancel);
             if(ready)++extracted;
-            else if(online&&!(cancel&&cancel())){
+            else if(online&&!networkFailed&&!(cancel&&cancel())){
                 ready=Fetch("https://raw.githubusercontent.com/Propeex/wumiibo/"+ref+"/wumiibohelper/romfs/images/"+e.name,temp,e.size,cancel)&&VerifyFile(temp,e.size,e.hash,{},cancel);
                 if(ready)++downloaded;
+                else networkFailed=true; // do not repeat hundreds of failing connections
             }
             if(ready){
                 // A verified replacement is ready; keep the previous image
@@ -109,16 +152,19 @@ bool Sync(const Updates::Cancel& cancel,const Updates::Status& status,bool onlin
             }
             remove(temp.c_str());
         }
-        if(ok&&Info(target,e.size,stamp))receipts[e.name]={e.hash,stamp};
-        else {receipts.erase(e.name);++missing;}
+        if(ok){receipts[e.name]={e.hash,stamp};changed=true;}
+        else {if(receipts.erase(e.name))changed=true;++missing;}
         ++done;
         if(done%32==0&&status)status("아미보 이미지 확인 "+std::to_string(done)+"/"+std::to_string(rows.size()));
     }
     if(cia)fclose(cia);
-    const bool saved=StoreReceipts(receipts);
-    // No repeated full migration at normal boot; explicit updates repair
-    // missing images and stale receipts. Never mark a cancelled pass.
-    if(!online&&done==rows.size()&&saved)Save(Marker,marker);
-    return done==rows.size()&&missing==0&&saved;
+    const bool saved=!changed||StoreReceipts(receipts);
+    const bool complete=done==rows.size()&&missing==0&&saved&&!(cancel&&cancel());
+    if(complete){
+        if(!Save(Complete,expected))return false;
+        // Bundled migration is complete; no work on the next ordinary boot.
+        if(expected==marker)Save(Marker,marker);
+    }else remove(Complete);
+    return complete;
 }
 }
