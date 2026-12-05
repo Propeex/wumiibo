@@ -3,20 +3,25 @@ name: Wumiibo-Build-CI
 
 on:
   push:
-    branches: [ master ]
+    branches: [ master, korean-localization ]
+  workflow_dispatch:
 
 jobs:
   build:
     runs-on: ubuntu-latest
 
     steps:
-    - uses: actions/checkout@v2
+    - uses: actions/checkout@v4
+    - name: Validate Korean data
+      if: github.ref_name == 'korean-localization'
+      run: python3 scripts/check_localization.py
     - name: Build
       run: |
         docker run -e ENABLE_COMPATIBILITY_REPORTING -v $GITHUB_WORKSPACE:/build_dir devkitpro/devkitarm /bin/bash -ex /build_dir/.github/workflows/build.sh
       
     - name: Upload artifacts
-      uses: actions/upload-artifact@v2
+      uses: actions/upload-artifact@v4
       with:
-        name: 0004013000004002
+        name: wumiibo-${{ github.ref_name }}
         path: ./0004013000004002/
+        if-no-files-found: error

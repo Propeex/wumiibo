@@ -1,9 +1,9 @@
 source /etc/profile.d/devkit-env.sh
 
-apt-get update && apt-get install p7zip-full -y
+apt-get update && apt-get install p7zip-full python3 -y
 
 # Install ctrulib
-cd build_dir
+cd /build_dir
 git clone https://github.com/smealum/ctrulib.git
 cd ctrulib/libctru
 make install release -j
@@ -20,7 +20,7 @@ chmod +x /usr/bin/makerom && chmod +x /usr/bin/ctrtool
 make clean && make -j2
 
 #Create a folder for later use
-mkdir 0004013000004002
+mkdir -p 0004013000004002
 mv 0004013000004002.cxi ./0004013000004002/0004013000004002.cxi
 
 #Build helper
