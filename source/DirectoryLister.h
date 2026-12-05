@@ -29,12 +29,15 @@ class DirectoryLister
         struct FavoriteData {
             u32 magic, generation, count, checksum;
             u64 ids[WUMIIBO_MAX_ENTRIES];
+            u32 hints[WUMIIBO_MAX_ENTRIES];
         };
         static u32 FavoriteChecksum(const FavoriteData& data);
         bool ReadFavorites(unsigned slot, FavoriteData& data);
         bool SaveFavorites();
         bool IsFavorite(u64 id) const;
-        bool ToggleFavorite(u64 id);
+        u32 EntryHint(size_t entry) const;
+        bool IsFavoriteHint(u32 hint) const;
+        bool ToggleFavorite(u64 id,u32 hint);
         u64 EntryId(size_t entry);
         void BuildView();
         void Search();

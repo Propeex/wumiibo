@@ -58,7 +58,7 @@ Result DirectoryLister::PopulateEntries(const char *directory)
 }
 
 namespace {
-constexpr u32 kMagic = 0x3146564b;
+constexpr u32 kMagic = 0x3246564b;
 const char* const types[] = {"전체 종류", "피규어", "카드", "털실"};
 const char* const series[] = {"전체 시리즈", "슈퍼 스매시브라더스", "슈퍼 마리오", "Chibi-Robo", "요시 울리 월드", "스플래툰", "동물의 숲", "8-Bit Mario", "Skylanders", "08", "젤다의 전설", "Shovel Knight", "0B", "별의 커비", "포켓몬스터", "마리오 스포츠 슈퍼스타즈", "몬스터헌터", "BoxBoy!", "피크민", "파이어 엠블렘", "메트로이드", "기타", "록맨", "Diablo"};
 const char* const jamo[] = {"ㄱ","ㄲ","ㄴ","ㄷ","ㄸ","ㄹ","ㅁ","ㅂ","ㅃ","ㅅ","ㅆ","ㅇ","ㅈ","ㅉ","ㅊ","ㅋ","ㅌ","ㅍ","ㅎ"};
@@ -92,6 +92,7 @@ u32 DirectoryLister::FavoriteChecksum(const FavoriteData& d) {
     const u32 fields[]={d.magic,d.generation,d.count};
     for(u32 x:fields) for(unsigned i=0;i<4;++i){h^=(x>>(i*8))&255;h*=16777619u;}
     for(size_t i=0;i<d.count;++i) for(unsigned j=0;j<8;++j){h^=(d.ids[i]>>(8*j))&255;h*=16777619u;}
+    for(size_t i=0;i<d.count;++i)for(unsigned j=0;j<4;++j){h^=(d.hints[i]>>(8*j))&255;h*=16777619u;}
     return h;
 }
 bool DirectoryLister::ReadFavorites(unsigned slot, FavoriteData& d) {
@@ -138,16 +139,30 @@ bool DirectoryLister::IsFavorite(u64 id) const {
     for(size_t i=0;i<m_favorites.count;++i)if(m_favorites.ids[i]==id)return true;
     return false;
 }
-bool DirectoryLister::ToggleFavorite(u64 id) {
+u32 DirectoryLister::EntryHint(size_t i) const {
+    u32 h=2166136261u;
+    for(const char* p=m_filename;*p;++p){h^=(unsigned char)*p;h*=16777619u;}
+    h^='/';h*=16777619u;
+    for(const u8* p=m_entries[i].name;*p;++p){h^=*p;h*=16777619u;}
+    return h;
+}
+bool DirectoryLister::IsFavoriteHint(u32 hint) const {
+    for(size_t i=0;i<m_favorites.count;++i)if(m_favorites.hints[i]==hint)return true;
+    return false;
+}
+bool DirectoryLister::ToggleFavorite(u64 id,u32 hint) {
     if(!id||id==kBadId)return false;
     if(IsFavorite(id)){
         for(size_t i=0;i<m_favorites.count;++i)if(m_favorites.ids[i]==id){
-            m_favorites.ids[i]=m_favorites.ids[--m_favorites.count];
-            m_favorites.ids[m_favorites.count]=0;break;
+            --m_favorites.count;
+            m_favorites.ids[i]=m_favorites.ids[m_favorites.count];
+            m_favorites.hints[i]=m_favorites.hints[m_favorites.count];
+            m_favorites.ids[m_favorites.count]=0;m_favorites.hints[m_favorites.count]=0;break;
         }
     }else{
         if(m_favorites.count>=WUMIIBO_MAX_ENTRIES)return false;
-        m_favorites.ids[m_favorites.count++]=id;
+        m_favorites.ids[m_favorites.count]=id;
+        m_favorites.hints[m_favorites.count++]=hint;
     }
     if(SaveFavorites())return true;
     if(m_favSlot<0||!ReadFavorites(m_favSlot,m_favorites))memset(&m_favorites,0,sizeof(m_favorites));
@@ -183,7 +198,14 @@ void DirectoryLister::BuildView() {
         if(entry.attributes&FS_ATTRIBUTE_DIRECTORY){m_view[m_viewCount++]=i;continue;}
         if(!KoreanSearch::Match((const char*)entry.name,m_query))continue;
         if(m_onlyFavorites||m_type>=0||m_series>=0){
-            if(m_onlyFavorites&&!m_favorites.count)continue;
+            // Path hints avoid reading hundreds of BINs just to show favorites.
+            // The actual ID is still verified for candidates.
+            if(m_onlyFavorites&&!IsFavoriteHint(EntryHint(i)))continue;
+            if((m_type>=0||m_series>=0)&&i%16==0){
+                Draw_ClearFramebuffer();
+                Draw_DrawFormattedString(5,24,COLOR_WHITE,"분류 확인 중: %u/%u",unsigned(i),unsigned(m_readentries));
+                Draw_FlushFramebuffer();
+            }
             const u64 id=EntryId(i);
             if(id==kBadId)continue;
             if(m_onlyFavorites&&!IsFavorite(id))continue;
@@ -265,7 +287,7 @@ Result DirectoryLister::ListEntries()
             for(int i=0;i<NO_OF_AMIIBOS_PER_PAGE&&page*NO_OF_AMIIBOS_PER_PAGE+i<(int)m_viewCount;++i){
                 int pos=page*NO_OF_AMIIBOS_PER_PAGE+i;size_t entry=m_view[pos];auto& item=m_entries[entry];
                 if(pos==cursor)Draw_DrawCharacter(5,23+18*i,COLOR_TITLE,'>');
-                if(IsFavorite(m_ids[entry]))Draw_DrawCharacter(13,23+18*i,COLOR_TITLE,'*');
+                if(!(item.attributes&FS_ATTRIBUTE_DIRECTORY)&&IsFavoriteHint(EntryHint(entry)))Draw_DrawCharacter(13,23+18*i,COLOR_TITLE,'*');
                 Draw_DrawStringClipped(20,20+18*i,(item.attributes&FS_ATTRIBUTE_DIRECTORY)?0x9492:COLOR_WHITE,(const char*)item.name);
             }
             Draw_DrawStringClipped(5,201,COLOR_TITLE,"X 즐겨찾기 Y 보기 L 분류");
@@ -293,7 +315,7 @@ Result DirectoryLister::ListEntries()
         if(key&BUTTON_Y){m_onlyFavorites=!m_onlyFavorites;BuildView();cursor=0;redraw=true;continue;}
         if(key&BUTTON_X){
             size_t entry=m_view[cursor];u64 id=EntryId(entry);
-            if(!ToggleFavorite(id))Alert("즐겨찾기 저장 실패 또는 폴더입니다.");
+            if(!ToggleFavorite(id,EntryHint(entry)))Alert("즐겨찾기 저장 실패 또는 폴더입니다.");
             BuildView();cursor=std::min(cursor,int(m_viewCount)-1);redraw=true;continue;
         }
         if(key&BUTTON_A){
